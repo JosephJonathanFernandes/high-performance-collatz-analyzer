@@ -52,6 +52,8 @@
 #include "research/DriftCumulantAnalyzer.hpp"
 #include "research/ThreeAdicTransferAnalyzer.hpp"
 #include "research/GlideSieveAnalyzer.hpp"
+#include "research/LargeDeviationAnalyzer.hpp"
+#include "research/CoalescenceAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -302,6 +304,14 @@ int main(int argc, char* argv[]) {
         int sieve_k = (argc > 3) ? stoi(argv[3]) : 24;
         int threads = (argc > 4) ? stoi(argv[4]) : 0;
         GlideSieveAnalyzer::analyze(limit, sieve_k, threads);
+    }
+    else if (module == "large_dev") {
+        uint32_t cache_bits = (argc > 3) ? static_cast<uint32_t>(stoul(argv[3])) : 26u;
+        LargeDeviationAnalyzer::analyze(limit, cache_bits);
+    }
+    else if (module == "coalescence") {
+        int max_k = (argc > 3) ? stoi(argv[3]) : 20;
+        CoalescenceAnalyzer::analyze(limit, max_k);
     }
     else if (module == "all") {
         std::cout << "Running the 7 Core Research Paper Modules at limit: " << limit << "\n\n";

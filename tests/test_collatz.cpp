@@ -11,6 +11,8 @@
 #include "../src/research/GeneralizedCollatzAnalyzer.hpp"
 #include "../src/research/ThreeAdicTransferAnalyzer.hpp"
 #include "../src/research/GlideSieveAnalyzer.hpp"
+#include "../src/research/LargeDeviationAnalyzer.hpp"
+#include "../src/research/CoalescenceAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -141,6 +143,21 @@ void test_glide_sieve() {
     std::cout << "[PASS] GlideSieveAnalyzer (Theorem 10 lossless 2-adic glide sieve) tests\n";
 }
 
+void test_large_deviation_and_coalescence() {
+    long double k_star = 0.0L, v_star = 0.0L, s_star = 0.0L;
+    LargeDeviationAnalyzer::compute_extreme_constants(k_star, v_star, s_star);
+    assert(std::fabs(k_star - 25.385429L) < 1e-4L);
+    assert(std::fabs(v_star - 41.677648L) < 1e-4L);
+    assert(std::fabs(s_star - 67.063076L) < 1e-4L);
+
+    // At k = 3 (mod 8), exactly r = 4 coalesces in <= 3 steps (1/8 = 12.5%)
+    auto lv3 = CoalescenceAnalyzer::certify_level(3);
+    assert(lv3.exact_coalescing_classes == 1);
+    assert(std::fabs(lv3.certified_density_pct - 12.5) < 1e-9);
+
+    std::cout << "[PASS] LargeDeviationAnalyzer (k*=25.385, v*=41.678, s*=67.063) & CoalescenceAnalyzer (k=3: 12.5%) tests\n";
+}
+
 void run_all_tests() {
     try {
         test_collatz_map();
@@ -152,6 +169,7 @@ void run_all_tests() {
         test_generalized_phase();
         test_three_adic_nilpotency();
         test_glide_sieve();
+        test_large_deviation_and_coalescence();
         std::cout << "All unit tests passed successfully.\n";
     } catch (const std::exception& e) {
         std::cerr << "[FAIL] Test exception: " << e.what() << "\n";
