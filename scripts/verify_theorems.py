@@ -184,9 +184,67 @@ def verify_theorem3_arbitrary_precision():
     print("  Verified T^(k-1)(2^k - 1) = 2*3^(k-1) - 1 and T((2^k - 1)/3) = 1 up to k = 500 [EXACT].")
 
 
+def verify_theorem9_reverse_tree_cubic():
+    print("\n" + "=" * 74)
+    print("THEOREM 9 VERIFICATION: Reverse Collatz Tree Cubic Eigenvalue (3*x^3 - 4*x - 1 = 0)")
+    print("=" * 74)
+    # Solve 3*x^3 - 4*x - 1 = 0 via Newton-Raphson to machine precision
+    lam = 1.26
+    for _ in range(30):
+        f = 3.0 * lam**3 - 4.0 * lam - 1.0
+        df = 9.0 * lam**2 - 4.0
+        lam -= f / df
+    print(f"  Exact real root lambda* of 3*lambda^3 - 4*lambda - 1 = 0 : {lam:.12f}")
+
+    # Verify via direct Perron-Frobenius power iteration on the exact reverse-tree
+    # transfer matrix modulo 2 * 3^m for m = 1, 2, 3 (mod 6, 18, 54)
+    for m in [1, 2, 3]:
+        mod = 2 * (3 ** m)
+        # Active states: r mod 3 != 0 (multiples of 3 only generate multiples of 3 with growth rate 1)
+        # Transition: r -> 2*r mod mod (always)
+        #             if r % 6 == 4: r -> (r - 1)/3 + t*(mod/3) for t in {0, 1, 2} with prob 1/3 each
+        v = [1.0 if (r % 3 != 0) else 0.0 for r in range(mod)]
+        rho = 1.0
+        for _ in range(300):
+            nxt = [0.0] * mod
+            for r in range(mod):
+                if v[r] == 0.0:
+                    continue
+                nxt[(2 * r) % mod] += v[r]
+                if r % 6 == 4:
+                    base = (r - 1) // 3
+                    step = mod // 3
+                    for t in range(3):
+                        dst = (base + t * step) % mod
+                        if dst % 3 != 0:
+                            nxt[dst] += v[r] / 3.0
+            norm = sum(nxt)
+            rho = norm / sum(v)
+            v = [x / norm for x in nxt]
+        assert abs(rho - lam) < 1e-11, f"Mismatch at m={m}: {rho} vs {lam}"
+        print(f"  Perron-Frobenius dominant eigenvalue mod 2*3^{m} ({mod:>2d}) : {rho:.12f}  [EXACT MATCH]")
+
+    # Compare against actual BFS data in data/csv/reverse_tree_70.csv if present
+    rt_path = "data/csv/reverse_tree_70.csv"
+    if os.path.exists(rt_path):
+        depths, nodes = [], []
+        with open(rt_path) as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                vals = list(row.values())
+                depths.append(int(vals[0]))
+                nodes.append(int(vals[1]))
+        # Compute growth ratio N(d)/N(d-1) near depth 60..70
+        ratios = [nodes[i] / nodes[i - 1] for i in range(len(nodes) - 10, len(nodes))]
+        avg_r = sum(ratios) / len(ratios)
+        print(f"  Empirical BFS N(d)/N(d-1) at depths 61..70 (reverse_tree_70.csv): {avg_r:.8f}")
+        print(f"  Difference from exact algebraic root lambda*                    : {avg_r - lam:+.8f}")
+
+
 if __name__ == "__main__":
     csvs = sorted(glob.glob("data/csv/exact_drift_decomposition_*.csv"), key=os.path.getmtime)
     if csvs:
         verify_theorem1_from_csv(csvs[-1])
     verify_theorem2_markov_discrepancy()
     verify_theorem3_arbitrary_precision()
+    verify_theorem9_reverse_tree_cubic()

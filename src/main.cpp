@@ -50,6 +50,8 @@
 #include "research/RecordSieveAnalyzer.hpp"
 #include "research/GeneralizedCollatzAnalyzer.hpp"
 #include "research/DriftCumulantAnalyzer.hpp"
+#include "research/ThreeAdicTransferAnalyzer.hpp"
+#include "research/GlideSieveAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -292,6 +294,14 @@ int main(int argc, char* argv[]) {
         uint32_t cache_bits = (argc > 3) ? static_cast<uint32_t>(stoul(argv[3])) : 26u;
         int threads = (argc > 4) ? stoi(argv[4]) : 0;
         DriftCumulantAnalyzer::analyze(limit, cache_bits, threads);
+    }
+    else if (module == "transfer_spectrum") {
+        ThreeAdicTransferAnalyzer::analyze(limit);
+    }
+    else if (module == "glide_sieve") {
+        int sieve_k = (argc > 3) ? stoi(argv[3]) : 24;
+        int threads = (argc > 4) ? stoi(argv[4]) : 0;
+        GlideSieveAnalyzer::analyze(limit, sieve_k, threads);
     }
     else if (module == "all") {
         std::cout << "Running the 7 Core Research Paper Modules at limit: " << limit << "\n\n";

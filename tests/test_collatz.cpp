@@ -9,6 +9,8 @@
 #include "../src/research/TwoAdicSieveVerifier.hpp"
 #include "../src/research/RecordSieveAnalyzer.hpp"
 #include "../src/research/GeneralizedCollatzAnalyzer.hpp"
+#include "../src/research/ThreeAdicTransferAnalyzer.hpp"
+#include "../src/research/GlideSieveAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -114,6 +116,31 @@ void test_generalized_phase() {
     std::cout << "[PASS] GeneralizedCollatzAnalyzer (3n+1, 3n-1, 5n+1 phase transition) tests\n";
 }
 
+void test_three_adic_nilpotency() {
+    for (int m = 1; m <= 3; ++m) {
+        long double diff = 1.0L;
+        auto pi = ThreeAdicTransferAnalyzer::compute_exact_stationary(m, diff);
+        assert(diff < 1e-14L);
+        if (m == 1) {
+            assert(std::fabs(pi[0]) < 1e-14L);
+            assert(std::fabs(pi[1] - 1.0L / 3.0L) < 1e-14L);
+            assert(std::fabs(pi[2] - 2.0L / 3.0L) < 1e-14L);
+        }
+    }
+    std::cout << "[PASS] ThreeAdicTransferAnalyzer (Theorem 8 exact m-step nilpotency) tests\n";
+}
+
+void test_glide_sieve() {
+    auto g27 = GlideSieveAnalyzer::compute_exact_glide(27);
+    assert(g27.compressed_glide == 59);
+    assert(g27.standard_glide == 96);
+    auto recs = GlideSieveAnalyzer::find_global_glides(1000000ULL, 16, 2);
+    assert(!recs.empty());
+    // Under 1M, famous glide record n = 704511 has compressed glide 151 (std 242)
+    assert(recs.back().compressed_glide >= 150);
+    std::cout << "[PASS] GlideSieveAnalyzer (Theorem 10 lossless 2-adic glide sieve) tests\n";
+}
+
 void run_all_tests() {
     try {
         test_collatz_map();
@@ -123,6 +150,8 @@ void run_all_tests() {
         test_two_adic_sieve_and_theorems();
         test_record_sieve();
         test_generalized_phase();
+        test_three_adic_nilpotency();
+        test_glide_sieve();
         std::cout << "All unit tests passed successfully.\n";
     } catch (const std::exception& e) {
         std::cerr << "[FAIL] Test exception: " << e.what() << "\n";
