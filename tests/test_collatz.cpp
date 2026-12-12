@@ -1,11 +1,16 @@
 #include <iostream>
 #include <cassert>
+#include <cmath>
 #include <exception>
 #include "../src/collatz/CollatzMap.h"
 #include "../src/collatz/CollatzVector.h"
 #include "../src/collatz/CollatzMultiThread.h"
+#include "../src/collatz/FastSyracuseEngine.hpp"
+#include "../src/research/TwoAdicSieveVerifier.hpp"
+#include "../src/research/RecordSieveAnalyzer.hpp"
 
 using namespace collatz;
+using namespace collatz::research;
 
 void test_collatz_map() {
     CollatzMap solver;
@@ -32,11 +37,74 @@ void test_collatz_multithread() {
     std::cout << "[PASS] CollatzMultiThread tests\n";
 }
 
+void test_fast_syracuse_and_theorem1() {
+    // Small cache (2^16 odd entries -> odd m < 131072) so larger test cases exercise the 16-bit jump table!
+    FastSyracuseEngine engine(16);
+    const long double LN2 = std::log(2.0L);
+    const long double LN3 = std::log(3.0L);
+
+    std::vector<uint64_t> test_ns = {
+        3, 5, 7, 9, 27, 97, 871, 6171, 77031, 837799, 19638399, 36791535, 670617279ULL, 1000000000001ULL
+    };
+
+    for (uint64_t n : test_ns) {
+        uint32_t k_fast = 0, v_fast = 0;
+        bool ov = false;
+        engine.evaluate_odd(n, k_fast, v_fast, ov);
+
+        uint32_t k_ref = 0, v_ref = 0;
+        long double eps = 0.0L;
+        FastSyracuseEngine::evaluate_odd_reference(n, k_ref, v_ref, eps);
+
+        assert(k_fast == k_ref);
+        assert(v_fast == v_ref);
+
+        // Theorem 1 exact telescoping identity: K*ln(3) - V*ln(2) = -ln(n) - eps(n)
+        long double lhs = static_cast<long double>(k_ref) * LN3 - static_cast<long double>(v_ref) * LN2;
+        long double rhs = -std::log(static_cast<long double>(n)) - eps;
+        assert(std::fabs(lhs - rhs) < 1e-12L);
+    }
+
+    // Verify 1M exact mu matches existing benchmark value (-0.37347939)
+    auto res = engine.compute_drift_checkpoints({1000000ULL}, 2);
+    assert(res.size() == 1);
+    assert(std::fabs(res[0].mu - (-0.37347939L)) < 1e-7L);
+
+    std::cout << "[PASS] FastSyracuseEngine (jump table + cache + Theorem 1 identity) tests\n";
+}
+
+void test_two_adic_sieve_and_theorems() {
+    auto levels = TwoAdicSieveVerifier::compute_exact_terras_density(16);
+    uint64_t collisions = 0;
+    uint64_t surv = TwoAdicSieveVerifier::verify_explicit_2adic_sieve(16, collisions);
+    assert(collisions == 0);
+    assert(static_cast<u128>(surv) == levels[15].surviving_classes);
+
+    assert(TwoAdicSieveVerifier::verify_theorem3_128bit(75, 124));
+
+    auto cert = TwoAdicSieveVerifier::certify_cycle_bounds(50000000000ULL);
+    assert(cert.min_odd_K >= 100000ULL);
+
+    std::cout << "[PASS] TwoAdicSieveVerifier (Terras bijection, Theorem 3, cycle bounds) tests\n";
+}
+
+void test_record_sieve() {
+    // Verify lossless 2^16 sieve recovers the exact known record under 20M: n = 19,638,399
+    auto recs = RecordSieveAnalyzer::find_global_records(20000000ULL, 16, 2);
+    assert(!recs.empty());
+    assert(recs.back().n == 19638399ULL);
+    assert(recs.back().peak == 306296925203752ULL);
+    std::cout << "[PASS] RecordSieveAnalyzer (Theorem 5 lossless 2-adic sieve) tests\n";
+}
+
 void run_all_tests() {
     try {
         test_collatz_map();
         test_collatz_vector();
         test_collatz_multithread();
+        test_fast_syracuse_and_theorem1();
+        test_two_adic_sieve_and_theorems();
+        test_record_sieve();
         std::cout << "All unit tests passed successfully.\n";
     } catch (const std::exception& e) {
         std::cerr << "[FAIL] Test exception: " << e.what() << "\n";

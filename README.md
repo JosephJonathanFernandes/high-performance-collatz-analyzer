@@ -213,15 +213,17 @@ Absolute error: 1.1415×10⁻⁴
 $\mu(N) = a + b/\log(N) + c/\log^2(N)$
 *(Model frozen after Module 25: 11-point fit through 20B. Future data used only for verification.)*
 
-**Pending predictions:**
+**Verified & pending predictions (128-bit exact + Neumaier compensated):**
 ```text
-N              Predicted μ      Status
-------------------------------------------------
-20B            -0.33043826      Verified ✓
-50B            -0.32859547      Pending
-100B           -0.32727867      Pending
-500B           -0.32454050      Pending
+N              Predicted μ      Exact 128-bit μ   Abs Error     Status
+--------------------------------------------------------------------------
+20B            -0.33043826      -0.33044746       9.20e-06      Verified ✓
+50B            -0.32859547      -0.32856307       3.24e-05      Verified ✓
+100B           -0.32727867      -0.32723503       4.36e-05      Verified ✓
+500B           -0.32454050      Pending           —             Pending
 ```
+
+> **Formal Proofs & 100B CPU Certification:** See [docs/RESEARCH_PAPER.md](docs/RESEARCH_PAPER.md) for complete mathematical proofs of **Theorems 1–5** (exact telescoping drift decomposition $\mu(n) = -(\ln n + \varepsilon(n))/K(n)$, 2-adic Haar-measure Markov independence, $k$-step extremal classes & Terras bijection, certified 2-adic stopping-time density $99.990121\%$ at $k=120$ & cycle lower bound $K \ge 190{,}537$, and lossless $2^{22}$ sieve global $R(n)$ records up to $10^{11}$ with $n = 77{,}566{,}362{,}559$, $R = 11.82\times 10^9\times$).
 
 **Prediction policy:**
 - Frozen model date: 2026-06-27

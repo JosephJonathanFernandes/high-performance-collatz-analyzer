@@ -3,10 +3,7 @@
 #include <chrono>
 #include <iomanip>
 #include <stdexcept>
-#ifndef NOMINMAX
-#define NOMINMAX  // Prevent windows.h from defining min/max macros
-#endif
-#include <windows.h>
+#include <thread>
 
 // Core Engines
 #include "collatz/CollatzMap.h"
@@ -48,6 +45,9 @@
 #include "research/InfluenceAnalyzer.hpp"
 #include "research/EndpointSensitivityAnalyzer.hpp"
 #include "research/BootstrapConfidenceEngine.hpp"
+#include "research/TwoAdicSieveVerifier.hpp"
+#include "research/FastDriftResearchModule.hpp"
+#include "research/RecordSieveAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -261,6 +261,27 @@ int main(int argc, char* argv[]) {
     else if (module == "bootstrap") {
         string file = (argc > 2) ? argv[2] : "data/csv/drift_scaling.csv";
         BootstrapConfidenceEngine::analyze(file);
+    }
+    else if (module == "sieve_verify") {
+        int explicit_k = (argc > 2) ? stoi(argv[2]) : 20;
+        uint64_t cycle_N0 = (argc > 3) ? stoull(argv[3]) : 50000000000ULL;
+        TwoAdicSieveVerifier::analyze(explicit_k, cycle_N0);
+    }
+    else if (module == "fast_drift") {
+        uint32_t cache_bits = (argc > 3) ? static_cast<uint32_t>(stoul(argv[3])) : 26u;
+        int threads = (argc > 4) ? stoi(argv[4]) : 0;
+        FastDriftResearchModule::analyze(limit, cache_bits, threads);
+    }
+    else if (module == "fast_drift_segment") {
+        uint64_t end_lim = (argc > 3) ? stoull(argv[3]) : (limit + 1000000ULL);
+        uint32_t cache_bits = (argc > 4) ? static_cast<uint32_t>(stoul(argv[4])) : 28u;
+        int threads = (argc > 5) ? stoi(argv[5]) : 0;
+        FastDriftResearchModule::analyze_segment(limit, end_lim, cache_bits, threads);
+    }
+    else if (module == "record_sieve") {
+        int sieve_k = (argc > 3) ? stoi(argv[3]) : 22;
+        int threads = (argc > 4) ? stoi(argv[4]) : 0;
+        RecordSieveAnalyzer::analyze(limit, sieve_k, threads);
     }
     else if (module == "all") {
         std::cout << "Running the 7 Core Research Paper Modules at limit: " << limit << "\n\n";

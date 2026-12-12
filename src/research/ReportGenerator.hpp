@@ -8,10 +8,6 @@
 #include <algorithm>
 #include <iomanip>
 #include <chrono>
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
 #include "DataExporter.hpp"
 
 namespace collatz {
@@ -234,7 +230,7 @@ public:
         report << "_Report generated in " << ms << " ms._\n";
 
         // Write to data/research_report.md
-        CreateDirectoryA("data", NULL);
+        DataExporter::init_directories();
         std::ofstream out("data/research_report.md");
         if (out.is_open()) {
             out << report.str();

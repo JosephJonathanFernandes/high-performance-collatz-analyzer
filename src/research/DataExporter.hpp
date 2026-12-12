@@ -3,10 +3,7 @@
 #include <string>
 #include <fstream>
 #include <iostream>
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
+#include <filesystem>
 
 namespace collatz {
 namespace research {
@@ -14,10 +11,10 @@ namespace research {
 class DataExporter {
 public:
     static void init_directories() {
-        // Native Win32 directory creation to avoid cmd.exe parsing issues
-        CreateDirectoryA("data", NULL);
-        CreateDirectoryA("data\\csv", NULL);
-        CreateDirectoryA("data\\json", NULL);
+        std::filesystem::create_directories("data");
+        std::filesystem::create_directories("data/csv");
+        std::filesystem::create_directories("data/json");
+        std::filesystem::create_directories("data/predictions");
     }
 
     static void export_csv(const std::string& filename, const std::string& content) {

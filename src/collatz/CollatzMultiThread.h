@@ -1,17 +1,14 @@
 #pragma once
 
 #include <vector>
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
+#include <thread>
 #include <algorithm>
 #include "CollatzResult.h"
 
 namespace collatz {
 
 /**
- * @brief Thread arguments payload for Win32 API
+ * @brief Thread arguments payload
  */
 struct ThreadData {
     long long start_val;
@@ -23,9 +20,7 @@ struct ThreadData {
 /**
  * @brief Thread entry point worker function
  */
-inline DWORD WINAPI CollatzThreadWorker(LPVOID lpParam) {
-    ThreadData* data = (ThreadData*)lpParam;
-    
+inline void CollatzThreadWorker(ThreadData* data) {
     // Thread-local cache: cap size to prevent massive memory usage per thread
     long long local_cache_limit = (std::min)(data->limit, 5000000LL);  
     std::vector<int> local_cache(local_cache_limit + 1, -1);
@@ -81,11 +76,10 @@ inline DWORD WINAPI CollatzThreadWorker(LPVOID lpParam) {
     }
 
     data->result = {local_longest_start, local_max_steps, local_global_peak};
-    return 0;
 }
 
 /**
- * @brief Multi-threaded Collatz optimizer using Win32 threads.
+ * @brief Cross-platform multi-threaded Collatz optimizer using std::thread.
  *
  * Divides the search limit into chunks and executes in parallel. Uses localized
  * caches to eliminate lock contention completely.
@@ -98,29 +92,32 @@ public:
     explicit CollatzMultiThread(int threads) : num_threads(threads) {}
 
     CollatzResult find_longest_chain(long long limit) {
-        if (limit < num_threads) num_threads = static_cast<int>(limit);
+        int active_threads = (std::max)(1, num_threads);
+        if (limit < active_threads) active_threads = static_cast<int>(limit);
         
-        long long chunk_size = limit / num_threads;
+        long long chunk_size = limit / active_threads;
         
-        std::vector<HANDLE> threads(num_threads);
-        std::vector<ThreadData> thread_data(num_threads);
+        std::vector<std::thread> threads;
+        threads.reserve(active_threads);
+        std::vector<ThreadData> thread_data(active_threads);
 
-        for (int t = 0; t < num_threads; ++t) {
+        for (int t = 0; t < active_threads; ++t) {
             thread_data[t].start_val = t * chunk_size + 1;
-            thread_data[t].end_val = (t == num_threads - 1) ? limit : (thread_data[t].start_val + chunk_size - 1);
+            thread_data[t].end_val = (t == active_threads - 1) ? limit : (thread_data[t].start_val + chunk_size - 1);
             thread_data[t].limit = limit;
 
-            threads[t] = CreateThread(
-                NULL, 0, CollatzThreadWorker, &thread_data[t], 0, NULL);
+            threads.emplace_back(CollatzThreadWorker, &thread_data[t]);
         }
 
-        WaitForMultipleObjects(num_threads, threads.data(), TRUE, INFINITE);
+        for (auto& th : threads) {
+            th.join();
+        }
 
         long long best_start = 1;
         int best_steps = 0;
         long long best_peak = 1;
 
-        for (int t = 0; t < num_threads; ++t) {
+        for (int t = 0; t < active_threads; ++t) {
             CollatzResult res = thread_data[t].result;
             if (res.steps > best_steps) {
                 best_steps = res.steps;
@@ -129,7 +126,6 @@ public:
             if (res.peak_value > best_peak) {
                 best_peak = res.peak_value;
             }
-            CloseHandle(threads[t]);
         }
 
         return {best_start, best_steps, best_peak};

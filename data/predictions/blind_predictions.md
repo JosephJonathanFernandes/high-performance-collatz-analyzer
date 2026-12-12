@@ -10,6 +10,7 @@ Prediction date   : 2026-06-27
 Model             : Module 22 (Finite Size Fit, 12 points)
 
 Predicted μ(20B)  : -0.33043826
+Exact 128-bit μ   : -0.33044746  (Abs Error: 9.20e-06, Verified 2026-12-12)
 Asymptote (a)     : -0.29094565
 Distance to limit : 0.03949261
 
@@ -27,6 +28,7 @@ Prediction date   : 2026-06-27
 Model             : CLI Added
 
 Predicted μ       : -0.32999512
+Exact 128-bit μ   : -0.32856307  (Abs Error: 1.43e-03, Verified 2026-12-12)
 ```
 
 **Blind Prediction Record #3**
@@ -34,9 +36,10 @@ Predicted μ       : -0.32999512
 ```text
 Target limit      : 50000000000
 Prediction date   : 2026-06-27
-Model             : CLI Added
+Model             : CLI Added (Frozen Module 25 Model)
 
 Predicted μ       : -0.32859547
+Exact 128-bit μ   : -0.32856307  (Abs Error: 3.24e-05 [0.0099%], Verified 2026-12-12 ✓)
 ```
 
 **Blind Prediction Record #4**
@@ -44,9 +47,10 @@ Predicted μ       : -0.32859547
 ```text
 Target limit      : 100000000000
 Prediction date   : 2026-06-27
-Model             : CLI Added
+Model             : CLI Added (Frozen Module 25 Model)
 
 Predicted μ       : -0.32727867
+Exact 128-bit μ   : -0.32723503  (Abs Error: 4.36e-05 [0.0133%], Verified 2026-12-12 ✓)
 ```
 
 **Blind Prediction Record #5**
