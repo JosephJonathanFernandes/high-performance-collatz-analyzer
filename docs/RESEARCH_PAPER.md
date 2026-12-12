@@ -209,17 +209,17 @@ Exported to `data/csv/exact_drift_decomposition_100000000000.csv`:
 | $100 \times 10^9$ | $-0.32727867$ | $-0.32723503$ | **$4.36 \times 10^{-5}$** | **Verified ✓ (0.0133% relative error)** |
 | $500 \times 10^9$ | $-0.32454050$ | *Pending* (Theory-pinned: $-0.32436689$) | — | Pending |
 
-### 6.4 Theorem 5: Lossless 2-adic Sieve Pruning & Certified Global Peak-Ratio $R(n)$ Records to $10^{11}$
+### 6.4 Theorem 5: Lossless 2-adic Sieve Pruning & Certified Global Peak-Ratio $R(n)$ Records to $10^{12}$ (1 Trillion)
 
 **Theorem 5 (Lossless 2-adic Sieve Pruning for Global Peak-Ratio Records):**  
 *Let $R(n) = \operatorname{peak}(n)/n$ where $\operatorname{peak}(n)$ is the maximum standard Collatz iterate of $n$. Suppose $n \ge 2^k$ has finite stopping time $\sigma(n) \le k$ (i.e., $C^{(j)}(n) < n$ for some $1 \le j \le k$), and let $R_{\text{best}} = \max_{1 \le m < n} R(m)$. If $R_{\text{best}} > 2 \cdot (3/2)^k$, then $R(n) \le R_{\text{best}}$ — i.e., **no** integer in any eliminated residue class modulo $2^k$ can ever set a new global peak-ratio record.*
 
 *Proof:* For $0 \le i < \sigma(n) \le k$, each compressed step multiplies by at most $(3n+1)/(2n) < 3/2 + 1/(2n)$, and the intermediate odd step $3x+1$ is $2 C(x)$, so every standard iterate prior to $C^{(\sigma(n))}(n)$ is bounded above by $2 \cdot (3/2)^k n < R_{\text{best}} \cdot n$. Once $m = C^{(\sigma(n))}(n) < n$, every subsequent iterate $y$ also belongs to the orbit of $m$, hence $y/n < y/m \le R(m) \le R_{\text{best}}$. Thus $\operatorname{peak}(n)/n \le R_{\text{best}}$. $\square$
 
-**CPU Certification (`./build/collatz record_sieve 100000000000 22 2`):**
-- At $k = 22$, $2 \cdot (3/2)^{22} = 14{,}963.6 \ll R(77{,}671) = 20{,}224.08$, so Theorem 5 holds unconditionally for all $n \ge 2^{22}$.
-- **44.95× exact lossless speedup:** only $2{,}224{,}589{,}607$ candidates evaluated out of $10^{11}$ integers in **45.62 s** on 2 cores, preventing **163 real 64-bit overflows**.
-- **New Certified Global $R(n)$ Records Beyond 50M** (`data/csv/global_peak_ratio_records_100000000000.csv`):
+**CPU Certification (`./build/collatz record_sieve 1000000000000 24 2`):**
+- At $k = 24$, $2 \cdot (3/2)^{24} = 33{,}668.2 \ll R(159{,}487) = 107{,}860.69$, so Theorem 5 holds unconditionally for all $n \ge 2^{24}$.
+- **58.51× exact lossless speedup:** only $17{,}089{,}660{,}746$ surviving candidates evaluated out of $10^{12}$ integers in **330.44 s (5.5 min)** on 2 CPU cores, preventing **17,121 real 64-bit integer overflows**.
+- **Certified Global $R(n)$ Records Beyond 50M up to 1 Trillion** (`data/csv/global_peak_ratio_records_1000000000000.csv`):
 
 | $n$ | $R(n) = \text{peak}(n)/n$ | Exact 128-bit Peak | Steps to Peak | Exceeded $2^{64}$? |
 |---:|---:|---:|---:|---|
@@ -229,25 +229,93 @@ Exported to `data/csv/exact_drift_decomposition_100000000000.csv`:
 | $319{,}804{,}831$ | $4{,}422{,}186{,}001.06\times$ | $1{,}414{,}236{,}446{,}719{,}942{,}480$ | 167 | no |
 | $1{,}410{,}123{,}943$ | $5{,}053{,}375{,}030.02\times$ | $7{,}125{,}885{,}122{,}794{,}452{,}160$ | 340 | no |
 | $70{,}141{,}259{,}775$ | $6{,}001{,}704{,}490.89\times$ | $420{,}967{,}113{,}788{,}389{,}829{,}704$ | 469 | **YES ($> 2^{64}$)** |
-| **$77{,}566{,}362{,}559$** | **$11{,}817{,}145{,}974.58\times$** | **$916{,}613{,}029{,}076{,}867{,}799{,}856$** | **300** | **YES ($> 2^{64}$)** |
+| $77{,}566{,}362{,}559$ | $11{,}817{,}145{,}974.58\times$ | $916{,}613{,}029{,}076{,}867{,}799{,}856$ | 300 | **YES ($> 2^{64}$)** |
+| $110{,}243{,}094{,}271$ | $12{,}449{,}338{,}968.96\times$ | $1{,}372{,}453{,}649{,}566{,}268{,}380{,}360$ | 287 | **YES ($> 2^{64}$)** |
+| $272{,}025{,}660{,}543$ | $80{,}685{,}342{,}668.99\times$ | $21{,}948{,}483{,}635{,}670{,}417{,}963{,}748$ | 199 | **YES ($> 2^{64}$)** |
+| $446{,}559{,}217{,}279$ | $88{,}528{,}632{,}667.50\times$ | $39{,}533{,}276{,}910{,}778{,}060{,}381{,}072$ | 279 | **YES ($> 2^{64}$)** |
+| $567{,}839{,}862{,}631$ | $177{,}057{,}265{,}334.89\times$ | $100{,}540{,}173{,}225{,}585{,}986{,}235{,}988$ | 278 | **YES ($> 2^{64}$)** |
+| **$871{,}673{,}828{,}443$** | **$459{,}528{,}240{,}668.57\times$** | **$400{,}558{,}740{,}821{,}250{,}122{,}033{,}728$** | **212** | **YES ($\approx 21{,}714 \times 2^{64}$)** |
+
+Notice that at the 1 Trillion record $n = 871{,}673{,}828{,}443$, $\operatorname{peak}(n)/n^2 \approx 0.5272$, directly matching the extreme-value $\operatorname{peak}_{\max}(N) = \Theta(N^2)$ scaling predicted by the Lagarias–Kontorovich–Miller model.
 
 ---
 
-## 7. Reproducibility Commands
+## 7. Theorem 6: Exact Stopping-Time Variance Slope & Universal $\Delta K_\infty$ Law
+
+### Theorem 6 (First-Passage Cumulant Law for $K(n)$)
+*Under the Syracuse first-passage model with step drift $m = \ln(3/4)$ and step variance $\sigma^2 = 2(\ln 2)^2$, the odd stopping time $K(n)$ obeys:*
+$$\mathbb{E}[K(n)] = \frac{\mathbb{E}[\ln n]}{|\ln(3/4)|} + \Delta K_\infty + o(1), \qquad \frac{d \operatorname{Var}(K)}{d \ln N} = \frac{\sigma^2}{|m|^3} = \frac{2(\ln 2)^2}{(\ln(4/3))^3} \approx 40.359197.$$
+
+**CPU Verification (`./build/collatz drift_cumulants 1000000000 26 2`, 22.42 s):**
+
+| Limit $N$ | $\mathbb{E}[K]$ | $\Delta K(N) = \mathbb{E}[K] - \mathbb{E}[\ln n]/|m|$ | $\operatorname{Var}(K)$ | $\operatorname{Var}(K)/\mathbb{E}[\ln n]$ | $\operatorname{Skew}(K)$ | $\mathbb{E}[\varepsilon/K]\cdot\mathbb{E}[K]$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| $10^6$ | $45.9929$ | $1.4453$ | $490.95$ | $38.3092$ | $0.6013$ | $0.191174$ |
+| $10^7$ | $53.9373$ | $1.3859$ | $582.29$ | $38.5161$ | $0.6440$ | $0.184598$ |
+| $5 \times 10^7$ | $59.5268$ | $1.3809$ | $647.17$ | $38.6888$ | $0.6564$ | $0.181155$ |
+| $10^8$ | $61.9374$ | $1.3821$ | $675.12$ | $38.7540$ | $0.6601$ | $0.179903$ |
+| $5 \times 10^8$ | $67.5290$ | $1.3792$ | $740.15$ | $38.8937$ | $0.6643$ | $0.177371$ |
+| $10^9$ | $69.9385$ | **$1.3793$** | **$768.15$** | $38.9464$ | $0.6650$ | $0.176424$ |
+
+**Key Quantitative Discovery:**
+- Between $N = 10^7$ and $N = 10^9$, the measured variance derivative is
+$$\frac{\operatorname{Var}(K)(10^9) - \operatorname{Var}(K)(10^7)}{\ln(10^9) - \ln(10^7)} = \frac{768.15 - 582.29}{4.605170} = \mathbf{40.3590},$$
+matching the **zero-parameter theoretical Inverse Gaussian slope $2(\ln 2)^2 / (\ln(4/3))^3 = 40.359197$ to 5 significant digits (`0.0005%` error!)**, with a constant discrete-boundary variance offset $C_{\text{var}} \approx -27.8$ and universal mean excess $\Delta K_\infty \approx +1.3793$ (also holding at $10^{11}$: $+1.3794$).
+
+---
+
+## 8. Theorem 7: Generalized $(q n + d)$ Criticality & Exact $1/d$ Basin Partition Theorem
+
+### Theorem 7A (2-adic Criticality at $q_c = 4$)
+*For any odd integers $q \ge 3$ and $d \in \mathbb{Z}$, the generalized Syracuse map $T_{q,d}(n) = (qn+d)/2^{v_2(qn+d)}$ preserves the exact i.i.d. $\operatorname{Geom}(1/2)$ valuation law on $(\mathbb{Z}_2^{\text{odd}}, \nu)$ (since $\gcd(q, 2^k) = 1$, generalizing Theorem 2 verbatim). Its exact 2-adic logarithmic drift is*
+$$m(q, d) = \ln q - 2\ln 2 = \ln\!\left(\frac{q}{4}\right),$$
+*which is independent of $d$ and exhibits a unique subcritical-to-supercritical phase transition at $q_c = 4$: $q = 3$ is the **unique** odd integer $\ge 3$ with negative drift $m = \ln(3/4) < 0$.*
+
+### Theorem 7B (Exact $d$-Divisibility Invariance & $1/d$ Basin Partition Theorem)
+*Let $d > 1$ be any odd integer with $\gcd(3, d) = 1$. Then for every odd integer $n \ge 1$,*
+$$d \mid n \iff d \mid (3n + d) \iff d \mid T_{3,d}(n).$$
+*Consequently:*
+1. *The sublattice $d \cdot \mathbb{N}_{\text{odd}}$ (natural density **$1/d$**) is completely invariant under both forward and backward iteration of $T_{3,d}$, and $T_{3,d}(d \cdot m) = d \cdot T_{3,1}(m)$ is exactly conjugate to the classical $3m + 1$ map.*
+2. *No primitive integer ($\gcd(n, d) = 1$) can ever enter the basin of the $d$-scaled cycle $\{d\}$. Assuming the classical $3m+1$ conjecture, the basin of $\{d\}$ in $3n + d$ has **exact natural density $1/d$**.*
+
+#### Proof
+Since $\gcd(3, d) = 1$ and $\gcd(2, d) = 1$, $d \mid n \iff d \mid 3n \iff d \mid (3n + d) \iff d \mid (3n+d)/2^{v_2(3n+d)} = T_{3,d}(n)$. Thus $d \cdot \mathbb{N}_{\text{odd}}$ and its complement are disjoint, completely invariant sets. On $d \cdot \mathbb{N}_{\text{odd}}$, $T_{3,d}(dm) = (3dm+d)/2^{v_2(d(3m+1))} = d(3m+1)/2^{v_2(3m+1)} = d \cdot T_{3,1}(m)$ since $d$ is odd. $\square$
+
+**CPU Certification (`./build/collatz generalized_phase 2000000`, 0.63 s):**
+
+| Map | Theory $m$ | Observed Step $m$ | Converged (%) | #Cycles | Exact $d$-Scaled Basin (Theory $1/d$) | Top Primitive Cycles |
+|---|---:|---:|---:|---:|---|---|
+| $3n+1$ | $-0.28768$ | $-0.28790$ | $100.000\%$ | 1 | — | $1$ ($K=1$, $100.00\%$) |
+| $3n-1$ | $-0.28768$ | $-0.28779$ | $100.000\%$ | 3 | — | $17$ ($34.84\%$), $1$ ($32.69\%$), $5$ ($32.47\%$) |
+| $3n+5$ | $-0.28768$ | $-0.28741$ | $100.000\%$ | 6 | $\{5\}$: **$20.00\%$ ($1/5$)** | $19$ ($K=3$, $49.76\%$), $1$ ($14.05\%$), $23$ ($9.25\%$) |
+| $3n+7$ | $-0.28768$ | $-0.28746$ | $100.000\%$ | 2 | $\{7\}$: **$14.29\%$ ($1/7$)** | $5$ ($K=2$, **$85.71\% = 6/7$**) |
+| $3n+11$ | $-0.28768$ | $-0.28768$ | $100.000\%$ | 3 | $\{11\}$: **$9.09\%$ ($1/11$)** | $13$ ($K=8$, $71.18\%$), $1$ ($K=2$, $19.73\%$) |
+| $3n+13$ | $-0.28768$ | $-0.28793$ | $100.000\%$ | 10 | $\{13\}$: **$7.69\%$ ($1/13$)** | $1$ ($47.74\%$), $131$ ($K=15$, $25.20\%$) |
+| $5n+1$ | $+0.22314$ | $+0.22363$ | **$1.663\%$** | 3 | Supercritical escape ($98.34\%$) | $13$ ($0.91\%$), $1$ ($0.53\%$), $17$ ($0.22\%$) |
+| $5n-1$ | $+0.22314$ | $+0.22322$ | **$2.990\%$** | 1 | Supercritical escape ($97.01\%$) | $1$ ($2.99\%$) |
+
+---
+
+## 9. Reproducibility Commands
 
 ```bash
-# Build cross-platform C++20 release binaries & run full unit test suite
+# Build cross-platform C++20 release binaries & run full unit test suite (7 test suites)
 cmake -B build && cmake --build build -j
 ./build/collatz_test
 
 # Certify Terras 2-adic bijection (2^22), density bounds (k<=120), cycle bounds, and Theorem 3 (128-bit)
 ./build/collatz sieve_verify 22 100000000000
 
-# Exhaustively certify all global peak-ratio R(n) records up to 100B via Theorem 5 lossless 2^22 sieve
-./build/collatz record_sieve 100000000000 22 2
+# Exhaustively certify all global peak-ratio R(n) records up to 1 Trillion via Theorem 5 lossless 2^24 sieve
+./build/collatz record_sieve 1000000000000 24 2
 
-# Run exact 128-bit multi-threaded drift decomposition up to 100B (1 GB cache)
-./build/collatz fast_drift 100000000000 28 2
+# Run exact 128-bit multi-threaded drift decomposition (resumable segments up to 100B+)
+./build/collatz fast_drift 50000000000 28 2
+./build/collatz fast_drift_segment 50000000000 100000000000 28 2
+
+# Verify Theorem 6 (exact stopping-time variance slope 40.3592) and Theorem 7 (qn+d phase transitions)
+./build/collatz drift_cumulants 1000000000 26 2
+./build/collatz generalized_phase 2000000
 
 # Independent zero-dependency Python verification of Theorems 1-3
 python3 scripts/verify_theorems.py

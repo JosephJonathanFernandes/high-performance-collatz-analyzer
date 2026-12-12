@@ -48,6 +48,8 @@
 #include "research/TwoAdicSieveVerifier.hpp"
 #include "research/FastDriftResearchModule.hpp"
 #include "research/RecordSieveAnalyzer.hpp"
+#include "research/GeneralizedCollatzAnalyzer.hpp"
+#include "research/DriftCumulantAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -282,6 +284,14 @@ int main(int argc, char* argv[]) {
         int sieve_k = (argc > 3) ? stoi(argv[3]) : 22;
         int threads = (argc > 4) ? stoi(argv[4]) : 0;
         RecordSieveAnalyzer::analyze(limit, sieve_k, threads);
+    }
+    else if (module == "generalized_phase") {
+        GeneralizedCollatzAnalyzer::analyze(limit);
+    }
+    else if (module == "drift_cumulants") {
+        uint32_t cache_bits = (argc > 3) ? static_cast<uint32_t>(stoul(argv[3])) : 26u;
+        int threads = (argc > 4) ? stoi(argv[4]) : 0;
+        DriftCumulantAnalyzer::analyze(limit, cache_bits, threads);
     }
     else if (module == "all") {
         std::cout << "Running the 7 Core Research Paper Modules at limit: " << limit << "\n\n";

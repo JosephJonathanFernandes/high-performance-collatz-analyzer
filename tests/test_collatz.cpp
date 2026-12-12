@@ -8,6 +8,7 @@
 #include "../src/collatz/FastSyracuseEngine.hpp"
 #include "../src/research/TwoAdicSieveVerifier.hpp"
 #include "../src/research/RecordSieveAnalyzer.hpp"
+#include "../src/research/GeneralizedCollatzAnalyzer.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -97,6 +98,22 @@ void test_record_sieve() {
     std::cout << "[PASS] RecordSieveAnalyzer (Theorem 5 lossless 2-adic sieve) tests\n";
 }
 
+void test_generalized_phase() {
+    auto r3p1 = GeneralizedCollatzAnalyzer::analyze_system(3, 1, 10000);
+    assert(r3p1.cycles.size() == 1 && r3p1.cycles[0].min_odd == 1);
+
+    // 3n-1 on positive odds has exactly 3 cycles: {1}, {5,7}, and {17,25,37,55,41,61,91,...}
+    auto r3m1 = GeneralizedCollatzAnalyzer::analyze_system(3, -1, 10000);
+    assert(r3m1.cycles.size() == 3);
+
+    // 5n+1 is supercritical (drift ln(5/4) > 0): most trajectories diverge, yet cycles {1, 13, 17} exist
+    auto r5p1 = GeneralizedCollatzAnalyzer::analyze_system(5, 1, 5000);
+    assert(r5p1.diverged_or_escaped > r5p1.converged);
+    assert(r5p1.cycles.size() >= 3);
+
+    std::cout << "[PASS] GeneralizedCollatzAnalyzer (3n+1, 3n-1, 5n+1 phase transition) tests\n";
+}
+
 void run_all_tests() {
     try {
         test_collatz_map();
@@ -105,6 +122,7 @@ void run_all_tests() {
         test_fast_syracuse_and_theorem1();
         test_two_adic_sieve_and_theorems();
         test_record_sieve();
+        test_generalized_phase();
         std::cout << "All unit tests passed successfully.\n";
     } catch (const std::exception& e) {
         std::cerr << "[FAIL] Test exception: " << e.what() << "\n";
