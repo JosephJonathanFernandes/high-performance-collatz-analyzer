@@ -266,9 +266,43 @@ def audit_7_wave4_lkm_and_coalescence():
     print(f"[AUDIT PASS] 7. Wave 4 verified: 500B glide CSV exact, LKM (k*={k_s:.6f}, v*={v_s:.6f}, s*={s_s:.6f}), coalescence k=10: 351/1024!")
 
 
+def audit_8_wave5_1t_glide_and_diophantine():
+    # 1. Independently verify 1 Trillion global glide champion n = 898,696,369,947
+    gt = exact_collatz_stats(898696369947)
+    assert gt["comp_glide"] == 550, f"Expected comp_glide 550, got {gt['comp_glide']}"
+    assert gt["std_glide"] == 897, f"Expected std_glide 897, got {gt['std_glide']}"
+
+    # 2. Independently verify every Diophantine 1-cycle in diophantine_1cycles_3n_plus_d.csv
+    p_dio = "data/csv/diophantine_1cycles_3n_plus_d.csv"
+    assert os.path.exists(p_dio), f"Missing {p_dio}"
+    with open(p_dio) as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        d, a, b, M, n0 = int(r["d"]), int(r["a"]), int(r["b"]), int(r["M"]), int(r["n0"])
+        assert ((1 << (a + b)) - (3 ** a)) * M == d * ((1 << b) - 1)
+        assert M * (1 << a) - d == n0
+        cur = n0
+        for i in range(a):
+            nxt = 3 * cur + d
+            assert nxt % 2 == 0
+            cur = nxt // 2
+            if i < a - 1:
+                assert cur % 2 == 1
+        assert cur == n0 * (1 << b)
+
+    # 3. Verify Theorem 13 CRT coupling CSV
+    p_crt = "data/csv/crt_2_3_adic_coupling.csv"
+    assert os.path.exists(p_crt), f"Missing {p_crt}"
+    with open(p_crt) as f:
+        crows = {(r["direction"], int(r["residue_mod3"])): float(r["emp_mean_v2"]) for r in csv.DictReader(f)}
+    gap = crows[("dest", 1)] - crows[("dest", 2)]
+    assert abs(gap - 1.0) < 1e-4, f"Unexpected CRT gap: {gap}"
+    print(f"[AUDIT PASS] 8. Wave 5 verified: 1T glide champion n=898,696,369,947 (comp=550, std=897), all {len(rows)} Diophantine 1-cycles, CRT gap={gap:.6f}!")
+
+
 if __name__ == "__main__":
     print("=" * 78)
-    print("FULL ZERO-HALLUCINATION INDEPENDENT AUDIT (WAVES 1-4, THEOREMS 1-12)")
+    print("FULL ZERO-HALLUCINATION INDEPENDENT AUDIT (WAVES 1-5, THEOREMS 1-14)")
     print("=" * 78)
     audit_1_peak_ratio_records()
     audit_2_glide_records()
@@ -277,6 +311,7 @@ if __name__ == "__main__":
     audit_5_exact_rational_three_adic_pi2()
     audit_6_cumulant_variance_slope()
     audit_7_wave4_lkm_and_coalescence()
+    audit_8_wave5_1t_glide_and_diophantine()
     print("=" * 78)
-    print("ALL 7 INDEPENDENT AUDITS PASSED WITH ZERO DISCREPANCIES!")
+    print("ALL 8 INDEPENDENT AUDITS PASSED WITH ZERO DISCREPANCIES!")
     print("=" * 78)

@@ -13,6 +13,7 @@
 #include "../src/research/GlideSieveAnalyzer.hpp"
 #include "../src/research/LargeDeviationAnalyzer.hpp"
 #include "../src/research/CoalescenceAnalyzer.hpp"
+#include "../src/research/DiophantineCycleProver.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -158,6 +159,19 @@ void test_large_deviation_and_coalescence() {
     std::cout << "[PASS] LargeDeviationAnalyzer (k*=25.385, v*=41.678, s*=67.063) & CoalescenceAnalyzer (k=3: 12.5%) tests\n";
 }
 
+void test_diophantine_1cycles() {
+    auto s1 = DiophantineCycleProver::find_all_1cycles(1, 75);
+    assert(s1.size() == 1 && s1[0].n0 == 1 && s1[0].a == 1 && s1[0].b == 1);
+
+    auto sm1 = DiophantineCycleProver::find_all_1cycles(-1, 75);
+    assert(sm1.size() == 1 && sm1[0].n0 == 5 && sm1[0].a == 2 && sm1[0].b == 1); // b>=1 unique 1-cycle {5,7}
+
+    auto s7 = DiophantineCycleProver::find_all_1cycles(7, 75);
+    assert(s7.size() == 2); // n0 = 7 (d-scaled) and n0 = 5 (primitive)
+
+    std::cout << "[PASS] DiophantineCycleProver (Theorem 14 exact 128-bit 1-cycle certification) tests\n";
+}
+
 void run_all_tests() {
     try {
         test_collatz_map();
@@ -170,6 +184,7 @@ void run_all_tests() {
         test_three_adic_nilpotency();
         test_glide_sieve();
         test_large_deviation_and_coalescence();
+        test_diophantine_1cycles();
         std::cout << "All unit tests passed successfully.\n";
     } catch (const std::exception& e) {
         std::cerr << "[FAIL] Test exception: " << e.what() << "\n";

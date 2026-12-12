@@ -284,6 +284,157 @@ public:
 
         DataExporter::export_csv("global_glide_records_" + std::to_string(limit) + ".csv", csv.str());
     }
+
+    /**
+     * @brief Resumable segment scan over (start_exclusive, end_inclusive] for all n achieving
+     *        compressed_glide > floor_comp (e.g. floor_comp = 547 for (500B, 1T]).
+     */
+    static void analyze_segment(
+        uint64_t start_exclusive,
+        uint64_t end_inclusive,
+        uint32_t floor_comp = 547,
+        int sieve_k = 24,
+        int num_threads = 0)
+    {
+        if (num_threads <= 0) {
+            num_threads = static_cast<int>(std::thread::hardware_concurrency());
+            if (num_threads <= 0) num_threads = 2;
+        }
+
+        std::cout << "\n========================================================\n";
+        std::cout << "Research Module 36b: Resumable Segment Glide Record Sieve\n";
+        std::cout << "Segment      : (" << start_exclusive << ", " << end_inclusive << "]\n";
+        std::cout << "Floor Glide  : > " << floor_comp << " compressed steps | Sieve: 2^" << sieve_k << "\n";
+        std::cout << "========================================================\n\n";
+
+        auto t0 = std::chrono::steady_clock::now();
+        auto survivors = RecordSieveAnalyzer::build_survivors(sieve_k);
+
+        uint64_t q_start = start_exclusive >> sieve_k;
+        uint64_t q_end = end_inclusive >> sieve_k;
+        uint64_t total_q = (q_end >= q_start) ? (q_end - q_start + 1ULL) : 0ULL;
+        int active = std::min<int>(num_threads, static_cast<int>(std::max<uint64_t>(1, total_q)));
+
+        struct LocalRes {
+            std::vector<GlideRecord> hits;
+            uint64_t tested = 0;
+        };
+        std::vector<LocalRes> t_res(active);
+        std::vector<std::thread> threads;
+        threads.reserve(active);
+        uint64_t q_chunk = total_q / active;
+
+        for (int t = 0; t < active; ++t) {
+            uint64_t q_lo = q_start + static_cast<uint64_t>(t) * q_chunk;
+            uint64_t q_hi = (t == active - 1) ? q_end : (q_lo + q_chunk - 1ULL);
+
+            threads.emplace_back([&, t, q_lo, q_hi]() {
+                LocalRes loc;
+                static constexpr uint64_t SAFE_3X1 = (UINT64_MAX - 1ULL) / 3ULL;
+                uint32_t local_best = floor_comp;
+
+                for (uint64_t q = q_lo; q <= q_hi; ++q) {
+                    const uint64_t base_n = q << sieve_k;
+                    for (const auto& sc : survivors) {
+                        uint64_t n = base_n | sc.r;
+                        if (n <= start_exclusive) continue;
+                        if (n > end_inclusive) break;
+                        ++loc.tested;
+
+                        uint64_t cur64 = sc.pow3 * q + sc.offset;
+                        uint32_t comp = static_cast<uint32_t>(sieve_k);
+
+                        if (cur64 >= n) {
+                            while (cur64 >= n) {
+                                if (cur64 >= SAFE_3X1) [[unlikely]] {
+                                    u128 cur128 = cur64;
+                                    while (cur128 >= n) {
+                                        if (cur128 & 1u) {
+                                            cur128 = (cur128 * 3u + 1u) >> 1;
+                                            ++comp;
+                                        } else {
+                                            uint32_t tz = ctz128(cur128);
+                                            u128 shifted = cur128 >> tz;
+                                            if (shifted < n) {
+                                                while (cur128 >= n) { cur128 >>= 1; ++comp; }
+                                                break;
+                                            }
+                                            cur128 = shifted;
+                                            comp += tz;
+                                        }
+                                    }
+                                    break;
+                                }
+                                if (cur64 & 1ULL) {
+                                    cur64 = (cur64 * 3ULL + 1ULL) >> 1;
+                                    ++comp;
+                                } else {
+                                    uint32_t tz = static_cast<uint32_t>(std::countr_zero(cur64));
+                                    uint64_t shifted = cur64 >> tz;
+                                    if (shifted < n) {
+                                        while (cur64 >= n) { cur64 >>= 1; ++comp; }
+                                        break;
+                                    }
+                                    cur64 = shifted;
+                                    comp += tz;
+                                }
+                            }
+                        }
+
+                        if (comp > local_best) [[unlikely]] {
+                            local_best = comp;
+                            loc.hits.push_back(compute_exact_glide(n));
+                        }
+                    }
+                }
+                t_res[t] = std::move(loc);
+            });
+        }
+
+        for (auto& th : threads) th.join();
+
+        uint64_t tested = 0;
+        std::vector<GlideRecord> all_hits;
+        for (const auto& r : t_res) {
+            tested += r.tested;
+            all_hits.insert(all_hits.end(), r.hits.begin(), r.hits.end());
+        }
+        std::sort(all_hits.begin(), all_hits.end(),
+                  [](const GlideRecord& a, const GlideRecord& b) { return a.n < b.n; });
+
+        std::vector<GlideRecord> new_records;
+        uint32_t best = floor_comp;
+        for (const auto& h : all_hits) {
+            if (h.compressed_glide > best) {
+                best = h.compressed_glide;
+                new_records.push_back(h);
+            }
+        }
+
+        auto t1 = std::chrono::steady_clock::now();
+        double sec = std::chrono::duration<double>(t1 - t0).count();
+        std::cout << "  Candidates evaluated : " << tested << "  (" << std::fixed << std::setprecision(2)
+                  << (static_cast<double>(end_inclusive - start_exclusive) / std::max<double>(1.0, static_cast<double>(tested)))
+                  << "x lossless speedup)\n";
+        std::cout << "  Elapsed time         : " << sec << " s\n\n";
+
+        std::stringstream csv;
+        csv << "n,compressed_glide,standard_glide,completeness\n";
+        for (const auto& r : new_records) {
+            std::cout << "  NEW RECORD: n = " << r.n << "  | comp = " << r.compressed_glide
+                      << "  | std = " << r.standard_glide
+                      << "  | completeness = " << std::setprecision(4) << r.completeness << "\n";
+            csv << r.n << "," << r.compressed_glide << "," << r.standard_glide << ","
+                << std::fixed << std::setprecision(6) << r.completeness << "\n";
+        }
+        if (new_records.empty()) {
+            std::cout << "  No integer in segment exceeded floor glide " << floor_comp << ".\n";
+        }
+
+        DataExporter::export_csv(
+            "global_glide_segment_" + std::to_string(start_exclusive) + "_" + std::to_string(end_inclusive) + ".csv",
+            csv.str());
+    }
 };
 
 } // namespace research

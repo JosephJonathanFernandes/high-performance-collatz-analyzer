@@ -336,11 +336,12 @@ Substituting $c_r(d) = v_r \lambda^d$ into the $c_4$ recurrence gives $\lambda v
 
 ---
 
-## 11. Theorem 10: 500B Lossless Glide Record Sieve & Exact Terras Tail Verification
+## 11. Theorem 10: 1 Trillion ($10^{12}$) Lossless Glide Record Sieve & Exact Terras Tail Verification
 
-**CPU Certification (`./build/collatz glide_sieve 500000000000 24 2`, 337.05 s / 5.6 min on 2 cores):**
-- Using our lossless $2^{24}$ 2-adic sieve (**58.49× speedup**, `8,548,881,332` surviving candidates evaluated out of $5 \times 10^{11}$), we exhaustively certified every global glide record $\sigma(n) = \inf\{k \ge 1 : C^{(k)}(n) < n\}$ up to **$5 \times 10^{11}$** (`data/csv/global_glide_records_500000000000.csv`):
-  - **500B Unbeaten Global Glide Champion:** $n = 12{,}235{,}060{,}455$ with **547 compressed steps / 892 standard steps** (completeness $\gamma = 38.4026$; no integer in $(12.2\text{B}, 500\text{B}]$ exceeds 547 compressed steps).
+**CPU Certification (`glide_sieve 500000000000 24 2` + `glide_sieve_segment 500000000000 1000000000000 547 24 2`):**
+- Using our lossless $2^{24}$ 2-adic sieve (**58.54× speedup**, `17,089,660,745` surviving candidates evaluated out of $10^{12}$ across two segments: `337.05 s` for $[1, 500\text{B}]$ + `363.87 s` for $(500\text{B}, 1\text{T}]$), we exhaustively certified every global glide record $\sigma(n) = \inf\{k \ge 1 : C^{(k)}(n) < n\}$ up to **$10^{12}$ (1 Trillion)**:
+  - **500B Champion:** $n = 12{,}235{,}060{,}455$ with **547 compressed / 892 standard steps** (completeness $\gamma = 38.4026$).
+  - **1 Trillion ($10^{12}$) Global Glide Champion:** **$n = 898{,}696{,}369{,}947$** with **550 compressed / 897 standard steps** (completeness $\gamma = 32.5895$; independently verified in pure Python big-int arithmetic).
 - Across $5 \times 10^{11}$ integers, the empirical survival tail $P(\sigma(n) > k)$ matches our exact Terras Lattice-DP density $\delta(k)$ (Theorem 4A) to **7 digits at $k = 30$** (`1.189418e-02` vs `1.189418e-02`), **6 digits at $k = 40$** (`5.823343e-03` vs `5.823345e-03`) and **$k = 60$** (`1.922186e-03` vs `1.922191e-03`), and **5 digits at $k = 80, 100$** (`6.6441e-04` vs `6.6440e-04`, `2.3870e-04` vs `2.3868e-04`).
 
 ---
@@ -377,10 +378,48 @@ Across all $5 \times 10^7$ integers, empirical $P(S(n) = S(n+1)) = \mathbf{50.78
 
 ---
 
-## 14. Reproducibility & Zero-Hallucination Audit Commands
+## 14. Theorem 13: Exact CRT $(2^a, 3^b)$-adic Asymmetric Coupling & 1-Bit Contraction Gap
+
+### Theorem 13 (Forward Independence vs. Backward Parity Lock on $\mathbb{Z}_2^{\text{odd}} \times \mathbb{Z}_3$)
+*Let $T(n) = (3n+1)/2^{v_2(3n+1)}$ on odd integers $n \ge 1$. Then:*
+1. *(Forward CRT Independence)* Because $\gcd(2^{a+1}, 3^m) = 1$, for every residue $r \in \mathbb{Z}/3^m\mathbb{Z}$, the valuation $v_2(3n+1)$ is **exact $\operatorname{Geom}(1/2)$ independent of $n \bmod 3^m$**, with $\mathbb{E}[v_2(3n+1) \mid n \equiv r \pmod 3] = 2$ for all $r \in \{0, 1, 2\}$.
+2. *(Backward 3-adic Parity Lock & Exact 1-Bit Contraction Gap)* Because $3n + 1 \equiv 1 \pmod 3$, the image $T(n) \equiv 2^{-v_2(3n+1)} \pmod 3$ never hits $0 \pmod 3$, and satisfies $T(n) \equiv 1 \pmod 3 \iff v_2(3n+1)$ is **even**, while $T(n) \equiv 2 \pmod 3 \iff v_2(3n+1)$ is **odd**. Consequently, on $(\mathbb{Z}_2^{\text{odd}}, \nu)$:
+$$\mathbb{E}[v_2 \mid T(n) \equiv 1 \pmod 3] = \frac{8}{3} \approx 2.666667 \quad (\text{drift } \ln 3 - \tfrac{8}{3}\ln 2 = -0.749780),$$
+$$\mathbb{E}[v_2 \mid T(n) \equiv 2 \pmod 3] = \frac{5}{3} \approx 1.666667 \quad (\text{drift } \ln 3 - \tfrac{5}{3}\ln 2 = -0.056633),$$
+*yielding an **exact 1.000000-bit ($\ln 2$) contraction gap** between iterates $\equiv 1$ vs. $\equiv 2 \pmod 3$.*
+
+#### Proof
+For $V \sim \operatorname{Geom}(1/2)$ on $\{1, 2, \dots\}$, $P(V \text{ odd}) = \sum_{k=0}^\infty 2^{-(2k+1)} = \frac{2}{3}$ and $\sum_{k=0}^\infty (2k+1) 2^{-(2k+1)} = \frac{10}{9}$, giving $\mathbb{E}[V \mid V \text{ odd}] = \frac{10/9}{2/3} = \frac{5}{3}$. Since $V$ even $\iff V - 1$ odd, $\mathbb{E}[V \mid V \text{ even}] = \frac{5}{3} + 1 = \frac{8}{3}$. $\square$
+
+**CPU Certification (`./build/collatz crt_adic 100000000`, 0.18 s across 50M odd integers):**
+- Forward: $\mathbb{E}[v_2 \mid n \equiv 0, 1, 2 \pmod 3] = 2.00000000,\; 2.00000000,\; 2.00000018$.
+- Backward: $\mathbb{E}[v_2 \mid T \equiv 1] = 2.66666919$ (drift $-0.749782$), $\mathbb{E}[v_2 \mid T \equiv 2] = 1.66666545$ (drift $-0.056632$), measured gap = **$1.00000374$** (exact theory: $1.00000000$).
+
+---
+
+## 15. Theorem 14: Exact Diophantine 1-Cycle Classifier for $3n + d$
+
+### Theorem 14 (Exact Generalized Steiner 1-Cycle Equation)
+*For any odd integer $d \neq 0$, a 1-cycle of $T_{3,d}(n) = (3n+d)/2^{v_2(3n+d)}$ consisting of $a \ge 1$ ascending steps ($v_2 = 1$) followed by $b \ge 1$ extra divisions by $2$ (final $v_2 = b + 1$) starts at $n_0 = M \cdot 2^a - d$ ($M \ge 1$) if and only if*
+$$(2^{a+b} - 3^a)\, M = d\,(2^b - 1).$$
+
+#### Proof
+By Theorem 3A generalized to $3n+d$, starting at $n_0 = M\cdot 2^a - d$, each step $(3x+d)/2$ sends $3^j M\cdot 2^{a-j} - d \mapsto 3^{j+1} M\cdot 2^{a-j-1} - d$. After $a$ steps we reach $3^a M - d$; dividing by $2^b$ returns to $n_0 = M\cdot 2^a - d$ iff $2^b(M\cdot 2^a - d) = 3^a M - d \iff (2^{a+b} - 3^a) M = d(2^b - 1)$. $\square$
+
+**Exact 128-bit Exhaustive Certification (`./build/collatz cycle_diophantine`, $1 \le a \le 75$, 0.000 s):**
+- **$3n+1$:** Unique solution $(a=1, b=1, M=1, n_0=1)$ — zero non-trivial 1-cycles!
+- **$3n-1$:** Unique $b \ge 1$ solution $(a=2, b=1, M=1, n_0=5)$ — the primitive cycle $\{5, 7\}$.
+- **$3n+5$:** $n_0 = 5$ ($d$-scaled), $n_0 = 1$ ($a=1,b=2$), and **$n_0 = 19$** ($a=3,b=2$, the 49.76%-basin cycle!).
+- **$3n+7$:** $n_0 = 7$ ($d$-scaled) and **$n_0 = 5$** ($a=2,b=2$, the 85.71%-basin cycle!).
+- **$3n+11$:** $n_0 = 11$ ($d$-scaled) and **$n_0 = 1$** ($a=2,b=4$).
+- **$3n+13$:** $n_0 = 13$ ($d$-scaled), $n_0 = 1$ ($a=1,b=3$), and **$n_0 = 211$** ($a=5,b=3$).
+
+---
+
+## 16. Reproducibility & Zero-Hallucination Audit Commands
 
 ```bash
-# Build cross-platform C++20 release binaries & run full unit test suite (10 test suites)
+# Build cross-platform C++20 release binaries & run full unit test suite (11 test suites)
 cmake -B build && cmake --build build -j
 ./build/collatz_test
 
@@ -391,19 +430,22 @@ python3 scripts/verify_theorems.py
 # Certify Terras 2-adic bijection (2^22), density bounds (k<=120), cycle bounds, and Theorem 3 (128-bit)
 ./build/collatz sieve_verify 22 100000000000
 
-# Exhaustively certify global peak-ratio R(n) records to 1 Trillion & glide records to 500B (lossless 2^24 sieve)
+# Exhaustively certify global peak-ratio R(n) & glide records to 1 Trillion (lossless 2^24 sieve)
 ./build/collatz record_sieve 1000000000000 24 2
 ./build/collatz glide_sieve 500000000000 24 2
+./build/collatz glide_sieve_segment 500000000000 1000000000000 547 24 2
 
 # Run exact 128-bit multi-threaded drift decomposition (resumable segments up to 100B+)
 ./build/collatz fast_drift 50000000000 28 2
 ./build/collatz fast_drift_segment 50000000000 100000000000 28 2
 
-# Verify Theorems 6, 7, 8, 11, and 12
+# Verify Theorems 6, 7, 8, 11, 12, 13, and 14
 ./build/collatz drift_cumulants 1000000000 26 2
 ./build/collatz generalized_phase 2000000
 ./build/collatz transfer_spectrum 100000000
 ./build/collatz large_dev 100000000 26
 ./build/collatz coalescence 50000000 20
+./build/collatz crt_adic 100000000
+./build/collatz cycle_diophantine
 ```
 

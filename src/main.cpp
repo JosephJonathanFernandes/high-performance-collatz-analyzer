@@ -54,6 +54,8 @@
 #include "research/GlideSieveAnalyzer.hpp"
 #include "research/LargeDeviationAnalyzer.hpp"
 #include "research/CoalescenceAnalyzer.hpp"
+#include "research/CRTAdicCouplingAnalyzer.hpp"
+#include "research/DiophantineCycleProver.hpp"
 
 using namespace collatz;
 using namespace collatz::research;
@@ -312,6 +314,19 @@ int main(int argc, char* argv[]) {
     else if (module == "coalescence") {
         int max_k = (argc > 3) ? stoi(argv[3]) : 20;
         CoalescenceAnalyzer::analyze(limit, max_k);
+    }
+    else if (module == "crt_adic") {
+        CRTAdicCouplingAnalyzer::analyze(limit);
+    }
+    else if (module == "cycle_diophantine") {
+        DiophantineCycleProver::analyze();
+    }
+    else if (module == "glide_sieve_segment") {
+        uint64_t end_lim = (argc > 3) ? stoull(argv[3]) : (limit + 1000000ULL);
+        uint32_t floor_comp = (argc > 4) ? static_cast<uint32_t>(stoul(argv[4])) : 547u;
+        int sieve_k = (argc > 5) ? stoi(argv[5]) : 24;
+        int threads = (argc > 6) ? stoi(argv[6]) : 0;
+        GlideSieveAnalyzer::analyze_segment(limit, end_lim, floor_comp, sieve_k, threads);
     }
     else if (module == "all") {
         std::cout << "Running the 7 Core Research Paper Modules at limit: " << limit << "\n\n";
