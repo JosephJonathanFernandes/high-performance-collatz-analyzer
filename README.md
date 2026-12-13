@@ -130,4 +130,4 @@ To avoid conflating exploratory diagnostics with the main finite-size drift scal
 
 - **Summary Page & Plots (GitHub Pages):** [`docs/index.html`](docs/index.html) deployed automatically via [`.github/workflows/pages.yml`](.github/workflows/pages.yml) to <https://josephjonathanfernandes.github.io/high-performance-collatz-analyzer/>.
 - **Contributing:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to add a new module with `CHECK()` unit tests, overflow guards, and golden CSV checksums.
-- **Citation & Zenodo DOI:** See [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Status: **research notes, not peer reviewed**.
+- **Citation & Zenodo DOI:** <https://doi.org/10.5281/zenodo.25160627> · See [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Status: **research notes, not peer reviewed**.

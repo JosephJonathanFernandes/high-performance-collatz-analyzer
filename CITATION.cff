@@ -6,6 +6,8 @@ authors:
   - family-names: "Fernandes"
     given-names: "Joseph Jonathan"
 repository-code: "https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer"
+doi: "10.5281/zenodo.25160627"
+version: "1.0.0"
 license: MIT
 date-released: 2026-12-13
 keywords:
