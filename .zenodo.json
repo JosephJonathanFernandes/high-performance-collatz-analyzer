@@ -1,0 +1,18 @@
+{
+  "title": "high-performance-collatz-analyzer: Finite-Size Scaling of Trajectory-Averaged Drift in the Collatz Map",
+  "upload_type": "software",
+  "description": "Status: research notes, not peer reviewed. A cross-platform C++20 empirical study of finite-size scaling in trajectory-averaged logarithmic drift versus pooled per-step drift in the Collatz (3n+1) map through 10^11 using exact 128-bit arithmetic and Neumaier compensated summation. Nothing in this repository proves the Collatz conjecture.",
+  "creators": [
+    {
+      "name": "Fernandes, Joseph Jonathan"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "collatz-conjecture",
+    "finite-size-scaling",
+    "computational-mathematics",
+    "number-theory",
+    "high-performance-computing"
+  ]
+}

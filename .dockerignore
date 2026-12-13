@@ -1,0 +1,6 @@
+.git
+build
+**/__pycache__
+*.o
+*.exe
+_site
