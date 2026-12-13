@@ -3,6 +3,7 @@
 #include <unordered_map>
 #include <vector>
 #include "CollatzResult.h"
+#include "CheckedMath.hpp"
 
 namespace collatz {
 
@@ -46,7 +47,7 @@ public:
                 if ((current & 1) == 0) {
                     current >>= 1; 
                 } else {
-                    current = current * 3 + 1;
+                    current = checked_3n_plus_1_i64(current);
                 }
                 
                 if (current > peak) {
