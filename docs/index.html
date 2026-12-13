@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finite-Size Scaling of Trajectory-Averaged Drift in the Collatz Map</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171e26;
+      --border: #26313d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --warn-bg: #2b2111;
+      --warn-border: #d29922;
+      --ok: #3fb950;
+      --bad: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 { margin: 0 0 0.75rem; font-size: 2rem; line-height: 1.25; }
+    h2 { margin: 2.25rem 0 0.75rem; font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; color: var(--accent); }
+    p { margin: 0.6rem 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .links a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .caveat {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+    }
+    .caveat strong { color: #f2cc60; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child, th.left, td.left { text-align: left; }
+    th { background: #1d2630; color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .miss { color: var(--bad); font-weight: 600; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Status: research notes, not peer reviewed</div>
+      <h1>Finite-Size Scaling of Trajectory-Averaged Drift in the Collatz Map</h1>
+      <p>
+        A cross-platform C++20 empirical study of unweighted per-trajectory logarithmic drift
+        <code>&mu;<sub>traj</sub>(N)</code> versus pooled per-step drift <code>&mu;<sub>step</sub>(N)</code>
+        in the odd-to-odd Syracuse map across <code>10<sup>6</sup> &le; N &le; 10<sup>11</sup></code>
+        using exact 128-bit arithmetic and Neumaier compensated summation.
+      </p>
+      <div class="links">
+        <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer">GitHub Repository</a>
+        <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/docs/FINITE_SIZE_DRIFT_NOTE.md">Focused Manuscript</a>
+        <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/docs/SCIENTIFIC_AUDIT.md">Scientific Validity Audit</a>
+        <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/docs/prior_art.md">Prior Art</a>
+        <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/docs/OVERFLOW_AUDIT.md">Overflow Audit</a>
+        <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/docs/WRITEUP_PLAN.md">Writeup &amp; Review Plan</a>
+      </div>
+    </header>
+
+    <section class="caveat">
+      <strong>Scientific Caveats:</strong> Nothing in this project proves the Collatz conjecture.
+      <ul>
+        <li>All measurements cover finite ranges (<code>N &le; 10<sup>11</sup></code> for exact 128-bit drift decomposition; by comparison, Barina 2025 verified all <code>n &lt; 2<sup>71</sup></code>).</li>
+        <li><strong>No faster-than-heuristic contraction:</strong> Per-step pooled drift <code>&mu;<sub>step</sub>(N)</code> is <code>-0.283578</code> at 50M and <code>-0.284845</code> at 100B — slightly <em>slower</em> than <code>ln(3/4) = -0.287682</code> due to the positive <code>+1</code> perturbation.</li>
+        <li><strong>Truncated OLS CI excludes <code>ln(3/4)</code>:</strong> Unconstrained 3-param OLS gives <code>&acirc; = -0.291011</code> (OLS 95% CI <code>[-0.29140, -0.29062]</code>, 10k bootstrap CI <code>[-0.29200, -0.29060]</code>) because truncating <code>li(N)/N</code> at <code>1/ln<sup>2</sup>N</code> omits negative higher-order terms.</li>
+        <li><strong>Retired exploratory claims:</strong> Finding 1 (<code>R<sup>2</sup> = 0.9762</code>) is a post-hoc circular identity (pre-trajectory held-out <code>R<sup>2</sup> = 0.1052</code>; global drift <code>R<sup>2</sup> = 0.0011</code>), and Module 27 residual oscillations are <strong>not significant</strong> (raw <code>p = 0.173</code>, Bonferroni <code>p<sub>adj</sub> = 1.000</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>1. Per-Trajectory vs. Per-Step Pooled Drift (Exact 128-Bit, 1M &rarr; 100B)</h2>
+      <p>
+        The apparent gap between <code>&mu;<sub>traj</sub>(50M) = -0.349219</code> and <code>ln(3/4) = -0.287682</code>
+        is a finite-size Jensen-inequality effect (<code>E[1/K] &gt; 1/E[K]</code>) from unweighted per-trajectory averaging,
+        not faster per-step contraction.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Limit N</th>
+            <th>&mu;<sub>traj</sub>(N) (per-trajectory)</th>
+            <th>&mu;<sub>step</sub>(N) (per-step pooled)</th>
+            <th>ln(3/4) heuristic</th>
+            <th>uint64 Overflows Caught</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1,000,000</td><td>-0.37347939</td><td>-0.28196901</td><td>-0.28768207</td><td>0</td></tr>
+          <tr><td>10,000,000</td><td>-0.35742381</td><td>-0.28312713</td><td>-0.28768207</td><td>0</td></tr>
+          <tr><td>50,000,000</td><td>-0.34921927</td><td>-0.28357840</td><td>-0.28768207</td><td>0</td></tr>
+          <tr><td>1,000,000,000</td><td>-0.33813764</td><td>-0.28419560</td><td>-0.28768207</td><td>0</td></tr>
+          <tr><td>20,000,000,000</td><td>-0.33044746</td><td>-0.28464733</td><td>-0.28768207</td><td>0</td></tr>
+          <tr><td>50,000,000,000</td><td>-0.32856307</td><td>-0.28476253</td><td>-0.28768207</td><td>2</td></tr>
+          <tr><td>100,000,000,000</td><td>-0.32723503</td><td>-0.28484488</td><td>-0.28768207</td><td><strong>36</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Git-Audited Pre-Registered Predictions (Including Misses)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Record</th>
+            <th>Target N</th>
+            <th class="left">Model</th>
+            <th>Predicted &mu;<sub>traj</sub></th>
+            <th>Exact 128-bit &mu;<sub>traj</sub></th>
+            <th>Abs Error</th>
+            <th class="left">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>#1</td><td>20B</td><td class="left">Module 22 (12-pt fit)</td><td>-0.33043826</td><td>-0.33044746</td><td>9.20e-06</td><td class="left ok">Verified (0e545487)</td></tr>
+          <tr><td>#2</td><td>50B</td><td class="left">Earlier CLI (superseded)</td><td>-0.32999512</td><td>-0.32856307</td><td>1.43e-03</td><td class="left miss">Miss (reported)</td></tr>
+          <tr><td>#3</td><td>50B</td><td class="left">Frozen Module 25</td><td>-0.32859547</td><td>-0.32856307</td><td>3.24e-05</td><td class="left ok">Verified (366bac25)</td></tr>
+          <tr><td>#4</td><td>100B</td><td class="left">Frozen Module 25</td><td>-0.32727867</td><td>-0.32723503</td><td>4.36e-05</td><td class="left ok">Verified (366bac25)</td></tr>
+          <tr><td>#5</td><td>500B</td><td class="left">Frozen Module 25</td><td>-0.32454050</td><td>&mdash;</td><td>&mdash;</td><td class="left">Pending (95% PI: [-0.32480, -0.32428])</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Core Drift &amp; Archival Diagnostic Plots</h2>
+      <div class="grid">
+        <figure>
+          <img src="plots/drift_convergence.png" alt="Drift convergence across moduli" loading="lazy" />
+          <figcaption><strong>Drift Convergence (Fixed N=50M):</strong> Stability across residue moduli k=10..15 at fixed N, contrasted with finite-size shift across N=1M..100B.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/drift_scatter.png" alt="Stopping time vs logarithmic drift scatter" loading="lazy" />
+          <figcaption><strong>Odd-to-Odd Drift Spectrum:</strong> Residue-class drift vs. average stopping time (disjoint out-of-sample r=0.9145, R<sup>2</sup>=0.2479).</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/drift_law.png" alt="Stopping-time vs drift telescoping identity" loading="lazy" />
+          <figcaption><strong>Archived Finding 1 (Telescoping Identity):</strong> Circular post-hoc fit (R<sup>2</sup>=0.9762); pre-trajectory held-out R<sup>2</sup>=0.1052.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/markov_matrix.png" alt="Global v2 Markov transition matrix" loading="lazy" />
+          <figcaption><strong>Archived Finding 4 (v<sub>2</sub> Transitions):</strong> Global pairwise transition probabilities matching memoryless Geom(1/2) 2-adic Haar measure.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/residue_evolution.png" alt="Residue evolution across moduli" loading="lazy" />
+          <figcaption><strong>Archived Finding 5 (Residue Extremes):</strong> Empirical stopping-time behavior of 2<sup>k</sup>-1 and (2<sup>k</sup>-1)/3 classes.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/heatmap.png" alt="Binary difficulty heatmap" loading="lazy" />
+          <figcaption><strong>Archived Finding 7 (Binary Heatmap):</strong> Exploratory 64&times;64 binary-feature stopping-time grid.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/tree_growth.png" alt="Reverse Collatz tree growth" loading="lazy" />
+          <figcaption><strong>Archived Finding 8 (Reverse Tree Growth):</strong> BFS node counts vs. depth (empirical k=1.263729).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. One-Command Reproducibility (Native or Docker)</h2>
+      <pre><code># Native Linux/macOS (g++/clang++ C++20, CMake &gt;= 3.10, Python 3)
+bash scripts/reproduce_all.sh --verify
+python3 scripts/phase3_scientific_audit.py
+python3 scripts/full_audit.py
+
+# Reproducible Docker container
+docker build -t collatz-analyzer .
+docker run --rm collatz-analyzer</code></pre>
+    </section>
+
+    <footer>
+      Joseph Jonathan Fernandes &middot; MIT License &middot;
+      <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/CITATION.cff">CITATION.cff</a> &middot;
+      <a href="https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+    </footer>
+  </div>
+</body>
+</html>

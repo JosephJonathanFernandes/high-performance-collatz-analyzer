@@ -84,6 +84,13 @@ python3 scripts/full_audit.py
 .\scripts\build.bat
 ```
 
+```bash
+# Reproducible Docker container (builds & runs full verification + Phase 3 + independent audits)
+docker build -t collatz-analyzer .
+docker run --rm collatz-analyzer
+```
+*(VS Code Dev Containers are also supported via [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json).)*
+
 ---
 
 ## Archived Exploratory Modules & Extended Notes
@@ -119,6 +126,8 @@ To avoid conflating exploratory diagnostics with the main finite-size drift scal
 
 ---
 
-## Citation
+## Contributing, Pages & Citation
 
-See [CITATION.cff](CITATION.cff). Status: **research notes, not peer reviewed**.
+- **Summary Page & Plots (GitHub Pages):** [`docs/index.html`](docs/index.html) deployed automatically via [`.github/workflows/pages.yml`](.github/workflows/pages.yml) to <https://josephjonathanfernandes.github.io/high-performance-collatz-analyzer/>.
+- **Contributing:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to add a new module with `CHECK()` unit tests, overflow guards, and golden CSV checksums.
+- **Citation & Zenodo DOI:** See [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json). Status: **research notes, not peer reviewed**.
