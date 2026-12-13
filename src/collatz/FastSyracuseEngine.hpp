@@ -12,15 +12,9 @@
 #include <chrono>
 #include <sstream>
 #include <algorithm>
+#include "CheckedMath.hpp"
 
 namespace collatz {
-
-// 128-bit unsigned integer support (GCC / Clang on 64-bit platforms)
-#if defined(__SIZEOF_INT128__)
-using u128 = __uint128_t;
-#else
-#error "FastSyracuseEngine requires 128-bit integer support (__uint128_t)."
-#endif
 
 /**
  * @brief Count trailing zeros of a non-zero 128-bit unsigned integer.

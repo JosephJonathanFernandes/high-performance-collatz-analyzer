@@ -7,18 +7,39 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build_and_test:
-    runs-on: windows-latest
-    
+  build_test_and_golden:
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Configure CMake
-      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release
+      - name: Configure & Build (-Wall -Wextra -Wpedantic)
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
 
-    - name: Build
-      run: cmake --build ${{github.workspace}}/build --config Release
+      - name: Run C++ Unit Tests & 1M Naive Python Reference Check
+        run: |
+          ./build/collatz_test
+          python3 scripts/verify_core_1m.py ./build/collatz_test
 
-    - name: Test
-      working-directory: ${{github.workspace}}/build
-      run: ./Release/collatz_test.exe
+      - name: Verify Golden CSV Checksums
+        run: bash scripts/reproduce_all.sh --verify
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AddressSanitizer + UndefinedBehaviorSanitizer
+        run: |
+          g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic \
+            -fsanitize=address,undefined -fno-omit-frame-pointer \
+            -Isrc tests/test_collatz.cpp -lpthread -o collatz_test_asan
+          ./collatz_test_asan
+
+      - name: ThreadSanitizer
+        run: |
+          g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic \
+            -fsanitize=thread -fno-omit-frame-pointer \
+            -Isrc tests/test_collatz.cpp -lpthread -o collatz_test_tsan
+          ./collatz_test_tsan

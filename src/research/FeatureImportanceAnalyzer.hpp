@@ -47,18 +47,6 @@ public:
         };
 
         std::vector<ClassRow> rows;
-        for (unsigned long long r = 0; r < TRAIN_MODULO; ++r) {
-            // Reconstruct features from extract_features
-            NumberFeatures f =
-                CollatzFeatureEngine::extract_features(r, bit_width);
-            double aom = tr.class_avg_mult[r];
-            f.avg_odd_mult = aom;
-
-            // We need avg_steps — re-run a tiny simulation? No.
-            // Instead, use the model to predict — that's circular.
-            // Instead, store placeholder. We'll collect from simulation.
-            // NOTE: We do a secondary lightweight pass collecting (r, avg_steps).
-        }
 
         // Lightweight second pass: collect avg_steps per class (using stored totals)
         // Re-run simulation briefly to collect class stats
