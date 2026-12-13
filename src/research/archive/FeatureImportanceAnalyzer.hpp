@@ -10,7 +10,7 @@
 #include <string>
 #include <numeric>
 #include "CollatzFeatureEngine.hpp"
-#include "DataExporter.hpp"
+#include "../DataExporter.hpp"
 
 namespace collatz {
 namespace research {

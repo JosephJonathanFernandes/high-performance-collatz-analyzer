@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <chrono>
-#include "DataExporter.hpp"
+#include "../DataExporter.hpp"
 
 namespace collatz {
 namespace research {

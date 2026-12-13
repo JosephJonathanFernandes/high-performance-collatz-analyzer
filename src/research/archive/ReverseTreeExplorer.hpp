@@ -6,7 +6,7 @@
 #include <queue>
 #include <chrono>
 #include <sstream>
-#include "DataExporter.hpp"
+#include "../DataExporter.hpp"
 
 namespace collatz {
 namespace research {

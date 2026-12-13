@@ -8,7 +8,7 @@
 #include <cmath>
 #include <algorithm>
 #include "CollatzFeatureEngine.hpp"
-#include "DataExporter.hpp"
+#include "../DataExporter.hpp"
 
 namespace collatz {
 namespace research {

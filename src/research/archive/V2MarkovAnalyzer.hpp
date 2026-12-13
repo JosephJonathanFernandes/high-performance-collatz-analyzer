@@ -8,7 +8,7 @@
 #include <cmath>
 #include <map>
 #include <unordered_set>
-#include "DataExporter.hpp"
+#include "../DataExporter.hpp"
 
 namespace collatz {
 namespace research {
