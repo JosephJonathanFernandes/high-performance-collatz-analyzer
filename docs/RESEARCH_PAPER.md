@@ -1,3 +1,7 @@
+> **Phase 4 Archival Note:** Preserved below as extended archival notes; see [docs/FINITE_SIZE_DRIFT_NOTE.md](FINITE_SIZE_DRIFT_NOTE.md) for the focused single-claim Phase 4 manuscript.  
+> **Scientific & Literature Caveats:** Full statistical audits (circularity, drift-limit CIs, non-significant oscillation test) and sourced prior art are in [docs/SCIENTIFIC_AUDIT.md](SCIENTIFIC_AUDIT.md) and [docs/prior_art.md](prior_art.md).  
+> **Scope:** Research notes, not peer reviewed — nothing here proves the Collatz conjecture.
+
 # Exact 2-adic Structure, Telescoping Drift Decomposition, and Certified CPU Bounds for the Collatz Map
 
 > **High-Performance Collatz Analyzer — Theoretical & Computational Research Paper**  

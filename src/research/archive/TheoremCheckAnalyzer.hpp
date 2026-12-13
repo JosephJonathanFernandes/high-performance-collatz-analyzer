@@ -7,7 +7,7 @@
 #include <chrono>
 #include <cmath>
 #include <string>
-#include "DataExporter.hpp"
+#include "../DataExporter.hpp"
 
 namespace collatz {
 namespace research {

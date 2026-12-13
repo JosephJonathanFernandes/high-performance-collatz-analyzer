@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or research notes, please cite it as below."
 type: software
-title: "high-performance-collatz-analyzer: A Computational Study of Drift and Stopping Times in the Collatz Map"
+title: "high-performance-collatz-analyzer: Finite-Size Scaling of Trajectory-Averaged Drift in the Collatz Map"
 authors:
   - family-names: "Fernandes"
     given-names: "Joseph Jonathan"
@@ -10,12 +10,13 @@ license: MIT
 date-released: 2026-12-13
 keywords:
   - collatz-conjecture
+  - finite-size-scaling
   - computational-mathematics
   - number-theory
   - high-performance-computing
-  - 2-adic-analysis
 abstract: >-
   Status: research notes, not peer reviewed. A cross-platform C++20
-  computational study of stopping times, logarithmic drift, 2-adic/3-adic
-  residue behavior, and finite-size scaling in the Collatz (3n+1) map.
-  Nothing in this repository proves the Collatz conjecture.
+  empirical study of finite-size scaling in trajectory-averaged
+  logarithmic drift versus pooled per-step drift in the Collatz (3n+1)
+  map through 10^11 using exact 128-bit arithmetic. Nothing in this
+  repository proves the Collatz conjecture.

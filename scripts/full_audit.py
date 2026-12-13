@@ -290,14 +290,31 @@ def audit_8_wave5_1t_glide_and_diophantine():
                 assert cur % 2 == 1
         assert cur == n0 * (1 << b)
 
-    # 3. Verify Theorem 13 CRT coupling CSV
+    # 3. Verify Theorem 13 CRT coupling CSV (handles both CI N=50k golden runs and large-N runs)
     p_crt = "data/csv/crt_2_3_adic_coupling.csv"
     assert os.path.exists(p_crt), f"Missing {p_crt}"
     with open(p_crt) as f:
-        crows = {(r["direction"], int(r["residue_mod3"])): float(r["emp_mean_v2"]) for r in csv.DictReader(f)}
+        parsed = list(csv.DictReader(f))
+    crows = {(r["direction"], int(r["residue_mod3"])): float(r["emp_mean_v2"]) for r in parsed}
+    ccounts = {(r["direction"], int(r["residue_mod3"])): int(r["count"]) for r in parsed}
+    odd_count = ccounts[("dest", 1)] + ccounts[("dest", 2)]
     gap = crows[("dest", 1)] - crows[("dest", 2)]
-    assert abs(gap - 1.0) < 1e-4, f"Unexpected CRT gap: {gap}"
-    print(f"[AUDIT PASS] 8. Wave 5 verified: 1T glide champion n=898,696,369,947 (comp=550, std=897), all {len(rows)} Diophantine 1-cycles, CRT gap={gap:.6f}!")
+    if odd_count <= 500_000:
+        sums = {1: 0, 2: 0}
+        cnts = {1: 0, 2: 0}
+        for n in range(3, 2 * odd_count + 2, 2):
+            nxt = 3 * n + 1
+            v2 = (nxt & -nxt).bit_length() - 1
+            dest_r = (nxt >> v2) % 3
+            cnts[dest_r] += 1
+            sums[dest_r] += v2
+        assert cnts[1] == ccounts[("dest", 1)] and cnts[2] == ccounts[("dest", 2)]
+        assert abs(crows[("dest", 1)] - sums[1] / cnts[1]) < 1e-8
+        assert abs(crows[("dest", 2)] - sums[2] / cnts[2]) < 1e-8
+        assert abs(gap - 1.0) < 5.0 / math.sqrt(odd_count), f"Unexpected finite-N CRT gap: {gap}"
+    else:
+        assert abs(gap - 1.0) < 1e-4, f"Unexpected CRT gap: {gap}"
+    print(f"[AUDIT PASS] 8. Wave 5 verified: 1T glide champion n=898,696,369,947 (comp=550, std=897), all {len(rows)} Diophantine 1-cycles, odd_count={odd_count:,}, CRT gap={gap:.6f}!")
 
 
 if __name__ == "__main__":
