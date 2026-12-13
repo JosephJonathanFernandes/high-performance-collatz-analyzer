@@ -1,0 +1,62 @@
+# Prior Art & Literature Context
+
+Every source below was verified via web search with its primary URL recorded. No references are cited from memory.
+
+---
+
+## 1. Foundational Literature (With Verified URLs)
+
+1. **Riho Terras (1976)**, *"A stopping time problem on the positive integers"*, *Acta Arithmetica* 30(3), 241–252.
+   - URL: <https://eudml.org/doc/205476> (PDF: <https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf>)
+   - **Key result:** Proved that almost all positive integers (density 1) have a finite stopping time (the first iterate strictly less than $n$) and established the exact parity-vector / 2-adic equidistribution framework (Terras bijection on $\mathbb{Z}/2^k\mathbb{Z}$).
+
+2. **C. J. Everett (1977)**, *"Iteration of the number-theoretic function $f(2n) = n$, $f(2n+1) = 3n+2$"*, *Advances in Mathematics* 25(1), 42–45.
+   - URL: <https://www.semanticscholar.org/paper/Iteration-of-the-number-theoretic-function-f(2n)-%3D-Everett/b2eb90efdd86b7e8284104ea5d823ad4e5901dd5>
+   - **Key result:** Independently proved that almost all positive integers have a finite stopping time, using parity-sequence equidistribution modulo $2^k$.
+
+3. **Jeffrey C. Lagarias (1985 / 2003 / 2010)**, *The $3x+1$ Problem: An Annotated Bibliography (1963–1999)* and *The $3x+1$ Problem: An Overview*.
+   - Annotated Bibliography (arXiv:math/0309224): <https://arxiv.org/pdf/math/0309224>
+   - Overview (arXiv:0910.1944): <https://arxiv.org/pdf/0910.1944>
+   - Author's $3x+1$ resource page: <https://websites.umich.edu/~lagarias//3x+1.html>
+   - **Key result:** Comprehensive survey of the $3x+1$ problem, stopping-time density, stochastic heuristics, cycle bounds, and computational records.
+
+4. **Jeffrey C. Lagarias & Alan Weiss (1992)**, *"The $3x+1$ Problem: Two Stochastic Models"*, *The Annals of Applied Probability* 2(1), 229–261.
+   - URL: <https://projecteuclid.org/journals/annals-of-applied-probability/volume-2/issue-1/The-3x--1-Problem-Two-Stochastic-Models/10.1214/aoap/1177005779.full>
+   - **Key result:** Formulates random-walk and branching-process models of Collatz trajectories, predicts the total stopping-time extremal constant $\gamma_0 \approx 41.677647$, and derives large-deviation / stochastic drift properties.
+
+5. **Terence Tao (2019 / 2022)**, *"Almost all orbits of the Collatz map attain almost bounded values"*, *Forum of Mathematics, Pi* (2022), arXiv:1909.03562.
+   - URL: <https://arxiv.org/abs/1909.03562>
+   - **Key result:** Proved that for any function $f(N) \to \infty$, almost all positive integers $N$ (in logarithmic density) have $\operatorname{Col}_{\min}(N) < f(N)$, using Syracuse random variables and 2-adic / 3-adic distributional analysis.
+
+6. **David Barina (2025)**, *"Improved verification limit for the convergence of the Collatz conjecture"*, *The Journal of Supercomputing* 81(7), article 810.
+   - Live verification project page: <https://pcbarina.fit.vutbr.cz/>
+   - **Key result:** Verified convergence of the Collatz conjecture for all integers $n < 2^{71} \approx 2.36 \times 10^{21}$ (with ongoing distributed runs past $2075 \times 2^{60} \approx 2^{71.02}$).
+
+7. **John Simons & Benne de Weger (2005)**, *"Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem"*, *Acta Arithmetica* 117(1), 51–70.
+   - URL: <https://eudml.org/doc/278746>
+   - **Key result:** Combined Baker's linear forms in logarithms with computational verification to rule out all non-trivial $m$-cycles with $m \le 68$.
+
+8. **Christopher Hercher (2023)**, *"There are no Collatz $m$-Cycles with $m \le 91$"*, arXiv:2201.00406.
+   - URL: <https://arxiv.org/pdf/2201.00406>
+   - **Key result:** Extended the non-existence proof for non-trivial Collatz cycles to all $m \le 91$ (implying any non-trivial cycle has length at least $\sim 1.14 \times 10^{11}$).
+
+---
+
+## 2. Classification of Repository Findings Against Prior Art
+
+Each finding in this repository is classified as **known** (established in published literature), **partly known** (standard mechanism or known asymptotically, with specific empirical dataset/scaling here), or **no source found** (no exact prior match located in the literature searched, though still empirical/elementary).
+
+| Finding / Module | Classification | Literature Assessment & Honesty Note |
+|---|---|---|
+| **Finding 1** (`drift_law`: $S(n)$ vs. $\ln n / |\mu_n|$) | **Known** *(algebraic identity)* | Direct telescoping identity of the Syracuse map; circular when $\mu_n$ is taken from the same trajectory (see `docs/SCIENTIFIC_AUDIT.md`). |
+| **Finding 2** (`drift_spectrum`: residue-class drift mod $2^k$) | **Known** | Direct consequence of Terras (1976) / Everett (1977) parity-vector equidistribution on $\mathbb{Z}/2^k\mathbb{Z}$. |
+| **Finding 3** (`drift_convergence`: $\mu_k$ across $k=10\dots 15$) | **Partly known** | Convergence of 2-adic step averages to $\ln(3/4)$ is standard (Terras 1976; Lagarias & Weiss 1992). The $-0.3492$ offset at $50\text{M}$ is a finite-size per-trajectory averaging effect, not a new asymptotic constant. |
+| **Modules 22 & 25** (Finite-size scaling of $\mu_{\text{traj}}(N)$ up to $10^{11}$ + pre-registered predictions) | **Partly known** | The $O(1/\ln N)$ finite-size bias of $\mathbb{E}[1/K(n)]$ follows from standard random-walk / inverse-stopping-time asymptotics; the specific 128-bit exact dataset up to $N = 10^{11}$ and git-timestamped blind prediction ledger are original empirical artifacts of this repo. |
+| **Module 27** (Oscillation test in finite-size residuals) | **Not significant** | Raw $p = 0.173$, Bonferroni $p_{\text{adj}} = 1.000$ — no effect detected. |
+| **Finding 4** (`v2_markov`: global independence of $v_2$) | **Known** | Follows from Terras (1976) / Everett (1977) equidistribution of parity vectors and the 2-adic Haar measure (Lagarias 1985/2010; Tao 2019). |
+| **Finding 5 & 5b** ($2^k-1$ and $(2^k-1)/3$ $v_2$ lemmas) | **Known** | Elementary modular arithmetic; the $k-1$ consecutive $v_2=1$ steps for $2^k-1$ are classical folklore in the $3x+1$ literature (Lagarias 2010). Global stopping-time extremality remains an empirical observation, not a theorem. |
+| **Finding 6** (`binary` / `heatmap` / `importance`: binary feature OLS) | **Partly known** | Dependence on trailing 1-bit runs follows from the $2^k-1$ mechanism; the 11- and 19-feature OLS regressions are exploratory descriptive fits. |
+| **Finding 7** (`growth` / `tree`: reverse tree growth $k \approx 1.2637$) | **Known** | Reverse Collatz tree branching factor ($\approx 1.26\dots$ / related to Collatz tree growth studied in Lagarias's bibliography) is well known. |
+| **Finding 8** (`near_cex`: peak/start ratio $R(n)$ up to 50M / $10^{12}$) | **Known** | Glide and excursion / path-record searches have been tabulated far beyond $10^{12}$ (see Eric Roosendaal's tables referenced in Lagarias 2010 and Barina 2025). |
+| **Finding 9** (`graph`: DFS cycle check up to 50M) | **Known** *(vastly superseded)* | Barina (2025) verified all $n < 2^{71} \approx 2.36 \times 10^{21}$; Hercher (2023) ruled out all $m$-cycles with $m \le 91$. The 50M DFS is a local sanity check only. |
+| **Modules 30–40** (128-bit exact drift decomposition, $10^{12}$ record sieve, 2-adic density certification, cumulants, Diophantine cycle check) | **Partly known** | Underlying theorems (telescoping identity, Terras bijection, Simons–de Weger / Hercher cycle bounds, Lagarias–Weiss cumulants) are **known** in the literature. The self-contained single-machine C++20 128-bit implementation and verified CSV datasets up to $10^{11}$–$10^{12}$ are engineering/empirical contributions of this repository. |

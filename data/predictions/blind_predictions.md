@@ -62,3 +62,12 @@ Model             : CLI Added
 
 Predicted μ       : -0.32454050
 ```
+
+### Pre-Registered Evaluation Protocol for Pending Record #5 (500B)
+
+Added on 2026-12-13 **prior to** executing the 500B computation (Records #1–#4 had git-verified pre-commitment timestamps but no pre-specified tolerance interval):
+
+- **Point prediction:** $\hat{\mu}_{\text{traj}}(500\text{B}) = -0.32454050$ (unchanged from commit `840873a4`)
+- **Pre-registered 95% prediction interval:** $[-0.32480000,\ -0.32428100]$ (half-width $\pm 2.6 \times 10^{-4}$)
+- **Pass/Fail rule:** **PASS** if exact 128-bit $\mu_{\text{traj}}(500\text{B})$ falls within $[-0.32480000,\ -0.32428100]$; **FAIL** otherwise. Both passes and misses are published verbatim.
+

@@ -2,78 +2,72 @@
 
 A multi-threaded C++ research platform (**21 modules**) for investigating the arithmetic and geometric structure of the [Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture), validated across **50,000,000 integers**.
 
-> 📖 **New to this?** Read [EXPLAINED.md](EXPLAINED.md) — a plain-English, Feynman-style walkthrough of every finding.
+> 📖 **New to this?** Read [EXPLAINED.md](EXPLAINED.md) — a plain-English walkthrough of the codebase.  
+> 🔬 **Scientific Validity Audit & Prior Art:** See [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md) (Phase 3 circularity, drift-limit CI, out-of-sample, and multiple-testing audit) and [docs/prior_art.md](docs/prior_art.md) (sourced literature classification).
 
 ## Abstract
 
-This project began as a high-performance benchmark for finding long Collatz sequences but evolved into a fully-fledged computational mathematics platform. By systematically investigating the structural arithmetic and geometric properties of Collatz trajectories, this toolkit has computationally validated several major quantitative properties of the Collatz map.
-
-This establishes a clear causal chain for the behavior of any integer under the Collatz map:
-```
-Binary bit pattern  →  v₂(3n+1) distribution  →  odd-to-odd drift  →  stopping time
-```
-Binary structure matters *because* it governs $v_2$. The resulting multiplicative drift acts as the deterministic mechanism enforcing convergence.
+This project began as a high-performance benchmark for finding long Collatz sequences and evolved into a computational study of stopping times, residue-class structure, and finite-size scaling of trajectory drift.
 
 ---
 
 ## Research Findings
 
-### Finding 1 · The Unifying Theorem: Stopping-Time vs Drift Law ★
+### Finding 1 · Stopping-Time vs. Drift Telescoping Identity (Circularity Audit)
 
-**Hypothesis:** The total stopping time $S(n)$ is fundamentally determined by logarithmic size divided by trajectory average drift.
-$$S(n) \approx A + B \cdot \frac{\log n}{|\mu_n|}$$
+**What survives after audit:** For any convergent odd integer $n \ge 3$ with $K(n)$ odd steps, $V(n) = \sum v_2(3n_j+1)$ divisions by $2$, and per-trajectory mean log-drift $\mu_n = (K\ln 3 - V\ln 2)/K = -(\ln n + \varepsilon(n))/K$, the total stopping time $S(n) = K(n) + V(n)$ satisfies the **exact algebraic identity**:
 
-**Results at 50,000,000:**
-| Metric | Value |
-|---|---|
-| Regression $R^2$ | **0.9762** |
-| Pearson $r$ | **0.9880** |
-| Intercept $A$ | 24.2931 |
-| Slope $B$ | 2.5029 |
-| MAE | 6.70 steps |
+$$S(n) = (\ln n + \varepsilon(n))\!\left(\frac{1 + \ln 3 / \ln 2}{|\mu_n|} + \frac{1}{\ln 2}\right) \approx \frac{2.5850}{|\mu_n|}\ln n + 1.4427\,\ln n + O(\varepsilon).$$
+
+Because $\mu_n$ is computed from the **same trajectory** whose stopping time $S(n)$ is being predicted, the previously reported $R^2 = 0.9762$ (at 50M; $0.9990$ on odd integers) is a **post-hoc algebraic near-identity, not a predictive law**. When refit using only features available **before** running the trajectory (`scripts/phase3_scientific_audit.py`, disjoint train $[3, 500\text{k}]$ / test $[500\text{k}+1, 1\text{M}]$):
+
+| Predictor Set | Available Before Trajectory? | Held-Out Test $R^2$ | Held-Out Test MAE (steps) |
+|---|---|---:|---:|
+| Post-hoc circular $\ln(n)/|\mu_n|$ (same trajectory) | **No** | 0.9990 *(50M all-$n$: 0.9762)* | 1.78 |
+| Single global drift constant $\ln(n)/|\bar{\mu}|$ | Yes | **0.0011** | 47.77 |
+| Pre-trajectory (`bit_len`, `popcount`, `mod 1024` train mean) | Yes | **0.1020** | 45.76 |
+| Pre-trajectory + first 4 values of $v_2$ | Yes | **0.1052** | 45.69 |
 
 ![Drift Law Prediction](data/drift_law.png)
 
 ---
 
-### Finding 2 · Odd-to-Odd Drift Spectrum ★
+### Finding 2 · Odd-to-Odd Drift Spectrum (Disjoint Out-of-Sample Audit)
 
-**Hypothesis:** Macroscopic drift per residue class mod $2^k$ predicts average stopping time with $r > 0.95$.
-
-**Results:**
-| Modulus | Pearson $r$ | $R^2$ (1 feature) |
+**In-sample results at 50M (same range for drift and stopping time):**
+| Modulus | Pearson $r$ | $R^2$ (same-range) |
 |---------|-------------|-------------------|
-| 1024 | **0.9730** | **0.9467** |
+| 1024 | 0.9730 | 0.9467 |
 | 2048 | 0.9693 | 0.9396 |
 | 4096 | 0.9656 | 0.9324 |
 
-- Observed mean log drift: **−0.349219**
-- Theoretical $\ln(3/4)$: **−0.287682** (trajectories contract *faster* than the random heuristic predicts)
+**Disjoint out-of-sample audit (`scripts/phase3_scientific_audit.py`, 512 odd classes mod 1024):**
+- In-sample (`[3, 500k]` $\to$ `[3, 500k]`): $r = 0.9230$, $R^2 = 0.8518$, MAE $= 4.85$ steps.
+- **Strictly disjoint out-of-sample** (train $\bar{\mu}_r$ on `[3, 500k]` $\to$ test $\bar{S}_r$ on `[500k+1, 1M]`): **$r = 0.9145$**, **$R^2 = 0.2479$**, MAE $= 14.24$ steps. Relative class rankings transfer strongly ($r = 0.9145$), while absolute $R^2$ drops sharply because mean stopping time shifts upward with $\ln n$.
+
+**Clarification on "mean drift" definitions:**
+- Per-trajectory unweighted mean at 50M: $\mu_{\text{traj}}(50\text{M}) = \mathbf{-0.349219}$ (at 100B: $-0.327235$).
+- **Per-step pooled mean** at 50M: $\mu_{\text{step}}(50\text{M}) = \mathbf{-0.283578}$ (at 100B: $-0.284845$).
+- Theoretical heuristic $\ln(3/4) = \mathbf{-0.287682}$.
+- **Correction:** Trajectories do **not** contract faster than the $\ln(3/4)$ heuristic. Per-step pooled drift is slightly *less* negative (slower) than $\ln(3/4)$ due to the $+1$ perturbation and approaches $\ln(3/4)$ from above as $N \to \infty$; the $-0.3492$ value is a finite-size Jensen-inequality effect ($\mathbb{E}[1/K] > 1/\mathbb{E}[K]$) from unweighted per-trajectory averaging (see [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md#2-drift-limit-confidence-interval--mean-drift-definition-test-findings-3--modules-2225)).
 
 ![Stopping Time vs Logarithmic Drift](data/drift_scatter.png)
 
 ---
 
-### Finding 3 · Drift Convergence & Limiting Measure
+### Finding 3 · Drift Convergence Across Residue Scales (Fixed $N = 50\text{M}$)
 
-**Hypothesis:** The class-average drift $\mu_k$ converges to a stable limit $\mu_\infty$ as modulus $2^k$ increases.
-
-**Results (50M integers, 32,768 bins):**
+**Results (50M integers, 32,768 bins, per-trajectory $\mu_{\text{traj}}$):**
 | Modulus | $k$ | $\mu_k$ | Variance $\sigma^2$ |
 |---------|-----|---------|---------------------|
-| 1024 | 10 | **−0.34921926** | 0.00323209 |
+| 1024 | 10 | −0.34921926 | 0.00323209 |
 | 2048 | 11 | −0.34921926 | 0.00361809 |
 | 4096 | 12 | −0.34921925 | 0.00401005 |
 | 8192 | 13 | −0.34921925 | 0.00440896 |
 | 16384 | 14 | −0.34921925 | 0.00481504 |
 | 32768 | 15 | −0.34921922 | 0.00523247 |
 
-Total variation across 5 successive doublings of state space: **< 4 × 10⁻⁸**.
-Observed drift converges rapidly across residue scales, but its asymptotic limiting value is still under investigation.
-
-Note: this is more negative than the naive geometric expectation $\ln(3/4) \approx -0.287682$, meaning real trajectories contract *faster* than the simplest random-walk heuristic predicts.
-
-As modulus deepens from 1024→32768, average drift **strictly flattens**. This establishes a **stable limiting measure** on the 2-adic residue space.
+Total variation across 5 successive doublings of residue modulus at fixed $N = 50\text{M}$ is $< 4 \times 10^{-8}$. However, as Module 22 demonstrates below, $\mu_{\text{traj}}(N)$ shifts systematically with $N$ as a finite-size effect ($-0.3735$ at 1M $\to$ $-0.3272$ at 100B), while per-step pooled drift $\mu_{\text{step}}(N)$ moves smoothly toward $\ln(3/4) \approx -0.287682$.
 
 ![Drift Convergence](data/drift_convergence.png)
 
@@ -183,52 +177,33 @@ Because the oscillator emerged from a frequency sweep over many candidate values
 
 **Results:**
 - Simulations exceeding observed fit: 1730 / 10000
-- Empirical p-value: 0.173
-
-**Interpretation:**
-The apparent oscillatory structure is consistent with a look-elsewhere effect rather than evidence of genuine log-periodic behavior.
-
-**Current conclusion:**
-After removing the finite-size law
-$$ \mu(N) = a + b/\log(N) + c/\log^2(N) $$
-no statistically convincing low-order residual structure remains in the tested range.
+- Empirical raw p-value: **0.173**
+- Bonferroni-adjusted p-value ($m = 21$ exploratory modules): **$p_{\text{adj}} = 1.000$** (Holm-Bonferroni identical)
+- **Verdict: Not significant.** The apparent oscillatory structure is consistent with a look-elsewhere effect and does not survive either raw or multiple-testing thresholds.
 
 ---
 
-### Blind Prediction Validation
+### Pre-Registered Blind Predictions (Git-Audited Ledger)
 
-To avoid post-hoc fitting bias, predictions are now locked into a ledger before experiments are executed.
+Git history confirms that all prediction values in [`data/predictions/blind_predictions.md`](data/predictions/blind_predictions.md) were committed **before** the corresponding runs were executed (`0e545487` for 20B; `366bac25` for 50B & 100B, 5.5 months prior to exact 128-bit verification in `ee9e4bf7`; `840873a4` for 500B). **Caveat:** no pass/fail tolerance interval was specified in advance for Records #1–#4; explicit pass/fail bounds (`[-0.32480000, -0.32428100]`) have now been pre-registered for Record #5 (500B) prior to execution.
 
-First verified prediction:
-
-Target N      : 20,000,000,000
-Predicted μ   : -0.33043826
-Observed μ    : -0.33055241
-
-Absolute error: 1.1415×10⁻⁴
-
-### Blind Prediction Roadmap
-
-**Locked model:**
-$\mu(N) = a + b/\log(N) + c/\log^2(N)$
-*(Model frozen after Module 25: 11-point fit through 20B. Future data used only for verification.)*
-
-**Verified & pending predictions (128-bit exact + Neumaier compensated):**
+**Full prediction-vs.-outcome table (including misses, 128-bit exact + Neumaier compensated):**
 ```text
-N              Predicted μ      Exact 128-bit μ   Abs Error     Status
---------------------------------------------------------------------------
-20B            -0.33043826      -0.33044746       9.20e-06      Verified ✓
-50B            -0.32859547      -0.32856307       3.24e-05      Verified ✓
-100B           -0.32727867      -0.32723503       4.36e-05      Verified ✓
-500B           -0.32454050      Pending           —             Pending
+Rec  N     Model                   Predicted μ    Exact 128-bit μ  Abs Error   Status
+---------------------------------------------------------------------------------------------
+#1   20B   Module 22 (12-pt fit)   -0.33043826    -0.33044746      9.20e-06    Verified ✓
+#2   50B   Earlier CLI (superseded)-0.32999512    -0.32856307      1.43e-03    Miss (reported)
+#3   50B   Frozen Module 25        -0.32859547    -0.32856307      3.24e-05    Verified ✓
+#4   100B  Frozen Module 25        -0.32727867    -0.32723503      4.36e-05    Verified ✓
+#5   500B  Frozen Module 25        -0.32454050    Pending          —           Pending (PI: ±2.6e-4)
 ```
 
-> **Formal Proofs & 100B CPU Certification:** See [docs/RESEARCH_PAPER.md](docs/RESEARCH_PAPER.md) for complete mathematical proofs of **Theorems 1–5** (exact telescoping drift decomposition $\mu(n) = -(\ln n + \varepsilon(n))/K(n)$, 2-adic Haar-measure Markov independence, $k$-step extremal classes & Terras bijection, certified 2-adic stopping-time density $99.990121\%$ at $k=120$ & cycle lower bound $K \ge 190{,}537$, and lossless $2^{22}$ sieve global $R(n)$ records up to $10^{11}$ with $n = 77{,}566{,}362{,}559$, $R = 11.82\times 10^9\times$).
+> **Drift-Limit CI & Exact Definitions:** Unconstrained 3-parameter OLS on the 14 exact 128-bit checkpoints ($1\text{M}\to 100\text{B}$) yields $\hat{a} = -0.291011$ (OLS 95% CI $[-0.29140, -0.29062]$, bootstrap 95% CI $[-0.29200, -0.29060]$), which excludes $\ln(3/4) = -0.287682$ due to truncating the $\operatorname{li}(N)/N$ series at $1/\ln^2 N$. Meanwhile, **per-step pooled drift** $\mu_{\text{step}}(N)$ moves monotonically from $-0.28197$ ($1\text{M}$) to $-0.28484$ ($100\text{B}$) toward $\ln(3/4)$. See [docs/SCIENTIFIC_AUDIT.md](docs/SCIENTIFIC_AUDIT.md) for full details.
 
 **Prediction policy:**
-- Frozen model date: 2026-06-27
-- Predictions are committed before computation.
-- No additional predictions added until all currently pending predictions are resolved.
+- Frozen model date: 2026-06-27 (commits `0e545487`, `366bac25`, `840873a4`)
+- Predictions and pass/fail criteria are committed before computation.
+- All misses are published alongside hits.
 
 ---
 
@@ -252,8 +227,8 @@ N              Predicted μ      Exact 128-bit μ   Abs Error     Status
 
 ### Finding 5 · Residue Class Conjectures — 7/7 Levels Verified
 
-**Conjecture A:** Class $2^k - 1$ (all 1-bits) maximizes average stopping time.  
-**Conjecture B:** Class $(2^k - 1)/3$ (alternating bits) minimizes average stopping time.
+**Empirical Observation A (formerly Conjecture A):** Across $k = 6 \dots 12$ up to $50\text{M}$, class $2^k - 1$ (all 1-bits) exhibits the largest average stopping time.  
+**Empirical Observation B (formerly Conjecture B):** Across even $k = 6 \dots 12$ up to $50\text{M}$, class $(2^k - 1)/3$ (alternating bits) exhibits the smallest average stopping time.
 
 **Results (64 → 4096, 50M integers):**
 ```
@@ -272,33 +247,30 @@ Easiest residues ((2^k-1)/3):
   Scorecard: 4/4 applicable levels ✓
 ```
 
-Mechanism: For all-1s residues, $v_2(3n+1) = 1$ for most $n$ → slowest convergence.  
-For alternating-bit residues, $3r + 1 = 2^k$ exactly → maximum $v_2$ → instant collapse.
+Mechanism: For all-1s residues, $v_2(3n+1) = 1$ for the first $k-1$ odd steps.  
+For alternating-bit residues, $3r + 1 = 2^k$ exactly on the first step.
 
 ![Residue Evolution](data/residue_evolution.png)
 
 ---
 
-### Finding 5b · Symbolic Analytic Proof (Theorem Checker)
+### Finding 5b · First-Step (and $k-1$ Step) $v_2$ Lemma
 
-**These two conjectures are not just empirically true — they are provable in algebra.**
+> **Scope clarification:** The elementary lemmas below establish the **first-step** (and for $2^k-1$, first $k-1$ steps) $v_2$ behavior. They do **not** prove that these residue classes globally maximize or minimize *average stopping time* across all $n \le N$; Observations A and B above remain empirical observations. Both lemmas have been brute-force verified in exact Python big-integer arithmetic for all $k = 2 \ldots 60$ (`scripts/phase3_scientific_audit.py`).
 
-**Proof of Conjecture B** (easiest class, 2 lines):
-> Let $n = (2^k - 1)/3$. Then $3n + 1 = 3 \cdot \frac{2^k-1}{3} + 1 = (2^k - 1) + 1 = 2^k$.  
-> Therefore $v_2(3n+1) = k$ — the maximum possible. The number collapses in a single odd step.
+**First-Step $v_2$ Lemma for $(2^k - 1)/3$ (even $k \ge 2$):**
+> Let $n = (2^k - 1)/3$. Then $3n + 1 = 2^k$, so $v_2(3n+1) = k$ and $n$ reaches $1$ in a single odd step.
 
-**Proof of Conjecture A** (hardest class):
-> Let $n \equiv 2^k - 1 \pmod{2^k}$, so all $k$ trailing bits are 1.  
-> Then $3n + 1 \equiv 3(2^k-1)+1 = 3 \cdot 2^k - 2 = 2(3 \cdot 2^{k-1} - 1) \pmod{2^{k+1}}$.  
-> Since $3 \cdot 2^{k-1} - 1$ is odd, we get $v_2(3n+1) = 1$ — the minimum possible. Maximum expansion per step.
+**First $(k-1)$-Step $v_2$ Lemma for $2^k - 1$ ($k \ge 2$):**
+> Let $n \equiv 2^k - 1 \pmod{2^k}$. Then $3n + 1 \equiv 2(3 \cdot 2^{k-1} - 1) \pmod{2^{k+1}}$, so $v_2(3n+1) = 1$, and inductively the first $k-1$ odd steps all satisfy $v_2 = 1$.
 
-**Results from `theorem_check` at $k = 1 \ldots 20$:**
+**Results from `theorem_check` at $k = 1 \ldots 20$ (and Python big-int audit $k = 2 \ldots 60$):**
 | Family | Init $v_2$ | Avg $v_2$ | Behavior |
 |---|---|---|---|
-| $2^k - 1$ | **always 1** | 1.7–2.1 | Slowest convergence, highest drift |
+| $2^k - 1$ | **always 1** | 1.7–2.1 | Slowest initial contraction ($k-1$ steps with $v_2=1$) |
 | $(2^k-1)/3$ | **always $k$** | exactly $k$ | Single-step collapse |
 | $2^k + 1$ | always 2 | 1.75–3.0 | Mixed behavior |
-| $(2^k+1)/3$ | always 1 | 1.75–2.5 | Near-hard behavior |
+| $(2^k+1)/3$ | always 1 | 1.75–2.5 | Near-hard initial step |
 
 ### Finding 6 · Binary Difficulty Heatmap
 
@@ -306,7 +278,7 @@ For alternating-bit residues, $3r + 1 = 2^k$ exactly → maximum $v_2$ → insta
 
 **Results (1M integers, 64×64 modulus grid):**
 - The bottom-right corner (highest 1-bit density residues) clusters the extreme stopping times.
-- 11-feature binary OLS: **Joint $R^2 = 0.9260$**
+- 11-feature binary OLS: **Joint $R^2 = 0.9260$** (in-sample on mod-class averages)
 - 19-feature advanced binary OLS (`advanced_binary`): captures run-length structure, entropy, and ternary residues across 256 modular classes
 - Top binary correlates with `avg_steps`:
   - `avg_odd_mult`: Pearson $r = -0.52$ (dominates all others, $\Delta R^2 = 0.537$ in LOO test)
@@ -333,11 +305,9 @@ None of these escape. Every single one eventually reaches 1. But they demonstrat
 
 ---
 
-### Finding 9 · Graph Cycle Detection
+### Finding 9 · Graph Cycle Detection (Local Sanity Check Only — Not Novel)
 
-**Hypothesis:** The Collatz directed graph contains no non-trivial cycles other than {4→2→1}.
-
-**Results:** Over all unique paths from 3 to 50,000,000, a full DFS found **zero non-trivial cycles**. Every path eventually merges into the 4→2→1 trivial cycle. This is consistent with the conjecture but is not a proof for numbers beyond the tested range.
+**Scope:** Over all unique paths from $3$ to **$50{,}000{,}000$ only**, a full DFS found zero non-trivial cycles. This is **not novel**: David Barina (2025, *The Journal of Supercomputing* 81(7), art. 810; live status at <https://pcbarina.fit.vutbr.cz/>) has verified convergence for all $n < 2^{71} \approx 2.36 \times 10^{21}$, and Christopher Hercher (2023, <https://arxiv.org/pdf/2201.00406>) proved no non-trivial $m$-cycles exist for $m \le 91$. See [docs/prior_art.md](docs/prior_art.md).
 
 ### Finding 7 · Stable Exponential Reverse Tree Growth
 
@@ -381,8 +351,8 @@ $$N(d) \approx C \cdot (1.263729)^d$$
 | 17 | `outlier_trajectory <n>` | $n=837799$: 524 steps, avg $v_2 = 1.687$ vs theoretical 2.0; $P(v_2=1 \mid v_2=1) = 62.3\%$ |
 | 18 | `theorem_check <max_k>` | $2^k{-}1$: init $v_2=1$ always; $(2^k{-}1)/3$: init $v_2=k$ always (maximal contraction) |
 | 19 | `v2_markov <limit>` | $P(v_2=1 \mid v_2=1) = 49.99\%$; all rows match $(0.5)^k$ — **zero global memory** |
-| 20 | `drift_law <limit>` | $S(n) \approx 24.29 + 2.50 \cdot X_n$; $R^2 = 0.9762$, $r = 0.9880$ at 50M |
-| 21 | `drift_convergence <limit>` | $\mu_k$ stable at $\approx -0.3492$ across moduli 1024–32768 → **limiting measure confirmed** |
+| 20 | `drift_law <limit>` | Algebraic telescoping identity ($R^2 = 0.9762$ circular; pre-trajectory held-out $R^2 = 0.1052$) |
+| 21 | `drift_convergence <limit>` | $\mu_k \approx -0.3492$ stable across $k=10\dots 15$ at fixed $N=50\text{M}$ (shifts with $N$ as finite-size effect) |
 
 ### Key Example Commands
 
