@@ -59,7 +59,7 @@ public:
             stats[r].total_steps += steps;
             stats[r].total_v2 += first_v2;
             stats[r].total_peak += peak;
-            if (steps > stats[r].max_steps) stats[r].max_steps = steps;
+            if (static_cast<unsigned long long>(steps) > stats[r].max_steps) stats[r].max_steps = static_cast<unsigned long long>(steps);
         }
 
         auto end_time = std::chrono::high_resolution_clock::now();

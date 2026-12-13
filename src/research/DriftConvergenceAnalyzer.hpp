@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cmath>
 #include "DataExporter.hpp"
+#include "../collatz/CheckedMath.hpp"
 
 namespace collatz {
 namespace research {
@@ -45,7 +46,7 @@ public:
 
             while (cur != 1) {
                 if (cur % 2 == 1) {
-                    cur = 3 * cur + 1;
+                    cur = checked_3n_plus_1_u64(cur);
                     int v2 = 0;
                     while (cur % 2 == 0 && cur > 0) {
                         cur /= 2;

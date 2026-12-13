@@ -45,11 +45,11 @@ public:
 
     static bool verify_1cycle_by_sim(int64_t d, int a, int b, uint64_t n0) {
         if (n0 == 0 || (n0 & 1ULL) == 0) return false;
-        __int128 cur = static_cast<__int128>(n0);
+        i128 cur = static_cast<i128>(n0);
         // Perform a steps of (3x + d)/2, verifying each numerator is divisible by 2
         // and for the first a-1 steps the result is odd (v_2 = 1).
         for (int i = 0; i < a; ++i) {
-            __int128 nxt = cur * 3 + d;
+            i128 nxt = cur * 3 + d;
             if (nxt <= 0 || (nxt & 1) != 0) return false;
             cur = nxt >> 1;
             if (i < a - 1 && (cur & 1) == 0) return false;
@@ -59,7 +59,7 @@ public:
             if ((cur & 1) != 0) return false;
             cur >>= 1;
         }
-        return cur == static_cast<__int128>(n0);
+        return cur == static_cast<i128>(n0);
     }
 
     static std::vector<OneCycleSolution> find_all_1cycles(int64_t d, int max_a = 75) {

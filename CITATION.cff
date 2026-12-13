@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or research notes, please cite it as below."
+type: software
+title: "high-performance-collatz-analyzer: A Computational Study of Drift and Stopping Times in the Collatz Map"
+authors:
+  - family-names: "Fernandes"
+    given-names: "Joseph Jonathan"
+repository-code: "https://github.com/JosephJonathanFernandes/high-performance-collatz-analyzer"
+license: MIT
+date-released: 2026-12-13
+keywords:
+  - collatz-conjecture
+  - computational-mathematics
+  - number-theory
+  - high-performance-computing
+  - 2-adic-analysis
+abstract: >-
+  Status: research notes, not peer reviewed. A cross-platform C++20
+  computational study of stopping times, logarithmic drift, 2-adic/3-adic
+  residue behavior, and finite-size scaling in the Collatz (3n+1) map.
+  Nothing in this repository proves the Collatz conjecture.
