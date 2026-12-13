@@ -11,7 +11,7 @@ if(MSVC)
     # /DNOMINMAX prevents windows.h from defining min/max macros that clash with std::min/std::max
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /O2 /W3 /DNOMINMAX")
 else()
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -march=native -Wall -Wextra")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -march=native -Wall -Wextra -Wpedantic")
 endif()
 
 # Main Application Binary

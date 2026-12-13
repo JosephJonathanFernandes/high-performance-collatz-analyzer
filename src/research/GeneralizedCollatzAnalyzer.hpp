@@ -88,7 +88,7 @@ public:
             path_small.clear();
             seen_idx.clear();
 
-            __int128 cur = static_cast<__int128>(n);
+            i128 cur = static_cast<i128>(n);
             uint64_t resolved_cid = 0;
 
             for (uint32_t step = 0; step < max_steps; ++step) {
@@ -97,7 +97,7 @@ public:
                     break;
                 }
 
-                if (cur <= static_cast<__int128>(limit)) {
+                if (cur <= static_cast<i128>(limit)) {
                     uint64_t c64 = static_cast<uint64_t>(cur);
                     uint64_t cidx = c64 >> 1;
                     if (cycle_id[cidx] != 0) {
@@ -115,16 +115,16 @@ public:
                         resolved_cid = min_el;
                         if (cycle_map.find(min_el) == cycle_map.end()) {
                             // Measure exact cycle odd_len and total_v2
-                            __int128 cyc = min_el;
+                            i128 cyc = min_el;
                             uint32_t clen = 0;
                             uint32_t cv2 = 0;
                             do {
-                                __int128 nxt = cyc * q + d;
+                                i128 nxt = cyc * q + d;
                                 uint32_t tz = ctz128(static_cast<u128>(nxt));
                                 cyc = nxt >> tz;
                                 ++clen;
                                 cv2 += tz;
-                            } while (cyc != static_cast<__int128>(min_el) && clen < 2000);
+                            } while (cyc != static_cast<i128>(min_el) && clen < 2000);
 
                             uint64_t abs_d = static_cast<uint64_t>(d < 0 ? -d : d);
                             bool prim = (std::gcd(min_el, abs_d) == 1ULL);
@@ -136,7 +136,7 @@ public:
                     path_small.push_back(c64);
                 }
 
-                __int128 nxt = cur * q + d;
+                i128 nxt = cur * q + d;
                 if (nxt <= 0) {
                     resolved_cid = UINT64_MAX;
                     break;
