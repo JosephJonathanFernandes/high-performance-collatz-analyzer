@@ -38,6 +38,8 @@ jobs:
              data/disjoint_shell_scaling.svg \
              data/renewal_cancellation.svg \
              data/martingale_overflow_scaling.svg \
+             data/cumulant_and_green_kubo.svg \
+             data/large_deviations_rate_function.svg \
              _site/plots/
 
       - name: Setup Pages

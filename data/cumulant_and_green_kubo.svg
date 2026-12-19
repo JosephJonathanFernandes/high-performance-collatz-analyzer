@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<style>
+  .title { font: 700 15px system-ui, -apple-system, sans-serif; fill: #f8fafc; }
+  .sub { font: 400 11.5px system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+  .axis { stroke: #475569; stroke-width: 1.2; }
+  .grid { stroke: #1e293b; stroke-width: 1; }
+  .tick { font: 400 10.5px ui-monospace, monospace; fill: #cbd5e1; }
+  .lbl { font: 600 11.5px system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+  .leg { font: 500 11px system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+</style>
+<text x="72" y="28" class="title">A. Non-Gaussian 3rd Cumulant κ₃(K)/ln n vs 1/ln n</text>
+<text x="72" y="46" class="sub">Exact Geometric-Step (1114.1) vs Brownian / IG (1405.8)</text>
+<line x1="72" y1="327.7" x2="487" y2="327.7" class="grid"/>
+<text x="64" y="331.7" text-anchor="end" class="tick">600</text>
+<line x1="72" y1="268.7" x2="487" y2="268.7" class="grid"/>
+<text x="64" y="272.7" text-anchor="end" class="tick">800</text>
+<line x1="72" y1="209.6" x2="487" y2="209.6" class="grid"/>
+<text x="64" y="213.6" text-anchor="end" class="tick">1000</text>
+<line x1="72" y1="150.6" x2="487" y2="150.6" class="grid"/>
+<text x="64" y="154.6" text-anchor="end" class="tick">1200</text>
+<line x1="72" y1="91.5" x2="487" y2="91.5" class="grid"/>
+<text x="64" y="95.5" text-anchor="end" class="tick">1400</text>
+<line x1="72.0" y1="62" x2="72.0" y2="372" class="grid"/>
+<text x="72.0" y="388" text-anchor="middle" class="tick">0.00</text>
+<line x1="182.7" y1="62" x2="182.7" y2="372" class="grid"/>
+<text x="182.7" y="388" text-anchor="middle" class="tick">0.02</text>
+<line x1="293.3" y1="62" x2="293.3" y2="372" class="grid"/>
+<text x="293.3" y="388" text-anchor="middle" class="tick">0.04</text>
+<line x1="404.0" y1="62" x2="404.0" y2="372" class="grid"/>
+<text x="404.0" y="388" text-anchor="middle" class="tick">0.06</text>
+<line x1="72" y1="62" x2="72" y2="372" class="axis"/>
+<line x1="72" y1="372" x2="487" y2="372" class="axis"/>
+<text x="279.5" y="410" text-anchor="middle" class="lbl">1 / ln n  (→ 0 as n → ∞)</text>
+<text x="20" y="217.0" text-anchor="middle" transform="rotate(-90 20 217.0)" class="lbl">κ₃(K) / ln n</text>
+<line x1="72" y1="89.8" x2="487" y2="89.8" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="483" y="83.8" text-anchor="end" class="tick" fill="#fda4af">Brownian / IG = 1405.8 (falsified)</text>
+<line x1="72" y1="175.9" x2="487" y2="175.9" stroke="#22c55e" stroke-width="2.0" stroke-dasharray="6,3"/>
+<text x="483" y="169.9" text-anchor="end" class="tick" fill="#86efac">Exact Geometric-Step = 1114.1</text>
+<line x1="72.0" y1="176.5" x2="470.4" y2="348.6" stroke="#38bdf8" stroke-width="2.0"/>
+<circle cx="72.0" cy="176.5" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+<circle cx="461.6" cy="344.2" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="440.0" cy="335.8" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="422.0" cy="327.1" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="407.3" cy="320.4" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="366.2" cy="304.6" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="334.1" cy="291.1" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="308.3" cy="280.3" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="287.2" cy="267.1" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="269.5" cy="262.5" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="254.5" cy="255.5" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="241.6" cy="250.4" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="230.4" cy="246.1" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="220.6" cy="239.5" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="212.0" cy="235.7" r="4.2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<rect x="84" y="304" width="248" height="58" rx="6" fill="#1e293b" stroke="#334155"/>
+<circle cx="96" cy="322" r="4" fill="#38bdf8"/>
+<text x="106" y="326" class="leg">14 shells (1M → 10¹⁷, 128-bit)</text>
+<circle cx="96" cy="344" r="4.5" fill="#fbbf24"/>
+<text x="106" y="348" class="leg">Extrapolated κ₃/ln n = 1112.0</text>
+<text x="565" y="28" class="title">B. Green–Kubo v₂ Autocorrelation at 10¹⁷</text>
+<text x="565" y="46" class="sub">All steps (terminal funnel) vs Bulk steps (nⱼ &gt; 10⁴, 222.5M steps)</text>
+<line x1="565" y1="344.3" x2="1000" y2="344.3" class="grid"/>
+<text x="557" y="348.3" text-anchor="end" class="tick">-0.015</text>
+<line x1="565" y1="289.0" x2="1000" y2="289.0" class="grid"/>
+<text x="557" y="293.0" text-anchor="end" class="tick">-0.005</text>
+<line x1="565" y1="261.3" x2="1000" y2="261.3" class="axis"/>
+<text x="557" y="265.3" text-anchor="end" class="tick">+0.000</text>
+<line x1="565" y1="205.9" x2="1000" y2="205.9" class="grid"/>
+<text x="557" y="209.9" text-anchor="end" class="tick">+0.010</text>
+<line x1="565" y1="150.6" x2="1000" y2="150.6" class="grid"/>
+<text x="557" y="154.6" text-anchor="end" class="tick">+0.020</text>
+<line x1="565" y1="95.2" x2="1000" y2="95.2" class="grid"/>
+<text x="557" y="99.2" text-anchor="end" class="tick">+0.030</text>
+<line x1="565" y1="62" x2="565" y2="372" class="axis"/>
+<line x1="565" y1="372" x2="1000" y2="372" class="axis"/>
+<text x="782.5" y="410" text-anchor="middle" class="lbl">Lag h (Syracuse odd steps)</text>
+<text x="511" y="217.0" text-anchor="middle" transform="rotate(-90 511 217.0)" class="lbl">ρᵥ(h) = Corr(Vⱼ, Vⱼ₊ₕ)</text>
+<rect x="574.2" y="181.0" width="16.0" height="80.3" fill="#f97316" rx="2"/>
+<rect x="594.2" y="260.1" width="16.0" height="1.5" fill="#22c55e" rx="2"/>
+<text x="592.2" y="388" text-anchor="middle" class="tick">h=1</text>
+<rect x="628.6" y="261.3" width="16.0" height="61.0" fill="#f97316" rx="2"/>
+<rect x="648.6" y="261.3" width="16.0" height="1.7" fill="#22c55e" rx="2"/>
+<text x="646.6" y="388" text-anchor="middle" class="tick">h=2</text>
+<rect x="682.9" y="227.5" width="16.0" height="33.8" fill="#f97316" rx="2"/>
+<rect x="702.9" y="261.3" width="16.0" height="2.4" fill="#22c55e" rx="2"/>
+<text x="700.9" y="388" text-anchor="middle" class="tick">h=3</text>
+<rect x="737.3" y="101.6" width="16.0" height="159.7" fill="#f97316" rx="2"/>
+<rect x="757.3" y="260.7" width="16.0" height="1.5" fill="#22c55e" rx="2"/>
+<text x="755.3" y="388" text-anchor="middle" class="tick">h=4</text>
+<rect x="791.7" y="193.8" width="16.0" height="67.5" fill="#f97316" rx="2"/>
+<rect x="811.7" y="261.3" width="16.0" height="5.1" fill="#22c55e" rx="2"/>
+<text x="809.7" y="388" text-anchor="middle" class="tick">h=5</text>
+<rect x="846.1" y="255.4" width="16.0" height="5.9" fill="#f97316" rx="2"/>
+<rect x="866.1" y="260.9" width="16.0" height="1.5" fill="#22c55e" rx="2"/>
+<text x="864.1" y="388" text-anchor="middle" class="tick">h=6</text>
+<rect x="900.4" y="169.6" width="16.0" height="91.7" fill="#f97316" rx="2"/>
+<rect x="920.4" y="261.3" width="16.0" height="1.8" fill="#22c55e" rx="2"/>
+<text x="918.4" y="388" text-anchor="middle" class="tick">h=7</text>
+<rect x="954.8" y="199.6" width="16.0" height="61.7" fill="#f97316" rx="2"/>
+<rect x="974.8" y="261.3" width="16.0" height="3.9" fill="#22c55e" rx="2"/>
+<text x="972.8" y="388" text-anchor="middle" class="tick">h=8</text>
+<text x="755.3" y="93.6" text-anchor="middle" class="tick" fill="#fdba74">+0.0288 → +0.0001 (278× drop)</text>
+<rect x="790" y="72" width="200" height="54" rx="6" fill="#1e293b" stroke="#334155"/>
+<rect x="802" y="84" width="12" height="10" fill="#f97316" rx="2"/>
+<text x="820" y="93" class="leg">All steps (incl. tail ≤ 10⁴)</text>
+<rect x="802" y="104" width="12" height="10" fill="#22c55e" rx="2"/>
+<text x="820" y="113" class="leg">Bulk only (nⱼ &gt; 10⁴)</text>
+</svg>
