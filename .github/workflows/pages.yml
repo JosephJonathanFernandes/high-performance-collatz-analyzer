@@ -37,6 +37,7 @@ jobs:
              data/tree_growth.png \
              data/disjoint_shell_scaling.svg \
              data/renewal_cancellation.svg \
+             data/martingale_overflow_scaling.svg \
              _site/plots/
 
       - name: Setup Pages
