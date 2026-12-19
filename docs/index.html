@@ -238,6 +238,14 @@
           <figcaption><strong>Martingale Overflow Scaling (&theta;* = 1):</strong> Observed <code>uint64_t</code> overflow rate across 11 disjoint shells (<code>20B &rarr; 500B</code>, 1,417 events) vs. exact linear martingale law (asymptotic <code>N &ge; 100B</code> 95% CI <code>[0.977, 1.271]</code> includes <code>1</code>).</figcaption>
         </figure>
         <figure>
+          <img src="plots/cumulant_and_green_kubo.svg" alt="Non-Gaussian 3rd cumulant and bulk vs all-step Green-Kubo autocorrelation" loading="lazy" />
+          <figcaption><strong>Non-Gaussian Cumulants &amp; Green&ndash;Kubo Autocorrelation (1M &rarr; 10<sup>17</sup>):</strong> Exact 128-bit &kappa;<sub>3</sub>(K)/ln n recovers Geometric-Step <code>1114.1</code> (falsifying Brownian/IG <code>1405.8</code> by 85&sigma;), while bulk steps (<code>n<sub>j</sub> &gt; 10<sup>4</sup></code>) drop lag-4 autocorrelation by <code>278&times;</code>.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/large_deviations_rate_function.svg" alt="Cramér / Lagarias-Weiss large-deviation rate function vs empirical Collatz tails" loading="lazy" />
+          <figcaption><strong>Cram&eacute;r / Lagarias&ndash;Weiss Rate Function I<sub>odd</sub>(&alpha;):</strong> Closed-form rate function solving <code>I<sub>odd</sub>(&alpha;*) = 1</code> at <code>&alpha;* = 25.3854</code> (&hArr; Lagarias&ndash;Weiss <code>&gamma;<sub>0</sub> = 41.6776</code>) vs. empirical tails across <code>10M &rarr; 10<sup>17</sup></code>.</figcaption>
+        </figure>
+        <figure>
           <img src="plots/drift_convergence.png" alt="Drift convergence across moduli" loading="lazy" />
           <figcaption><strong>Drift Convergence (Fixed N=50M):</strong> Stability across residue moduli k=10..15 at fixed N, contrasted with finite-size shift across N=1M..100B.</figcaption>
         </figure>
