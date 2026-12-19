@@ -234,6 +234,10 @@
           <figcaption><strong>Renewal Overshoot Cancellation:</strong> Exact discrete Syracuse RW (pure &amp; <code>+1</code>-perturbed) vs. zero-param Inverse Gaussian <code>ln(3/4) &minus; 2(ln 2)<sup>2</sup>/x</code> and real 128-bit Collatz shells.</figcaption>
         </figure>
         <figure>
+          <img src="plots/martingale_overflow_scaling.svg" alt="Martingale scaling of 1,417 uint64 overflows from 20B to 500B" loading="lazy" />
+          <figcaption><strong>Martingale Overflow Scaling (&theta;* = 1):</strong> Observed <code>uint64_t</code> overflow rate across 11 disjoint shells (<code>20B &rarr; 500B</code>, 1,417 events) vs. exact linear martingale law (asymptotic <code>N &ge; 100B</code> 95% CI <code>[0.977, 1.271]</code> includes <code>1</code>).</figcaption>
+        </figure>
+        <figure>
           <img src="plots/drift_convergence.png" alt="Drift convergence across moduli" loading="lazy" />
           <figcaption><strong>Drift Convergence (Fixed N=50M):</strong> Stability across residue moduli k=10..15 at fixed N, contrasted with finite-size shift across N=1M..100B.</figcaption>
         </figure>
