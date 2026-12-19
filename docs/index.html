@@ -225,6 +225,14 @@
       <h2>3. Core Drift &amp; Archival Diagnostic Plots</h2>
       <div class="grid">
         <figure>
+          <img src="plots/disjoint_shell_scaling.svg" alt="Disjoint-shell Collatz drift scaling (1M to 100B)" loading="lazy" />
+          <figcaption><strong>Disjoint-Shell Drift Scaling (1M &rarr; 100B):</strong> Pooled per-step <code>&mu;<sub>step</sub></code> (slower than <code>ln(3/4)</code>) vs. unweighted per-trajectory <code>&mu;<sub>traj</sub></code> across 13 non-overlapping shells, pinned Model C curve, and pending 500B PI.</figcaption>
+        </figure>
+        <figure>
+          <img src="plots/renewal_cancellation.svg" alt="Exact renewal overshoot cancellation and real Collatz shells" loading="lazy" />
+          <figcaption><strong>Renewal Overshoot Cancellation:</strong> Exact discrete Syracuse RW (pure &amp; <code>+1</code>-perturbed) vs. zero-param Inverse Gaussian <code>ln(3/4) &minus; 2(ln 2)<sup>2</sup>/x</code> and real 128-bit Collatz shells.</figcaption>
+        </figure>
+        <figure>
           <img src="plots/drift_convergence.png" alt="Drift convergence across moduli" loading="lazy" />
           <figcaption><strong>Drift Convergence (Fixed N=50M):</strong> Stability across residue moduli k=10..15 at fixed N, contrasted with finite-size shift across N=1M..100B.</figcaption>
         </figure>
