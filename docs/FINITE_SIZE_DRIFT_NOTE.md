@@ -97,9 +97,9 @@ Auditing `git log` on [`data/predictions/blind_predictions.md`](../data/predicti
 | #2 | 50B | Earlier CLI *(superseded)* | `366bac25` (`2026-06-27 16:12 +0530`) | `ee9e4bf7` (`2026-12-12`) | $-0.32999512$ | $-0.32856307$ | **$1.43 \times 10^{-3}$** | **Miss (reported)** |
 | #3 | 50B | Frozen Module 25 | `366bac25` (`2026-06-27 16:12 +0530`) | `ee9e4bf7` (`2026-12-12`) | $-0.32859547$ | $-0.32856307$ | $3.24 \times 10^{-5}$ | Verified |
 | #4 | 100B | Frozen Module 25 | `366bac25` (`2026-06-27 16:12 +0530`) | `ee9e4bf7` (`2026-12-12`) | $-0.32727867$ | $-0.32723503$ | $4.36 \times 10^{-5}$ | Verified |
-| #5 | 500B | Frozen Module 25 | `840873a4` (`2026-06-27 16:17 +0530`) | *Pending* | $-0.32454050$ | *Pending* | — | **PI:** `[-0.32480000, -0.32428100]` |
+| #5 | **500B** | Frozen Module 25 | `840873a4` (`2026-06-27 16:17 +0530`) | `topic-8` (`2026-12-19`) | $-0.32454050$ | **$-0.32447915$** | **$6.13 \times 10^{-5}$** | **PASS** (inside `[-0.32480000, -0.32428100]`) |
 
-**Methodological caveat:** Records #1–#4 lacked an advance pass/fail tolerance rule when frozen in June 2026. Before running $N = 500\text{B}$, Record #5 now carries the pre-registered 95% interval $[-0.32480000,\ -0.32428100]$ (pass if inside, fail if outside).
+**Methodological caveat:** Records #1–#4 lacked an advance pass/fail tolerance rule when frozen in June 2026. Record #5 (`500B`) carried the pre-registered 95% interval $[-0.32480000,\ -0.32428100]$ (committed in `fec1350` before running) and **passed** with exact $\mu_{\text{traj}}(500\text{B}) = -0.32447915$ ($\mu_{\text{step}}(500\text{B}) = -0.28502231$, `1,417` `uint64_t` overflows caught, longest chain `1,321` steps at `n = 426,635,908,975`). Informationally, Topic 6's disjoint-shell Model C (PR #6, committed before running `500B`) predicted $-0.32446652$ (abs error $1.26 \times 10^{-5}$).
 
 ---
 

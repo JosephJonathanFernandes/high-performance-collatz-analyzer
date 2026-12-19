@@ -1,0 +1,2 @@
+start_exclusive,end_inclusive,odd_count,mu,mean_neg_ln_over_K,mean_eps_over_K,mean_K,mean_V,mean_inv_K,max_steps_n,max_total_steps,u64_overflows,elapsed_sec
+470000000000,500000000000,15000000000,-0.322893143704,-0.321110442938,0.001782700766,94.89832930,189.44960571,0.011933978209,486912565695,1316,180,327.826

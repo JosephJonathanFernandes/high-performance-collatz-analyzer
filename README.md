@@ -39,11 +39,12 @@ Generated using `FastSyracuseEngine` (128-bit `unsigned __int128` promotion + Ne
 | 1B | −0.33813764 | −0.28419560 | −0.28768207 | 0 | `./build/collatz fast_drift 50000000000 28 2` |
 | 20B | −0.33044746 | −0.28464733 | −0.28768207 | 0 | `./build/collatz fast_drift 50000000000 28 2` |
 | 50B | −0.32856307 | −0.28476253 | −0.28768207 | 2 | `./build/collatz fast_drift 50000000000 28 2` |
-| 100B | −0.32723503 | −0.28484488 | −0.28768207 | **36** | `./build/collatz fast_drift_segment 50000000000 100000000000 28 2` |
+| 100B | −0.32723503 | −0.28484488 | −0.28768207 | 36 | `./build/collatz fast_drift_segment 50000000000 100000000000 28 2` |
+| **500B** | **−0.32447915** | **−0.28502231** | −0.28768207 | **1,417** | `python3 scripts/resolve_500b_prediction.py` |
 
 ### 2. Git-Audited Pre-Registered Predictions (`data/predictions/blind_predictions.md`)
 
-Git history verifies pre-commitment before execution (`0e545487` for 20B; `366bac25` for 50B & 100B, 5.5 months prior to exact 128-bit verification in `ee9e4bf7`; `840873a4` for 500B). **Caveat:** Records #1–#4 had no pass/fail interval committed in advance; explicit pass/fail bounds have now been pre-registered for pending Record #5 (`500B`).
+Git history verifies pre-commitment before execution (`0e545487` for 20B; `366bac25` for 50B & 100B, 5.5 months prior to exact 128-bit verification in `ee9e4bf7`; `840873a4` for 500B). **Caveat:** Records #1–#4 had no pass/fail interval committed in advance; explicit pass/fail bounds (`[-0.32480000, -0.32428100]`) were pre-registered for Record #5 (`500B`) in commit `fec1350` before running.
 
 | Rec | Target $N$ | Model | Predicted $\mu_{\text{traj}}$ | Exact 128-bit $\mu_{\text{traj}}$ | Abs Error | Status |
 | ---: | ---: | --- | ---: | ---: | ---: | --- |
@@ -51,7 +52,9 @@ Git history verifies pre-commitment before execution (`0e545487` for 20B; `366ba
 | #2 | 50B | Earlier CLI *(superseded)* | −0.32999512 | −0.32856307 | $1.43 \times 10^{-3}$ | **Miss (reported)** |
 | #3 | 50B | Frozen Module 25 | −0.32859547 | −0.32856307 | $3.24 \times 10^{-5}$ | Verified (`366bac25` $\to$ `ee9e4bf7`) |
 | #4 | 100B | Frozen Module 25 | −0.32727867 | −0.32723503 | $4.36 \times 10^{-5}$ | Verified (`366bac25` $\to$ `ee9e4bf7`) |
-| #5 | 500B | Frozen Module 25 | −0.32454050 | — | — | Pending (95% PI: `[-0.32480000, -0.32428100]`) |
+| #5 | **500B** | Frozen Module 25 | −0.32454050 | **−0.32447915** | **$6.13 \times 10^{-5}$** | **PASS ✓** (inside pre-registered PI) |
+
+*(Informational Topic 6 disjoint-shell Model C — also committed in PR #6 prior to the 500B run — predicted **`−0.32446652`**, abs error **`1.26 × 10⁻⁵`**. Longest chain under `500B`: **`1,321` steps at `n = 426,635,908,975`**, Python big-int verified.)*
 
 ### 3. Null Result on Residual Oscillations (Module 27)
 - Frequency sweep over residuals $r(N) = d\sin(\alpha\ln N + \beta)$: $R^2 = 0.72878$, `1,730 / 10,000` shuffled-residual permutations (with full $\alpha$-sweep per shuffle), raw $p = 0.1730$, Bonferroni-adjusted $p_{\text{adj}} = 1.0000$ ($m = 21$) — **not significant**.
