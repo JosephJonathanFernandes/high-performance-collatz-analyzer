@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="820" height="440" fill="#ffffff"/>
+<text x="434.0" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Disjoint-Shell Collatz Drift Scaling (1M to 100B, Exact 128-Bit)</text>
+<line x1="78" y1="384.0" x2="790" y2="384.0" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="388.0" text-anchor="end" font-size="11" fill="#57606a">-0.36</text>
+<line x1="78" y1="343.0" x2="790" y2="343.0" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="347.0" text-anchor="end" font-size="11" fill="#57606a">-0.35</text>
+<line x1="78" y1="302.0" x2="790" y2="302.0" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="306.0" text-anchor="end" font-size="11" fill="#57606a">-0.34</text>
+<line x1="78" y1="261.1" x2="790" y2="261.1" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="265.1" text-anchor="end" font-size="11" fill="#57606a">-0.33</text>
+<line x1="78" y1="220.1" x2="790" y2="220.1" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="224.1" text-anchor="end" font-size="11" fill="#57606a">-0.32</text>
+<line x1="78" y1="179.1" x2="790" y2="179.1" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="183.1" text-anchor="end" font-size="11" fill="#57606a">-0.31</text>
+<line x1="78" y1="138.1" x2="790" y2="138.1" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="142.1" text-anchor="end" font-size="11" fill="#57606a">-0.30</text>
+<line x1="78" y1="97.2" x2="790" y2="97.2" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="101.2" text-anchor="end" font-size="11" fill="#57606a">-0.29</text>
+<line x1="78" y1="56.2" x2="790" y2="56.2" stroke="#eaeef2" stroke-width="1"/>
+<text x="70" y="60.2" text-anchor="end" font-size="11" fill="#57606a">-0.28</text>
+<line x1="105.2" y1="48" x2="105.2" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="105.2" y="402" text-anchor="middle" font-size="11" fill="#57606a">15</text>
+<line x1="213.9" y1="48" x2="213.9" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="213.9" y="402" text-anchor="middle" font-size="11" fill="#57606a">17</text>
+<line x1="322.6" y1="48" x2="322.6" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="322.6" y="402" text-anchor="middle" font-size="11" fill="#57606a">19</text>
+<line x1="431.3" y1="48" x2="431.3" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="431.3" y="402" text-anchor="middle" font-size="11" fill="#57606a">21</text>
+<line x1="540.0" y1="48" x2="540.0" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="540.0" y="402" text-anchor="middle" font-size="11" fill="#57606a">23</text>
+<line x1="648.7" y1="48" x2="648.7" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="648.7" y="402" text-anchor="middle" font-size="11" fill="#57606a">25</text>
+<line x1="757.4" y1="48" x2="757.4" y2="384" stroke="#eaeef2" stroke-width="1"/>
+<text x="757.4" y="402" text-anchor="middle" font-size="11" fill="#57606a">27</text>
+<rect x="78" y="48" width="712" height="336" fill="none" stroke="#8c959f" stroke-width="1"/>
+<text x="434.0" y="426" text-anchor="middle" font-size="12" fill="#24292f">Shell mean ln(n)</text>
+<text x="20" y="216.0" text-anchor="middle" font-size="12" fill="#24292f" transform="rotate(-90 20 216.0)">Logarithmic drift per odd step</text>
+<line x1="78" y1="87.7" x2="790" y2="87.7" stroke="#1a7f37" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="86" y="81.7" font-size="10.5" fill="#1a7f37">ln(3/4) = -0.28768 heuristic</text>
+<polyline points="105.2,374.1 110.7,371.7 116.3,369.3 121.9,367.0 127.5,364.7 133.0,362.4 138.6,360.2 144.2,358.0 149.8,355.9 155.3,353.7 160.9,351.7 166.5,349.6 172.0,347.6 177.6,345.6 183.2,343.6 188.8,341.7 194.3,339.8 199.9,337.9 205.5,336.1 211.0,334.3 216.6,332.5 222.2,330.7 227.8,329.0 233.3,327.2 238.9,325.5 244.5,323.9 250.1,322.2 255.6,320.6 261.2,319.0 266.8,317.4 272.3,315.9 277.9,314.3 283.5,312.8 289.1,311.3 294.6,309.9 300.2,308.4 305.8,307.0 311.3,305.6 316.9,304.2 322.5,302.8 328.1,301.4 333.6,300.1 339.2,298.7 344.8,297.4 350.3,296.1 355.9,294.9 361.5,293.6 367.1,292.4 372.6,291.1 378.2,289.9 383.8,288.7 389.4,287.5 394.9,286.3 400.5,285.2 406.1,284.0 411.6,282.9 417.2,281.8 422.8,280.7 428.4,279.6 433.9,278.5 439.5,277.4 445.1,276.4 450.6,275.3 456.2,274.3 461.8,273.2 467.4,272.2 472.9,271.2 478.5,270.2 484.1,269.3 489.7,268.3 495.2,267.3 500.8,266.4 506.4,265.4 511.9,264.5 517.5,263.6 523.1,262.7 528.7,261.8 534.2,260.9 539.8,260.0 545.4,259.1 550.9,258.3 556.5,257.4 562.1,256.6 567.7,255.7 573.2,254.9 578.8,254.1 584.4,253.3 590.0,252.5 595.5,251.7 601.1,250.9 606.7,250.1 612.2,249.3 617.8,248.6 623.4,247.8 629.0,247.0 634.5,246.3 640.1,245.6 645.7,244.8 651.2,244.1 656.8,243.4 662.4,242.7 668.0,242.0 673.5,241.3 679.1,240.6 684.7,239.9 690.2,239.2 695.8,238.5 701.4,237.9 707.0,237.2 712.5,236.6 718.1,235.9 723.7,235.3 729.3,234.6 734.8,234.0 740.4,233.4 746.0,232.7 751.5,232.1 757.1,231.5 762.7,230.9 768.3,230.3" fill="none" stroke="#0969da" stroke-width="1.8" stroke-dasharray="3,3"/>
+<polyline points="125.5,69.5 220.9,71.3 274.4,72.1 312.1,72.6 357.4,73.4 399.6,73.9 437.2,74.3 465.7,74.7 491.0,74.8 524.7,75.2 562.4,75.6 607.7,76.0 649.9,76.4" fill="none" stroke="#9a6700" stroke-width="2"/>
+<circle cx="125.5" cy="69.5" r="3.4" fill="#9a6700"/>
+<circle cx="220.9" cy="71.3" r="3.4" fill="#9a6700"/>
+<circle cx="274.4" cy="72.1" r="3.4" fill="#9a6700"/>
+<circle cx="312.1" cy="72.6" r="3.4" fill="#9a6700"/>
+<circle cx="357.4" cy="73.4" r="3.4" fill="#9a6700"/>
+<circle cx="399.6" cy="73.9" r="3.4" fill="#9a6700"/>
+<circle cx="437.2" cy="74.3" r="3.4" fill="#9a6700"/>
+<circle cx="465.7" cy="74.7" r="3.4" fill="#9a6700"/>
+<circle cx="491.0" cy="74.8" r="3.4" fill="#9a6700"/>
+<circle cx="524.7" cy="75.2" r="3.4" fill="#9a6700"/>
+<circle cx="562.4" cy="75.6" r="3.4" fill="#9a6700"/>
+<circle cx="607.7" cy="76.0" r="3.4" fill="#9a6700"/>
+<circle cx="649.9" cy="76.4" r="3.4" fill="#9a6700"/>
+<polyline points="125.5,366.1 220.9,331.4 274.4,315.3 312.1,305.2 357.4,294.8 399.6,285.4 437.2,277.9 465.7,272.5 491.0,268.0 524.7,262.4 562.4,256.5 607.7,250.0 649.9,244.3" fill="none" stroke="#cf222e" stroke-width="2"/>
+<circle cx="125.5" cy="366.1" r="3.4" fill="#cf222e"/>
+<circle cx="220.9" cy="331.4" r="3.4" fill="#cf222e"/>
+<circle cx="274.4" cy="315.3" r="3.4" fill="#cf222e"/>
+<circle cx="312.1" cy="305.2" r="3.4" fill="#cf222e"/>
+<circle cx="357.4" cy="294.8" r="3.4" fill="#cf222e"/>
+<circle cx="399.6" cy="285.4" r="3.4" fill="#cf222e"/>
+<circle cx="437.2" cy="277.9" r="3.4" fill="#cf222e"/>
+<circle cx="465.7" cy="272.5" r="3.4" fill="#cf222e"/>
+<circle cx="491.0" cy="268.0" r="3.4" fill="#cf222e"/>
+<circle cx="524.7" cy="262.4" r="3.4" fill="#cf222e"/>
+<circle cx="562.4" cy="256.5" r="3.4" fill="#cf222e"/>
+<circle cx="607.7" cy="250.0" r="3.4" fill="#cf222e"/>
+<circle cx="649.9" cy="244.3" r="3.4" fill="#cf222e"/>
+<line x1="754.0" y1="239.8" x2="754.0" y2="237.6" stroke="#8250df" stroke-width="2.2"/>
+<circle cx="754.0" cy="238.7" r="4.2" fill="#8250df"/>
+<text x="748.0" y="230.7" text-anchor="end" font-size="10" fill="#8250df">500B pending</text>
+<rect x="96" y="288" width="265" height="82" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<line x1="106" y1="306" x2="126" y2="306" stroke="#9a6700" stroke-width="2"/><circle cx="116" cy="306" r="3" fill="#9a6700"/>
+<text x="134" y="310" font-size="11" fill="#24292f">Pooled per-step &#956;_step (slower than ln(3/4))</text>
+<line x1="106" y1="326" x2="126" y2="326" stroke="#cf222e" stroke-width="2"/><circle cx="116" cy="326" r="3" fill="#cf222e"/>
+<text x="134" y="330" font-size="11" fill="#24292f">Per-trajectory &#956;_traj (13 disjoint shells)</text>
+<line x1="106" y1="346" x2="126" y2="346" stroke="#0969da" stroke-width="1.8" stroke-dasharray="3,3"/>
+<text x="134" y="350" font-size="11" fill="#24292f">Model C (pinned ln(3/4), 3-term li basis)</text>
+</svg>

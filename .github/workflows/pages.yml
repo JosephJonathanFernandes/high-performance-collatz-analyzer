@@ -35,6 +35,8 @@ jobs:
              data/residue_evolution.png \
              data/heatmap.png \
              data/tree_growth.png \
+             data/disjoint_shell_scaling.svg \
+             data/renewal_cancellation.svg \
              _site/plots/
 
       - name: Setup Pages
