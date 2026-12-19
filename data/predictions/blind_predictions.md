@@ -79,4 +79,32 @@ Locked on 2026-12-13 (commit `fec1350` / `e57bbcb`) **prior to** executing the 5
   - Model B (pinned $\ln(3/4)$, 2-param): predicted `-0.32438714` (abs err `9.20e-05`)
   - Model C (pinned $\ln(3/4)$, 3-param): predicted **`-0.32446652`** (abs err **`1.26e-05`**)
 
+---
+
+**Blind Prediction Record #6 (Pre-Registered Before Execution)**
+
+```text
+Target limit        : 1,000,000,000,000 (1T)
+Prediction date     : 2026-12-19
+Model               : 22-shell pinned ln(3/4) Model C (1M -> 500B)
+
+Predicted μ_traj(1T): -0.32340360
+Predicted shell μ   : -0.32232804   (for (500B, 1T])
+Predicted μ_step(1T): -0.28509232
+Pre-reg 95% PI      : [-0.32360360, -0.32320360]  (PASS if inside, FAIL otherwise)
+```
+
+**Blind Prediction Record #7 (Pre-Registered Before Execution)**
+
+```text
+Target limit        : 2,000,000,000,000 (2T)
+Prediction date     : 2026-12-19
+Model               : 22-shell pinned ln(3/4) Model C (1M -> 500B)
+
+Predicted μ_traj(2T): -0.32239065
+Predicted shell μ   : -0.32169448   (for (500B, 2T])
+Predicted μ_step(2T): -0.28515849
+Pre-reg 95% PI      : [-0.32264065, -0.32214065]  (PASS if inside, FAIL otherwise)
+```
+
 
