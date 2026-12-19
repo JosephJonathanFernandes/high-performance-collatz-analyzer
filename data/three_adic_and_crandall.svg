@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<style>
+  .title { font: 700 14.5px system-ui, -apple-system, sans-serif; fill: #f8fafc; }
+  .sub { font: 400 11.2px system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+  .axis { stroke: #475569; stroke-width: 1.2; }
+  .grid { stroke: #1e293b; stroke-width: 1; }
+  .tick { font: 400 10px ui-monospace, monospace; fill: #cbd5e1; }
+  .lbl { font: 600 11.5px system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+  .leg { font: 500 10.8px system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+</style>
+<text x="64" y="28" class="title">A. Tao’s 3-Adic Stationary Measure π₃ (mod 27)</text>
+<text x="64" y="46" class="sub">18 coprime residues: 90.2M real bulk steps vs exact Markov chain (29× peak at −1)</text>
+<line x1="64" y1="367.0" x2="504" y2="367.0" class="grid"/>
+<text x="57" y="371.0" text-anchor="end" class="tick">0.00</text>
+<line x1="64" y1="306.0" x2="504" y2="306.0" class="grid"/>
+<text x="57" y="310.0" text-anchor="end" class="tick">0.04</text>
+<line x1="64" y1="245.0" x2="504" y2="245.0" class="grid"/>
+<text x="57" y="249.0" text-anchor="end" class="tick">0.08</text>
+<line x1="64" y1="184.0" x2="504" y2="184.0" class="grid"/>
+<text x="57" y="188.0" text-anchor="end" class="tick">0.12</text>
+<line x1="64" y1="123.0" x2="504" y2="123.0" class="grid"/>
+<text x="57" y="127.0" text-anchor="end" class="tick">0.16</text>
+<line x1="64" y1="62.0" x2="504" y2="62.0" class="grid"/>
+<text x="57" y="66.0" text-anchor="end" class="tick">0.20</text>
+<line x1="64" y1="62" x2="64" y2="367" class="axis"/>
+<line x1="64" y1="367" x2="504" y2="367" class="axis"/>
+<text x="284.0" y="405" text-anchor="middle" class="lbl">Residue r mod 27  (r ≢ 0 mod 3)</text>
+<text x="16" y="214.5" text-anchor="middle" transform="rotate(-90 16 214.5)" class="lbl">Stationary Probability π₃(r)</text>
+<rect x="68.6" y="313.3" width="15.2" height="53.7" fill="#38bdf8" rx="2"/>
+<circle cx="76.2" cy="311.0" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="76.2" y="382" text-anchor="middle" class="tick">1</text>
+<rect x="93.1" y="256.3" width="15.2" height="110.7" fill="#38bdf8" rx="2"/>
+<circle cx="100.7" cy="254.9" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="100.7" y="382" text-anchor="middle" class="tick">2</text>
+<rect x="117.5" y="338.4" width="15.2" height="28.6" fill="#38bdf8" rx="2"/>
+<circle cx="125.1" cy="336.5" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="125.1" y="382" text-anchor="middle" class="tick">4</text>
+<rect x="142.0" y="318.5" width="15.2" height="48.5" fill="#38bdf8" rx="2"/>
+<circle cx="149.6" cy="316.8" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="149.6" y="382" text-anchor="middle" class="tick">5</text>
+<rect x="166.4" y="354.3" width="15.2" height="12.7" fill="#38bdf8" rx="2"/>
+<circle cx="174.0" cy="353.0" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="174.0" y="382" text-anchor="middle" class="tick">7</text>
+<rect x="190.9" y="308.3" width="15.2" height="58.7" fill="#38bdf8" rx="2"/>
+<circle cx="198.4" cy="306.0" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="198.4" y="382" text-anchor="middle" class="tick">8</text>
+<rect x="215.3" y="267.3" width="15.2" height="99.7" fill="#38bdf8" rx="2"/>
+<circle cx="222.9" cy="266.6" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="222.9" y="382" text-anchor="middle" class="tick">10</text>
+<rect x="239.8" y="295.8" width="15.2" height="71.2" fill="#38bdf8" rx="2"/>
+<circle cx="247.3" cy="292.6" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="247.3" y="382" text-anchor="middle" class="tick">11</text>
+<rect x="264.2" y="228.3" width="15.2" height="138.7" fill="#38bdf8" rx="2"/>
+<circle cx="271.8" cy="231.5" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="271.8" y="382" text-anchor="middle" class="tick">13</text>
+<rect x="288.6" y="340.8" width="15.2" height="26.2" fill="#38bdf8" rx="2"/>
+<circle cx="296.2" cy="339.0" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="296.2" y="382" text-anchor="middle" class="tick">14</text>
+<rect x="313.1" y="343.4" width="15.2" height="23.6" fill="#38bdf8" rx="2"/>
+<circle cx="320.7" cy="341.9" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="320.7" y="382" text-anchor="middle" class="tick">16</text>
+<rect x="337.5" y="162.9" width="15.2" height="204.1" fill="#38bdf8" rx="2"/>
+<circle cx="345.1" cy="166.3" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="345.1" y="382" text-anchor="middle" class="tick">17</text>
+<rect x="362.0" y="332.3" width="15.2" height="34.7" fill="#38bdf8" rx="2"/>
+<circle cx="369.6" cy="329.8" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="369.6" y="382" text-anchor="middle" class="tick">19</text>
+<rect x="386.4" y="162.4" width="15.2" height="204.6" fill="#38bdf8" rx="2"/>
+<circle cx="394.0" cy="166.1" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="394.0" y="382" text-anchor="middle" class="tick">20</text>
+<rect x="410.9" y="267.0" width="15.2" height="100.0" fill="#38bdf8" rx="2"/>
+<circle cx="418.4" cy="266.7" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="418.4" y="382" text-anchor="middle" class="tick">22</text>
+<rect x="435.3" y="350.1" width="15.2" height="16.9" fill="#38bdf8" rx="2"/>
+<circle cx="442.9" cy="348.4" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="442.9" y="382" text-anchor="middle" class="tick">23</text>
+<rect x="459.8" y="358.8" width="15.2" height="8.2" fill="#38bdf8" rx="2"/>
+<circle cx="467.3" cy="357.7" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="467.3" y="382" text-anchor="middle" class="tick">25</text>
+<rect x="484.2" y="82.9" width="15.2" height="284.1" fill="#f97316" rx="2"/>
+<circle cx="491.8" cy="96.1" r="3.4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<text x="491.8" y="382" text-anchor="middle" class="tick">26</text>
+<rect x="76" y="72" width="236" height="54" rx="6" fill="#1e293b" stroke="#334155"/>
+<rect x="86" y="83" width="12" height="10" fill="#38bdf8" rx="2"/>
+<text x="104" y="92" class="leg">Real Collatz bulk (n &gt; 10⁴)</text>
+<circle cx="92" cy="108" r="3.8" fill="#22c55e"/>
+<text x="104" y="112" class="leg">Exact Markov π₃ (k=6 TV=0.0013)</text>
+<text x="576" y="28" class="title">B. 5n+1 Supercritical Capture Law (θ* = −0.3491)</text>
+<text x="576" y="46" class="sub">Power-law decay of cycle capture &amp; min(nₖ) ≤ 100 across 10⁴ → 10⁹</text>
+<line x1="576" y1="356.1" x2="1000" y2="356.1" class="grid"/>
+<text x="569" y="360.1" text-anchor="end" class="tick">10^-3.5</text>
+<line x1="576" y1="301.6" x2="1000" y2="301.6" class="grid"/>
+<text x="569" y="305.6" text-anchor="end" class="tick">10^-3.0</text>
+<line x1="576" y1="247.2" x2="1000" y2="247.2" class="grid"/>
+<text x="569" y="251.2" text-anchor="end" class="tick">10^-2.5</text>
+<line x1="576" y1="192.7" x2="1000" y2="192.7" class="grid"/>
+<text x="569" y="196.7" text-anchor="end" class="tick">10^-2.0</text>
+<line x1="576" y1="138.2" x2="1000" y2="138.2" class="grid"/>
+<text x="569" y="142.2" text-anchor="end" class="tick">10^-1.5</text>
+<line x1="576" y1="83.8" x2="1000" y2="83.8" class="grid"/>
+<text x="569" y="87.8" text-anchor="end" class="tick">10^-1.0</text>
+<line x1="590.9" y1="62" x2="590.9" y2="367" class="grid"/>
+<text x="590.9" y="383" text-anchor="middle" class="tick">10^4</text>
+<line x1="665.3" y1="62" x2="665.3" y2="367" class="grid"/>
+<text x="665.3" y="383" text-anchor="middle" class="tick">10^5</text>
+<line x1="739.6" y1="62" x2="739.6" y2="367" class="grid"/>
+<text x="739.6" y="383" text-anchor="middle" class="tick">10^6</text>
+<line x1="814.0" y1="62" x2="814.0" y2="367" class="grid"/>
+<text x="814.0" y="383" text-anchor="middle" class="tick">10^7</text>
+<line x1="888.4" y1="62" x2="888.4" y2="367" class="grid"/>
+<text x="888.4" y="383" text-anchor="middle" class="tick">10^8</text>
+<line x1="962.8" y1="62" x2="962.8" y2="367" class="grid"/>
+<text x="962.8" y="383" text-anchor="middle" class="tick">10^9</text>
+<line x1="576" y1="62" x2="576" y2="367" class="axis"/>
+<line x1="576" y1="367" x2="1000" y2="367" class="axis"/>
+<text x="788.0" y="405" text-anchor="middle" class="lbl">Starting Scale n₀</text>
+<text x="526" y="214.5" text-anchor="middle" transform="rotate(-90 526 214.5)" class="lbl">Probability (log₁₀ scale)</text>
+<line x1="596.8" y1="75.1" x2="985.2" y2="273.7" stroke="#22c55e" stroke-width="2.0" stroke-dasharray="6,3"/>
+<line x1="596.8" y1="141.8" x2="985.2" y2="340.3" stroke="#f97316" stroke-width="2.0" stroke-dasharray="6,3"/>
+<circle cx="604.0" cy="80.9" r="4.3" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="604.0" cy="145.7" r="4.3" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<circle cx="678.4" cy="117.4" r="4.3" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="678.4" cy="184.5" r="4.3" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<circle cx="752.7" cy="154.3" r="4.3" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="752.7" cy="222.0" r="4.3" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<circle cx="827.1" cy="191.8" r="4.3" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="827.1" cy="257.7" r="4.3" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<circle cx="901.5" cy="233.6" r="4.3" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="901.5" cy="300.0" r="4.3" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<circle cx="975.9" cy="268.5" r="4.3" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="975.9" cy="327.8" r="4.3" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<rect x="588" y="299" width="268" height="58" rx="6" fill="#1e293b" stroke="#334155"/>
+<circle cx="600" cy="317" r="4" fill="#22c55e"/>
+<text x="610" y="321" class="leg">P(min nₖ ≤ 100) vs C·n^(−0.3491)</text>
+<circle cx="600" cy="339" r="4" fill="#f97316"/>
+<text x="610" y="343" class="leg">P(cycle capture) vs C·n^(−0.3491)</text>
+</svg>

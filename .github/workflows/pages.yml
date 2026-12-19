@@ -41,6 +41,7 @@ jobs:
              data/cumulant_and_green_kubo.svg \
              data/large_deviations_rate_function.svg \
              data/twadic_and_coalescence.svg \
+             data/three_adic_and_crandall.svg \
              _site/plots/
 
       - name: Setup Pages
