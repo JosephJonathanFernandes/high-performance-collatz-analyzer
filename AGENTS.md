@@ -19,7 +19,7 @@ Multithreaded C++20 (`CMake`) and Python 3.12 (stdlib-only) computational study 
   bash scripts/reproduce_all.sh --verify
   bash scripts/reproduce_all.sh --generate-golden   # only after intentional CSV changes
   ```
-- **Sanitizers (GCC 13, C++20, matching `.github/workflows/ci.yml`):**
+- **Sanitizers (`g++` C++20, matching `.github/workflows/ci.yml`):**
   ```bash
   g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_collatz.cpp -lpthread -o /tmp/collatz_test_asan && /tmp/collatz_test_asan
   g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=thread -fno-omit-frame-pointer -Isrc tests/test_collatz.cpp -lpthread -o /tmp/collatz_test_tsan && /tmp/collatz_test_tsan
@@ -33,18 +33,14 @@ Multithreaded C++20 (`CMake`) and Python 3.12 (stdlib-only) computational study 
   ```bash
   g++ -std=c++20 -O3 -march=native -Wall -Wextra -Wpedantic -pthread scripts/<runner>.cpp -o /tmp/<runner>
   ```
-- **SVG XML Validation:**
-  ```bash
-  python3 -c 'import xml.etree.ElementTree as ET; ET.parse("data/<plot>.svg")'
-  ```
 
-*(No standalone linter or Python typechecker is configured; `-Wall -Wextra -Wpedantic` is the C++ check and `ElementTree.parse` validates SVGs.)*
+*(No standalone linter or Python typechecker is configured; `-Wall -Wextra -Wpedantic` is the C++ check.)*
 
 ## Architecture Map
 
 - `src/main.cpp` — CLI dispatcher for all built-in research subcommands.
 - `src/collatz/` — Core engine (`CheckedMath.hpp`, `CollatzMap.h`, `CollatzMultiThread.h`, `FastSyracuseEngine.hpp`, `OddToOdd.h`, `ReverseTree.h`).
-- `src/research/` — 21+ modular analysis components (retired modules go in `src/research/archive/`, never deleted).
+- `src/research/` — 22 header-only `.hpp` analysis modules (retired modules go in `src/research/archive/`, never deleted).
 - `tests/test_collatz.cpp` & `tests/golden_checksums.sha256` — C++ unit/determinism tests and golden SHA-256 checksums.
 - `scripts/` — Reproducibility runner (`reproduce_all.sh`), 1M reference verifier (`verify_core_1m.py`), audit scripts, and standalone topic runners/plotters.
 - `docs/` — Research notes (`FINDINGS.md`, `SCIENTIFIC_AUDIT.md`, `prior_art.md`, `TOPIC*.md`) and GitHub Pages site (`docs/index.html`).

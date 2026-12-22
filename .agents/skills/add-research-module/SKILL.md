@@ -9,9 +9,8 @@ Follow this procedure when adding a new C++ research module to `./build/collatz`
 
 ## Steps
 
-1. **Create the module in `src/research/`**
-   - Add header/source files under `src/research/` (e.g., `src/research/MyModule.hpp` and `src/research/MyModule.cpp`).
-   - If you add a `.cpp` file, register it in `CMakeLists.txt` under the `collatz` executable sources.
+1. **Create a header-only module in `src/research/`**
+   - Add a header-only `.hpp` file under `src/research/` (e.g., `src/research/<ModuleName>.hpp`) and `#include` it from `src/main.cpp`. (All 22 existing modules are header-only; only edit `CMakeLists.txt` if a separate `.cpp` translation unit is genuinely required.)
    - Use `src/collatz/CheckedMath.hpp` or `__extension__ using u128 = unsigned __int128;` for every `3*n + 1` or `a*n + b` calculation—never unchecked 64-bit arithmetic.
    - Ensure deterministic output across `1` and `N` threads (fixed reduction order, deterministic row sorting before CSV output) and omit wall-clock timing columns from deterministic CSVs.
 
@@ -24,13 +23,7 @@ Follow this procedure when adding a new C++ research module to `./build/collatz`
    - Cover edge cases (`n = 1`, `2`, powers of two, `2^k - 1`) and verify identical results for `1` thread vs multi-threaded execution.
 
 4. **Build and run tests + sanitizers**
-   ```bash
-   cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-   ./build/collatz_test
-   python3 scripts/verify_core_1m.py ./build/collatz_test
-   g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_collatz.cpp -lpthread -o /tmp/collatz_test_asan && /tmp/collatz_test_asan
-   g++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=thread -fno-omit-frame-pointer -Isrc tests/test_collatz.cpp -lpthread -o /tmp/collatz_test_tsan && /tmp/collatz_test_tsan
-   ```
+   - Follow the `verify-ci-and-golden` skill to run the Release build, `./build/collatz_test`, `python3 scripts/verify_core_1m.py ./build/collatz_test`, ASan+UBSan, and TSan with zero `-Wall -Wextra -Wpedantic` warnings.
 
 5. **Register a small-N golden checksum**
    - Add a fast small-N invocation to `scripts/reproduce_all.sh` and append its deterministic CSV path to `GOLDEN_CSVS`.

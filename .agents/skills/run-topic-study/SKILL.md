@@ -12,11 +12,11 @@ Follow this workflow when adding a new standalone study (`scripts/topic<N>_*`, `
 1. **Create a dedicated branch**
    - Branch from `main`, e.g., `git checkout -b topic-<N>-<short-slug>`.
 
-2. **Implement the C++20 runner in `scripts/topic<N>_runner.cpp`**
+2. **Implement the C++20 runner in `scripts/topic<N>_<slug>_runner.cpp`**
    - Declare `__extension__ using u128 = unsigned __int128;` for 128-bit trajectory arithmetic so `-Wpedantic` emits zero warnings.
    - Compile and run with warnings enabled:
      ```bash
-     g++ -std=c++20 -O3 -march=native -Wall -Wextra -Wpedantic -pthread scripts/topic<N>_runner.cpp -o /tmp/topic<N>_runner
+     g++ -std=c++20 -O3 -march=native -Wall -Wextra -Wpedantic -pthread scripts/topic<N>_<slug>_runner.cpp -o /tmp/topic<N>_runner
      /tmp/topic<N>_runner
      ```
    - Write raw deterministic results to CSVs under `data/` (no wall-clock timestamps inside data rows).
