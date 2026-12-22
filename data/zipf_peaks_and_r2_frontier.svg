@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<style>
+  .title { font: 700 14.5px system-ui, -apple-system, sans-serif; fill: #f8fafc; }
+  .sub { font: 400 11.2px system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+  .axis { stroke: #475569; stroke-width: 1.2; }
+  .grid { stroke: #1e293b; stroke-width: 1; }
+  .tick { font: 400 10.5px ui-monospace, monospace; fill: #cbd5e1; }
+  .lbl { font: 600 11.5px system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+  .leg { font: 500 10.8px system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
+</style>
+<text x="68" y="28" class="title">A. Zipf Peak-Excursion Law P(M(n)/n &gt; R) at 10¹⁵</text>
+<text x="68" y="46" class="sub">5M trajectories across 6 decades of R vs exact martingale C·R⁻¹</text>
+<line x1="68" y1="357.5" x2="498" y2="357.5" class="grid"/>
+<text x="60" y="361.5" text-anchor="end" class="tick">10^-6</text>
+<line x1="68" y1="309.8" x2="498" y2="309.8" class="grid"/>
+<text x="60" y="313.8" text-anchor="end" class="tick">10^-5</text>
+<line x1="68" y1="262.2" x2="498" y2="262.2" class="grid"/>
+<text x="60" y="266.2" text-anchor="end" class="tick">10^-4</text>
+<line x1="68" y1="214.5" x2="498" y2="214.5" class="grid"/>
+<text x="60" y="218.5" text-anchor="end" class="tick">10^-3</text>
+<line x1="68" y1="166.8" x2="498" y2="166.8" class="grid"/>
+<text x="60" y="170.8" text-anchor="end" class="tick">10^-2</text>
+<line x1="68" y1="119.2" x2="498" y2="119.2" class="grid"/>
+<text x="60" y="123.2" text-anchor="end" class="tick">10^-1</text>
+<line x1="68" y1="71.5" x2="498" y2="71.5" class="grid"/>
+<text x="60" y="75.5" text-anchor="end" class="tick">10^0</text>
+<line x1="125.3" y1="62" x2="125.3" y2="367" class="grid"/>
+<text x="125.3" y="383" text-anchor="middle" class="tick">10^1</text>
+<line x1="197.0" y1="62" x2="197.0" y2="367" class="grid"/>
+<text x="197.0" y="383" text-anchor="middle" class="tick">10^2</text>
+<line x1="268.7" y1="62" x2="268.7" y2="367" class="grid"/>
+<text x="268.7" y="383" text-anchor="middle" class="tick">10^3</text>
+<line x1="340.3" y1="62" x2="340.3" y2="367" class="grid"/>
+<text x="340.3" y="383" text-anchor="middle" class="tick">10^4</text>
+<line x1="412.0" y1="62" x2="412.0" y2="367" class="grid"/>
+<text x="412.0" y="383" text-anchor="middle" class="tick">10^5</text>
+<line x1="483.7" y1="62" x2="483.7" y2="367" class="grid"/>
+<text x="483.7" y="383" text-anchor="middle" class="tick">10^6</text>
+<line x1="68" y1="62" x2="68" y2="367" class="axis"/>
+<line x1="68" y1="367" x2="498" y2="367" class="axis"/>
+<text x="283.0" y="405" text-anchor="middle" class="lbl">Relative Excursion Threshold R = M(n) / n</text>
+<text x="18" y="214.5" text-anchor="middle" transform="rotate(-90 18 214.5)" class="lbl">Survival P(M(n)/n &gt; R)  (log₁₀)</text>
+<line x1="103.8" y1="108.9" x2="483.7" y2="361.5" stroke="#38bdf8" stroke-width="2.0" stroke-dasharray="6,3"/>
+<line x1="103.8" y1="86.0" x2="483.7" y2="338.6" stroke="#f97316" stroke-width="2.0" stroke-dasharray="6,3"/>
+<circle cx="103.8" cy="107.5" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="103.8" cy="86.4" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="125.3" cy="123.1" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="125.3" cy="98.7" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="146.9" cy="137.6" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="146.9" cy="114.7" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="175.4" cy="156.7" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="175.4" cy="133.4" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="197.0" cy="170.9" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="197.0" cy="148.3" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="218.6" cy="185.1" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="218.6" cy="162.5" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="247.1" cy="204.1" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="247.1" cy="181.4" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="268.7" cy="218.2" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="268.7" cy="195.7" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="290.2" cy="232.3" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="290.2" cy="209.8" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="318.8" cy="250.6" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="318.8" cy="228.3" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="340.3" cy="263.8" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="340.3" cy="242.3" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="361.9" cy="276.8" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="361.9" cy="256.5" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="390.4" cy="298.6" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="390.4" cy="273.2" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="412.0" cy="311.1" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="412.0" cy="288.2" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="483.7" cy="347.7" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="483.7" cy="331.0" r="3.6" fill="#f97316" stroke="#0f172a" stroke-width="0.9"/>
+<rect x="80" y="299" width="268" height="58" rx="6" fill="#1e293b" stroke="#334155"/>
+<circle cx="92" cy="317" r="4" fill="#f97316"/>
+<text x="102" y="321" class="leg">Raw max(3n+1)/n: 2.484·R⁻¹</text>
+<circle cx="92" cy="339" r="4" fill="#38bdf8"/>
+<text x="102" y="343" class="leg">Odd max Sᵏ(n)/n: 0.823·R⁻¹</text>
+<text x="576" y="28" class="title">B. 2-Adic Bayes-Optimal Predictability Frontier</text>
+<text x="576" y="46" class="sub">Unbiased ANOVA R²(k; N) vs (k−1)/log₂N collapses onto 0.2075·x</text>
+<line x1="576" y1="367.0" x2="1000" y2="367.0" class="grid"/>
+<text x="569" y="371.0" text-anchor="end" class="tick">0.00</text>
+<line x1="576" y1="321.8" x2="1000" y2="321.8" class="grid"/>
+<text x="569" y="325.8" text-anchor="end" class="tick">0.02</text>
+<line x1="576" y1="276.6" x2="1000" y2="276.6" class="grid"/>
+<text x="569" y="280.6" text-anchor="end" class="tick">0.04</text>
+<line x1="576" y1="231.4" x2="1000" y2="231.4" class="grid"/>
+<text x="569" y="235.4" text-anchor="end" class="tick">0.06</text>
+<line x1="576" y1="186.3" x2="1000" y2="186.3" class="grid"/>
+<text x="569" y="190.3" text-anchor="end" class="tick">0.08</text>
+<line x1="576" y1="141.1" x2="1000" y2="141.1" class="grid"/>
+<text x="569" y="145.1" text-anchor="end" class="tick">0.10</text>
+<line x1="576" y1="95.9" x2="1000" y2="95.9" class="grid"/>
+<text x="569" y="99.9" text-anchor="end" class="tick">0.12</text>
+<line x1="576.0" y1="62" x2="576.0" y2="367" class="grid"/>
+<text x="576.0" y="383" text-anchor="middle" class="tick">0.0</text>
+<line x1="646.7" y1="62" x2="646.7" y2="367" class="grid"/>
+<text x="646.7" y="383" text-anchor="middle" class="tick">0.1</text>
+<line x1="717.3" y1="62" x2="717.3" y2="367" class="grid"/>
+<text x="717.3" y="383" text-anchor="middle" class="tick">0.2</text>
+<line x1="788.0" y1="62" x2="788.0" y2="367" class="grid"/>
+<text x="788.0" y="383" text-anchor="middle" class="tick">0.3</text>
+<line x1="858.7" y1="62" x2="858.7" y2="367" class="grid"/>
+<text x="858.7" y="383" text-anchor="middle" class="tick">0.4</text>
+<line x1="929.3" y1="62" x2="929.3" y2="367" class="grid"/>
+<text x="929.3" y="383" text-anchor="middle" class="tick">0.5</text>
+<line x1="1000.0" y1="62" x2="1000.0" y2="367" class="grid"/>
+<text x="1000.0" y="383" text-anchor="middle" class="tick">0.6</text>
+<line x1="576" y1="62" x2="576" y2="367" class="axis"/>
+<line x1="576" y1="367" x2="1000" y2="367" class="axis"/>
+<text x="788.0" y="405" text-anchor="middle" class="lbl">Normalized Bit Fraction (k − 1) / log₂ n</text>
+<text x="526" y="214.5" text-anchor="middle" transform="rotate(-90 526 214.5)" class="lbl">Unbiased Bayes-Optimal R²(k; N)</text>
+<line x1="576.0" y1="367.0" x2="985.9" y2="95.1" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="6,3"/>
+<polyline fill="none" stroke="#f43f5e" stroke-width="2.0" points="602.0,348.9 654.1,312.0 706.2,275.6 758.3,239.2 810.4,202.8 862.5,166.6 914.6,130.3 966.7,93.0"/>
+<circle cx="602.0" cy="348.9" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="654.1" cy="312.0" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="706.2" cy="275.6" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="758.3" cy="239.2" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="810.4" cy="202.8" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="862.5" cy="166.6" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="914.6" cy="130.3" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="966.7" cy="93.0" r="3.6" fill="#f43f5e" stroke="#0f172a" stroke-width="0.9"/>
+<polyline fill="none" stroke="#fbbf24" stroke-width="2.0" points="593.5,355.1 628.4,331.2 663.4,307.6 698.4,283.8 733.3,259.8 768.3,235.8 803.3,211.6 838.2,187.7"/>
+<circle cx="593.5" cy="355.1" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="628.4" cy="331.2" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="663.4" cy="307.6" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="698.4" cy="283.8" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="733.3" cy="259.8" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="768.3" cy="235.8" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="803.3" cy="211.6" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="838.2" cy="187.7" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="0.9"/>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.0" points="589.2,357.8 615.5,340.1 641.8,322.4 668.1,304.6 694.4,286.6 720.7,268.7 747.0,250.9 773.4,232.9"/>
+<circle cx="589.2" cy="357.8" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="615.5" cy="340.1" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="641.8" cy="322.4" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="668.1" cy="304.6" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="694.4" cy="286.6" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="720.7" cy="268.7" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="747.0" cy="250.9" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<circle cx="773.4" cy="232.9" r="3.6" fill="#38bdf8" stroke="#0f172a" stroke-width="0.9"/>
+<rect x="588" y="72" width="228" height="84" rx="6" fill="#1e293b" stroke="#334155"/>
+<line x1="598" y1="89" x2="618" y2="89" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="624" y="93" class="leg">Asymptotic: 0.2075·(k−1)/log₂n</text>
+<circle cx="608" cy="105" r="3.6" fill="#f43f5e"/>
+<text x="624" y="109" class="leg">10⁸ (4M odds)</text>
+<circle cx="608" cy="123" r="3.6" fill="#fbbf24"/>
+<text x="624" y="127" class="leg">10¹² (4M odds)</text>
+<circle cx="608" cy="141" r="3.6" fill="#38bdf8"/>
+<text x="624" y="145" class="leg">10¹⁶ (4M odds)</text>
+</svg>

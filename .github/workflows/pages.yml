@@ -43,6 +43,7 @@ jobs:
              data/twadic_and_coalescence.svg \
              data/three_adic_and_crandall.svg \
              data/glide_and_benford_fourier.svg \
+             data/zipf_peaks_and_r2_frontier.svg \
              _site/plots/
 
       - name: Setup Pages
