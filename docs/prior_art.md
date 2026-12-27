@@ -72,6 +72,10 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://www.thp.uni-koeln.de/krug/teaching-Dateien/WS2011/Glick1978.pdf>
     - **Key result:** Synthesized Rényi's exact harmonic record-count law $H_M \sim \ln M + \gamma_{\text{EM}}$ and $\mathrm{Exp}(1)$ inter-record log-spacing for stationary i.i.d. sequences.
 
+17. **Kenneth Hicks, Gary L. Mullen, Joseph L. Yucas & Ryan Zavislak (2008)**, *"A polynomial analogue of the $3n+1$ problem"*, *The American Mathematical Monthly* 115(7), 615–622; and **Gil Alon, Angelot Behajaina & Elad Paran (2024)**, *"On the stopping time of the Collatz map in $\mathbb{F}_2[x]$"*, *Finite Fields and Their Applications* 99, 102473.
+    - URL: <https://arxiv.org/abs/2401.03210>
+    - **Key result:** Introduced the carry-free polynomial Collatz map $T(f) = ((x+1)f+1)/x$ over $\mathbb{F}_2[x]$, proved universal termination with quadratic (Hicks et al.) and $O(\deg(f)^{1.5})$ (Alon et al.) worst-case stopping-time bounds, and studied linear mean stopping-time scaling.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art
