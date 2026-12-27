@@ -50,6 +50,7 @@ jobs:
              data/prime_ops_greens_terras_perm.svg \
              data/bivariate_evt_erdos_renyi.svg \
              data/crt_records_5n_plus_d.svg \
+             data/fft_terras_3n_minus_1_trees.svg \
              _site/plots/
 
       - name: Setup Pages
