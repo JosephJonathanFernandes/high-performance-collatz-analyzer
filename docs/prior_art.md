@@ -60,6 +60,14 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://arxiv.org/html/1805.00133v6>
     - **Key result:** Analyzed the 2-adic conjugacy/parity-vector automorphism $Q_k$ on $\mathbb{Z}/2^k\mathbb{Z}$, proving ever-doubling power-of-2 cycles and local 2-adic ergodicity on balls of measure $2^{-m}$.
 
+14. **B. V. Gnedenko (1943)**, *"Sur la distribution limite du terme maximum d'une série aléatoire"*, *Annals of Mathematics* 44(3), 423–453.
+    - URL: <https://www.semanticscholar.org/paper/Sur-La-Distribution-Limite-Du-Terme-Maximum-D%27Une-Gnedenko/086359333f18f422fe9b5a5e86914c2faa1fed4f>
+    - **Key result:** Established the three Fisher–Tippett–Gnedenko extreme-value domains of attraction (Gumbel $\xi=0$, Fréchet $\xi>0$, Weibull $\xi<0$) for block maxima.
+
+15. **Louis Gordon, Mark F. Schilling & Michael S. Waterman (1986)**, *"An extreme value theory for long head runs"*, *Probability Theory and Related Fields* 72(2), 279–287.
+    - URL: <https://blog.thegrandlocus.com/static/misc/Gordon_Schilling_Waterman_1986.pdf>
+    - **Key result:** Derived the exact asymptotic mean $\log_2(K/2) + \gamma/\ln 2 - 1/2$ and extreme-value distribution of the longest consecutive run in $K$ i.i.d. Bernoulli trials.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art

@@ -48,6 +48,7 @@ jobs:
              data/entropy_diophantine_reverse_tree.svg \
              data/multifractal_lca_3n_plus_d.svg \
              data/prime_ops_greens_terras_perm.svg \
+             data/bivariate_evt_erdos_renyi.svg \
              _site/plots/
 
       - name: Setup Pages
