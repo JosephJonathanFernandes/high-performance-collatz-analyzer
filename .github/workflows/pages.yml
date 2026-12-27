@@ -51,6 +51,7 @@ jobs:
              data/bivariate_evt_erdos_renyi.svg \
              data/crt_records_5n_plus_d.svg \
              data/fft_terras_3n_minus_1_trees.svg \
+             data/edgeworth_area_f2_collatz.svg \
              _site/plots/
 
       - name: Setup Pages
