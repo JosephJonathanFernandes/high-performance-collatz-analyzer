@@ -48,6 +48,14 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/109/3/81918/bounds-for-the-3x-1-problem-using-difference-inequalities>
     - **Key result:** Derived difference-inequality lower bounds $\pi_1(x) \ge x^{0.84}$ for the count of integers below $x$ whose trajectories reach $1$, using reverse-tree branching dynamics modulo $3^k$.
 
+11. **J. D. Biggins (1977)**, *"Chernoff's theorem in the branching random walk"*, *Journal of Applied Probability* 14(3), 630–636.
+    - URL: <https://www.cambridge.org/core/journals/journal-of-applied-probability/article/chernoffs-theorem-in-the-branching-random-walk/6297C5BB26AA309E343AA7F0D3CF4682>
+    - **Key result:** Established the exact large-deviation speed of the leftmost particle in a supercritical branching random walk via Legendre duality.
+
+12. **Bernard Derrida & Herbert Spohn (1988)**, *"Polymers on disordered trees, spin glasses, and traveling waves"*, *Journal of Statistical Physics* 51(5–6), 817–840.
+    - URL: <https://www.phys.ens.fr/~derrida/PAPIERS/1988/spohn88.pdf>
+    - **Key result:** Characterized the freezing phase transition of tree partition functions $Z_d(t)$ at the critical saddle point $t_c$ where the annealed free energy meets the glassy linear branch.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art
