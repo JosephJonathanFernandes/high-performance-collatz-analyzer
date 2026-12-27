@@ -45,6 +45,7 @@ jobs:
              data/glide_and_benford_fourier.svg \
              data/zipf_peaks_and_r2_frontier.svg \
              data/bessel3_bridge_and_crandall.svg \
+             data/entropy_diophantine_reverse_tree.svg \
              _site/plots/
 
       - name: Setup Pages
