@@ -53,6 +53,7 @@ jobs:
              data/fft_terras_3n_minus_1_trees.svg \
              data/edgeworth_area_f2_collatz.svg \
              data/traffic_renewal_mod3.svg \
+             data/spitzer_2adic_prime_selection.svg \
              _site/plots/
 
       - name: Setup Pages

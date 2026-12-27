@@ -80,6 +80,10 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://eudml.org/doc/205897>
     - **Key result:** Introduced the residue-dependent mod-$d$ generalized Syracuse maps and characterized their contractive vs. divergent regimes via the multiplier product $\prod m_i$ relative to $d^d$ (for $d=3$ with $m_0=1$, the critical threshold $m_1 m_2 = 27$).
 
+19. **Frank Spitzer (1956)**, *"A combinatorial lemma and its application to probability theory"*, *Transactions of the American Mathematical Society* 82(2), 323–339.
+    - URL: <https://doi.org/10.2307/1993051>
+    - **Key result:** Established Spitzer's fluctuation identity for random-walk suprema, yielding exact closed-form series for the no-overshoot probability $p_0 = \exp(-\sum_{k\ge 1} \mathbb{P}(S_k>0)/k)$ and expected peak-attainment time $\mathbb{E}[\tau_{\text{peak}}] = \sum_{k\ge 1}\mathbb{P}(S_k>0)$.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art
