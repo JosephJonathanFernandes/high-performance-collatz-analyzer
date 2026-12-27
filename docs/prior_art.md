@@ -40,6 +40,14 @@ Every source below was verified via web search with its primary URL recorded. No
    - URL: <https://arxiv.org/pdf/2201.00406>
    - **Key result:** Extended the non-existence proof for non-trivial Collatz cycles to all $m \le 91$ (implying any non-trivial cycle has length at least $\sim 1.14 \times 10^{11}$).
 
+9. **David Applegate & Jeffrey C. Lagarias (1995 / 2003)**, *"The Distribution of $3x+1$ Trees"*, *Experimental Mathematics* 4(3), 193–209, and *"Lower bounds for the total stopping time of $3x+1$ iterates"*, *Math. Comp.* 72, 1035–1049.
+   - URLs: <https://websites.umich.edu/~lagarias/3x%2B1.html> and <https://arxiv.org/pdf/math/0103054>
+   - **Key result:** Established exact branching-tree structure and distribution statistics of reverse $3x+1$ trees and proved lower bounds on total stopping times via finite tree certificates.
+
+10. **Ilia Krasikov & Jeffrey C. Lagarias (2003)**, *"Bounds for the $3x+1$ problem using difference inequalities"*, *Acta Arithmetica* 109(3), 237–258.
+    - URL: <https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/109/3/81918/bounds-for-the-3x-1-problem-using-difference-inequalities>
+    - **Key result:** Derived difference-inequality lower bounds $\pi_1(x) \ge x^{0.84}$ for the count of integers below $x$ whose trajectories reach $1$, using reverse-tree branching dynamics modulo $3^k$.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art
