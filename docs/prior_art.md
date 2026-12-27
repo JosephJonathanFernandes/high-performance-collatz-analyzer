@@ -68,6 +68,10 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://blog.thegrandlocus.com/static/misc/Gordon_Schilling_Waterman_1986.pdf>
     - **Key result:** Derived the exact asymptotic mean $\log_2(K/2) + \gamma/\ln 2 - 1/2$ and extreme-value distribution of the longest consecutive run in $K$ i.i.d. Bernoulli trials.
 
+16. **Ned Glick (1978)**, *"Breaking Records and Breaking Boards"*, *The American Mathematical Monthly* 85(1), 2–26 (exposition of A. Rényi 1962 record-breaking theory).
+    - URL: <https://www.thp.uni-koeln.de/krug/teaching-Dateien/WS2011/Glick1978.pdf>
+    - **Key result:** Synthesized Rényi's exact harmonic record-count law $H_M \sim \ln M + \gamma_{\text{EM}}$ and $\mathrm{Exp}(1)$ inter-record log-spacing for stationary i.i.d. sequences.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art
