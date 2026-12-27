@@ -76,6 +76,10 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://arxiv.org/abs/2401.03210>
     - **Key result:** Introduced the carry-free polynomial Collatz map $T(f) = ((x+1)f+1)/x$ over $\mathbb{F}_2[x]$, proved universal termination with quadratic (Hicks et al.) and $O(\deg(f)^{1.5})$ (Alon et al.) worst-case stopping-time bounds, and studied linear mean stopping-time scaling.
 
+18. **Keith R. Matthews & A. M. Watts (1984)**, *"A generalization of Hasse's generalization of the Syracuse algorithm"*, *Acta Arithmetica* 43(2), 167–175.
+    - URL: <https://eudml.org/doc/205897>
+    - **Key result:** Introduced the residue-dependent mod-$d$ generalized Syracuse maps and characterized their contractive vs. divergent regimes via the multiplier product $\prod m_i$ relative to $d^d$ (for $d=3$ with $m_0=1$, the critical threshold $m_1 m_2 = 27$).
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art

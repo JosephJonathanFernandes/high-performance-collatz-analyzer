@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460">
+<defs><style>
+  .bg { fill: #0d1117; }
+  .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.2; rx: 8; }
+  .title { fill: #e6edf3; font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .ptitle { fill: #e6edf3; font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .sub { fill: #8b949e; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .ax { stroke: #484f58; stroke-width: 1; }
+  .grid { stroke: #21262d; stroke-width: 0.8; stroke-dasharray: 3 3; }
+  .tick { fill: #8b949e; font: 10px monospace; }
+  .lbl { fill: #c9d1d9; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .leg { fill: #c9d1d9; font: 10.5px monospace; }
+</style></defs>
+<rect class="bg" width="1280" height="460"/>
+<text class="title" x="24" y="28">Topic 24: Exhaustive 20M Orbit-Traffic Zipf Law, 10&#185;&#8310; Valuation Renewal &amp; Matthews&#8211;Watts Mod-3 Criticality</text>
+<text class="sub" x="24" y="45">10M exhaustive odd orbits + 300k 10&#185;&#8310; renewal orbits + 7 mod-3 maps straddling m&#8321;m&#8322; = 27 (0 timeouts)</text>
+<rect class="panel" x="20" y="62" width="398" height="375"/>
+<text class="ptitle" x="34" y="84">A. Exhaustive 20M Collatz Orbit-Traffic CCDF</text>
+<text class="sub" x="34" y="99">Hill MLE &#945;=1.0017 &#177; 0.0122 (w &#8805; 5k) &#183; 44.0% overshoot reentry</text>
+<line class="grid" x1="74" y1="374.7" x2="400" y2="374.7"/>
+<text class="tick" x="68" y="377.7" text-anchor="end">10^-6</text>
+<line class="grid" x1="74" y1="291.2" x2="400" y2="291.2"/>
+<text class="tick" x="68" y="294.2" text-anchor="end">10^-4</text>
+<line class="grid" x1="74" y1="207.8" x2="400" y2="207.8"/>
+<text class="tick" x="68" y="210.8" text-anchor="end">10^-2</text>
+<line class="grid" x1="74" y1="124.3" x2="400" y2="124.3"/>
+<text class="tick" x="68" y="127.3" text-anchor="end">10^0</text>
+<line class="grid" x1="74.0" y1="116" x2="74.0" y2="383"/>
+<text class="tick" x="74.0" y="397" text-anchor="middle">10^0</text>
+<line class="grid" x1="179.2" y1="116" x2="179.2" y2="383"/>
+<text class="tick" x="179.2" y="397" text-anchor="middle">10^2</text>
+<line class="grid" x1="284.3" y1="116" x2="284.3" y2="383"/>
+<text class="tick" x="284.3" y="397" text-anchor="middle">10^4</text>
+<line class="grid" x1="389.5" y1="116" x2="389.5" y2="383"/>
+<text class="tick" x="389.5" y="397" text-anchor="middle">10^6</text>
+<line class="ax" x1="74" y1="116" x2="74" y2="383"/>
+<line class="ax" x1="74" y1="383" x2="400" y2="383"/>
+<text class="lbl" x="237.0" y="415" text-anchor="middle">Orbit Traffic W(n) (log10)</text>
+<text class="lbl" x="34" y="249.5" text-anchor="middle" transform="rotate(-90 34 249.5)">CCDF P(W &#8805; w)</text>
+<line x1="142.4" y1="156.2" x2="389.5" y2="352.2" stroke="#f0f6fc" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M74.0,124.3 L89.8,133.0 L99.1,137.7 L110.8,143.4 L126.6,151.0 L142.4,160.0 L163.3,174.1 L179.2,185.9 L195.0,198.2 L215.9,214.5 L231.7,227.1 L247.6,239.8 L268.5,256.8 L284.3,269.6 L300.2,281.6 L321.1,298.4 L336.9,310.4 L352.7,326.1 L373.7,340.2 L389.5,345.9" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+<circle cx="74.0" cy="124.3" r="3.0" fill="#58a6ff"/>
+<circle cx="99.1" cy="137.7" r="3.0" fill="#58a6ff"/>
+<circle cx="126.6" cy="151.0" r="3.0" fill="#58a6ff"/>
+<circle cx="163.3" cy="174.1" r="3.0" fill="#58a6ff"/>
+<circle cx="195.0" cy="198.2" r="3.0" fill="#58a6ff"/>
+<circle cx="231.7" cy="227.1" r="3.0" fill="#58a6ff"/>
+<circle cx="268.5" cy="256.8" r="3.0" fill="#58a6ff"/>
+<circle cx="300.2" cy="281.6" r="3.0" fill="#58a6ff"/>
+<circle cx="336.9" cy="310.4" r="3.0" fill="#58a6ff"/>
+<circle cx="373.7" cy="340.2" r="3.0" fill="#58a6ff"/>
+<rect x="78" y="313" width="178" height="54" fill="#0d1117" fill-opacity="0.82" stroke="#30363d" rx="4"/>
+<line x1="84" y1="322" x2="98" y2="322" stroke="#58a6ff" stroke-width="2.2"/>
+<text class="leg" x="104" y="325">Exact 10M-odd W(n)</text>
+<line x1="84" y1="338" x2="98" y2="338" stroke="#f0f6fc" stroke-width="1.4" stroke-dasharray="4 2"/>
+<text class="leg" x="104" y="341">Zipf C*w^(-1) law</text>
+<text class="leg" x="84" y="357" fill="#3fb950">Top hub: n=5 (93.8%)</text>
+<rect class="panel" x="441" y="62" width="398" height="375"/>
+<text class="ptitle" x="455" y="84">B. Valuation Renewal: BULK vs. FULL Funnel</text>
+<text class="sub" x="455" y="99">m=2,3 BULK memoryless (|r&#8321;|&lt;0.0003); FULL jumps 200&#215;</text>
+<line class="grid" x1="495" y1="363.9" x2="821" y2="363.9"/>
+<text class="tick" x="489" y="366.9" text-anchor="end">-0.06</text>
+<line class="grid" x1="495" y1="306.7" x2="821" y2="306.7"/>
+<text class="tick" x="489" y="309.7" text-anchor="end">-0.03</text>
+<line class="ax" x1="495" y1="249.5" x2="821" y2="249.5"/>
+<text class="tick" x="489" y="252.5" text-anchor="end">+0.00</text>
+<line class="grid" x1="495" y1="192.3" x2="821" y2="192.3"/>
+<text class="tick" x="489" y="195.3" text-anchor="end">+0.03</text>
+<line class="grid" x1="495" y1="135.1" x2="821" y2="135.1"/>
+<text class="tick" x="489" y="138.1" text-anchor="end">+0.06</text>
+<line class="grid" x1="527.6" y1="116" x2="527.6" y2="383"/>
+<text class="tick" x="527.6" y="397" text-anchor="middle">v&#8805;2</text>
+<line class="grid" x1="592.8" y1="116" x2="592.8" y2="383"/>
+<text class="tick" x="592.8" y="397" text-anchor="middle">v&#8805;3</text>
+<line class="grid" x1="658.0" y1="116" x2="658.0" y2="383"/>
+<text class="tick" x="658.0" y="397" text-anchor="middle">v&#8805;4</text>
+<line class="grid" x1="723.2" y1="116" x2="723.2" y2="383"/>
+<text class="tick" x="723.2" y="397" text-anchor="middle">v&#8805;5</text>
+<line class="grid" x1="788.4" y1="116" x2="788.4" y2="383"/>
+<text class="tick" x="788.4" y="397" text-anchor="middle">v&#8805;6</text>
+<line class="ax" x1="495" y1="116" x2="495" y2="383"/>
+<line class="ax" x1="495" y1="383" x2="821" y2="383"/>
+<text class="lbl" x="658.0" y="415" text-anchor="middle">Valuation Threshold m (v&#8322; &#8805; m)</text>
+<text class="lbl" x="455" y="249.5" text-anchor="middle" transform="rotate(-90 455 249.5)">Gap Lag-1 Autocorrelation r&#8321;</text>
+<path d="M527.6,250.0 L592.8,248.9 L658.0,248.7 L723.2,270.5 L788.4,352.8" fill="none" stroke="#3fb950" stroke-width="2.2"/>
+<circle cx="527.6" cy="250.0" r="3.6" fill="#3fb950"/>
+<circle cx="592.8" cy="248.9" r="3.6" fill="#3fb950"/>
+<circle cx="658.0" cy="248.7" r="3.6" fill="#3fb950"/>
+<circle cx="723.2" cy="270.5" r="3.6" fill="#3fb950"/>
+<circle cx="788.4" cy="352.8" r="3.6" fill="#3fb950"/>
+<path d="M527.6,224.6 L592.8,136.0 L658.0,288.6 L723.2,259.8 L788.4,344.6" fill="none" stroke="#f85149" stroke-width="2.2"/>
+<circle cx="527.6" cy="224.6" r="3.6" fill="#f85149"/>
+<circle cx="592.8" cy="136.0" r="3.6" fill="#f85149"/>
+<circle cx="658.0" cy="288.6" r="3.6" fill="#f85149"/>
+<circle cx="723.2" cy="259.8" r="3.6" fill="#f85149"/>
+<circle cx="788.4" cy="344.6" r="3.6" fill="#f85149"/>
+<rect x="655" y="118" width="160" height="54" fill="#0d1117" fill-opacity="0.82" stroke="#30363d" rx="4"/>
+<line x1="661" y1="127" x2="675" y2="127" stroke="#3fb950" stroke-width="2.2"/>
+<text class="leg" x="681" y="130">BULK (M=10^6)</text>
+<line x1="661" y1="143" x2="675" y2="143" stroke="#f85149" stroke-width="2.2"/>
+<text class="leg" x="681" y="146">FULL (M=1 funnel)</text>
+<text class="leg" x="661" y="162" fill="#8b949e">m&#8805;5: finite-K bias</text>
+<rect class="panel" x="862" y="62" width="398" height="375"/>
+<text class="ptitle" x="876" y="84">C. Matthews&#8211;Watts Mod-3 Phase Transition</text>
+<text class="sub" x="876" y="99">Exact &#955; = (1/3)ln(m&#8321;m&#8322;/27) across criticality m&#8321;m&#8322; = 27</text>
+<line class="grid" x1="916" y1="354.9" x2="1242" y2="354.9"/>
+<text class="tick" x="910" y="357.9" text-anchor="end">-0.6</text>
+<line class="grid" x1="916" y1="298.7" x2="1242" y2="298.7"/>
+<text class="tick" x="910" y="301.7" text-anchor="end">-0.4</text>
+<line class="grid" x1="916" y1="242.5" x2="1242" y2="242.5"/>
+<text class="tick" x="910" y="245.5" text-anchor="end">-0.2</text>
+<line class="ax" x1="916" y1="186.3" x2="1242" y2="186.3"/>
+<text class="tick" x="910" y="189.3" text-anchor="end">+0.0</text>
+<line class="grid" x1="916" y1="130.1" x2="1242" y2="130.1"/>
+<text class="tick" x="910" y="133.1" text-anchor="end">+0.2</text>
+<line class="grid" x1="978.7" y1="116" x2="978.7" y2="383"/>
+<text class="tick" x="978.7" y="397" text-anchor="middle">10</text>
+<line class="grid" x1="1041.4" y1="116" x2="1041.4" y2="383"/>
+<text class="tick" x="1041.4" y="397" text-anchor="middle">20</text>
+<line x1="1085.3" y1="116" x2="1085.3" y2="383" stroke="#d29922" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text class="tick" x="1085.3" y="128" text-anchor="middle" fill="#d29922">m&#8321;m&#8322;=27</text>
+<text class="tick" x="1085.3" y="397" text-anchor="middle">27</text>
+<line class="grid" x1="1166.8" y1="116" x2="1166.8" y2="383"/>
+<text class="tick" x="1166.8" y="397" text-anchor="middle">40</text>
+<line class="grid" x1="1229.5" y1="116" x2="1229.5" y2="383"/>
+<text class="tick" x="1229.5" y="397" text-anchor="middle">50</text>
+<line class="ax" x1="916" y1="116" x2="916" y2="383"/>
+<line class="ax" x1="916" y1="383" x2="1242" y2="383"/>
+<text class="lbl" x="1079.0" y="415" text-anchor="middle">Multiplier Product m&#8321;&#183;m&#8322;</text>
+<text class="lbl" x="876" y="249.5" text-anchor="middle" transform="rotate(-90 876 249.5)">Bulk Lyapunov Drift &#955;</text>
+<path d="M937.9,377.7 L940.9,365.9 L943.8,355.4 L946.8,346.0 L949.7,337.4 L952.7,329.6 L955.6,322.3 L958.6,315.6 L961.5,309.3 L964.4,303.5 L967.4,297.9 L970.3,292.7 L973.3,287.8 L976.2,283.1 L979.2,278.6 L982.1,274.3 L985.1,270.3 L988.0,266.3 L990.9,262.6 L993.9,259.0 L996.8,255.5 L999.8,252.2 L1002.7,248.9 L1005.7,245.8 L1008.6,242.8 L1011.6,239.8 L1014.5,237.0 L1017.4,234.2 L1020.4,231.5 L1023.3,228.9 L1026.3,226.4 L1029.2,223.9 L1032.2,221.5 L1035.1,219.2 L1038.1,216.9 L1041.0,214.7 L1043.9,212.5 L1046.9,210.3 L1049.8,208.3 L1052.8,206.2 L1055.7,204.2 L1058.7,202.3 L1061.6,200.4 L1064.6,198.5 L1067.5,196.6 L1070.5,194.8 L1073.4,193.1 L1076.3,191.3 L1079.3,189.6 L1082.2,188.0 L1085.2,186.3 L1088.1,184.7 L1091.1,183.1 L1094.0,181.5 L1097.0,180.0 L1099.9,178.5 L1102.8,177.0 L1105.8,175.5 L1108.7,174.1 L1111.7,172.7 L1114.6,171.3 L1117.6,169.9 L1120.5,168.5 L1123.5,167.2 L1126.4,165.9 L1129.3,164.6 L1132.3,163.3 L1135.2,162.0 L1138.2,160.8 L1141.1,159.5 L1144.1,158.3 L1147.0,157.1 L1150.0,155.9 L1152.9,154.8 L1155.8,153.6 L1158.8,152.5 L1161.7,151.3 L1164.7,150.2 L1167.6,149.1 L1170.6,148.0 L1173.5,147.0 L1176.5,145.9 L1179.4,144.8 L1182.3,143.8 L1185.3,142.8 L1188.2,141.7 L1191.2,140.7 L1194.1,139.7 L1197.1,138.8 L1200.0,137.8 L1203.0,136.8 L1205.9,135.9 L1208.8,134.9 L1211.8,134.0 L1214.7,133.0 L1217.7,132.1 L1220.6,131.2 L1223.6,130.3 L1226.5,129.4 L1229.5,128.5" fill="none" stroke="#58a6ff" stroke-width="2.0"/>
+<circle cx="941.1" cy="365.2" r="4.2" fill="#3fb950" stroke="#0d1117" stroke-width="1"/>
+<circle cx="1016.3" cy="235.3" r="4.2" fill="#3fb950" stroke="#0d1117" stroke-width="1"/>
+<circle cx="1041.4" cy="214.3" r="4.2" fill="#3fb950" stroke="#0d1117" stroke-width="1"/>
+<circle cx="1072.7" cy="193.5" r="4.2" fill="#3fb950" stroke="#0d1117" stroke-width="1"/>
+<circle cx="1091.5" cy="182.7" r="4.2" fill="#f85149" stroke="#0d1117" stroke-width="1"/>
+<circle cx="1135.4" cy="162.0" r="4.2" fill="#f85149" stroke="#0d1117" stroke-width="1"/>
+<circle cx="1223.2" cy="130.5" r="4.2" fill="#f85149" stroke="#0d1117" stroke-width="1"/>
+<rect x="1070" y="313" width="166" height="54" fill="#0d1117" fill-opacity="0.82" stroke="#30363d" rx="4"/>
+<line x1="1076" y1="322" x2="1090" y2="322" stroke="#58a6ff" stroke-width="2.0"/>
+<text class="leg" x="1096" y="325">(1/3)ln(m1*m2/27)</text>
+<circle cx="1083" cy="338" r="3.5" fill="#3fb950"/>
+<text class="leg" x="1096" y="341">Subcritical (&lt;27)</text>
+<circle cx="1083" cy="354" r="3.5" fill="#f85149"/>
+<text class="leg" x="1096" y="357">Supercritical (&gt;27)</text>
+</svg>

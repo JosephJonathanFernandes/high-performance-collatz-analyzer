@@ -52,6 +52,7 @@ jobs:
              data/crt_records_5n_plus_d.svg \
              data/fft_terras_3n_minus_1_trees.svg \
              data/edgeworth_area_f2_collatz.svg \
+             data/traffic_renewal_mod3.svg \
              _site/plots/
 
       - name: Setup Pages
