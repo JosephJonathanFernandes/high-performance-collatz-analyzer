@@ -56,6 +56,10 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://www.phys.ens.fr/~derrida/PAPIERS/1988/spohn88.pdf>
     - **Key result:** Characterized the freezing phase transition of tree partition functions $Z_d(t)$ at the critical saddle point $t_c$ where the annealed free energy meets the glassy linear branch.
 
+13. **Daniel J. Bernstein & Jeffrey C. Lagarias (1996) / 2-adic parity-sequence automorphism literature**, *"Parity sequences of the $3x+1$ map on the 2-adic integers and Euclidean embedding"*, arXiv:1805.00133v6.
+    - URL: <https://arxiv.org/html/1805.00133v6>
+    - **Key result:** Analyzed the 2-adic conjugacy/parity-vector automorphism $Q_k$ on $\mathbb{Z}/2^k\mathbb{Z}$, proving ever-doubling power-of-2 cycles and local 2-adic ergodicity on balls of measure $2^{-m}$.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art

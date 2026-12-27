@@ -47,6 +47,7 @@ jobs:
              data/bessel3_bridge_and_crandall.svg \
              data/entropy_diophantine_reverse_tree.svg \
              data/multifractal_lca_3n_plus_d.svg \
+             data/prime_ops_greens_terras_perm.svg \
              _site/plots/
 
       - name: Setup Pages
