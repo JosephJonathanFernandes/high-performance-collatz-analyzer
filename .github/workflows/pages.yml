@@ -55,6 +55,7 @@ jobs:
              data/traffic_renewal_mod3.svg \
              data/spitzer_2adic_prime_selection.svg \
              data/primes_spectrum_runup.svg \
+             data/ladder_entropy_revtree.svg \
              _site/plots/
 
       - name: Setup Pages
