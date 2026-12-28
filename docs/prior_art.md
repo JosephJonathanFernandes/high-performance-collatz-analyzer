@@ -84,6 +84,10 @@ Every source below was verified via web search with its primary URL recorded. No
     - URL: <https://doi.org/10.2307/1993051>
     - **Key result:** Established Spitzer's fluctuation identity for random-walk suprema, yielding exact closed-form series for the no-overshoot probability $p_0 = \exp(-\sum_{k\ge 1} \mathbb{P}(S_k>0)/k)$ and expected peak-attainment time $\mathbb{E}[\tau_{\text{peak}}] = \sum_{k\ge 1}\mathbb{P}(S_k>0)$.
 
+20. **Leo J. Guibas & Andrew M. Odlyzko (1981)**, *"String overlaps, pattern matching, and non-transitive games"*, *Journal of Combinatorial Theory, Series A* 30(2), 183–208 (see also J. Noonan & D. Zeilberger 1998 exposition).
+    - URL: <https://arxiv.org/pdf/math/9806036>
+    - **Key result:** Derived exact pattern waiting times from self-overlap correlation polynomials ($\mathbb{E}[\tau_W] = \sum c_j 2^{k-j}$) and Conway's non-transitive head-to-head winning probabilities for Penney's game.
+
 ---
 
 ## 2. Classification of Repository Findings Against Prior Art
