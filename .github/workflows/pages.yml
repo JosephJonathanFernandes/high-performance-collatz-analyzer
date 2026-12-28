@@ -54,6 +54,7 @@ jobs:
              data/edgeworth_area_f2_collatz.svg \
              data/traffic_renewal_mod3.svg \
              data/spitzer_2adic_prime_selection.svg \
+             data/primes_spectrum_runup.svg \
              _site/plots/
 
       - name: Setup Pages
