@@ -58,6 +58,7 @@ jobs:
              data/ladder_entropy_revtree.svg \
              data/thermalization_guibas_3nd.svg \
              data/undershoot_legendre_families.svg \
+             data/lyapunov_precursor_carry.svg \
              _site/plots/
 
       - name: Setup Pages
