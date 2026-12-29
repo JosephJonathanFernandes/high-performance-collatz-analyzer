@@ -57,6 +57,7 @@ jobs:
              data/primes_spectrum_runup.svg \
              data/ladder_entropy_revtree.svg \
              data/thermalization_guibas_3nd.svg \
+             data/undershoot_legendre_families.svg \
              _site/plots/
 
       - name: Setup Pages
