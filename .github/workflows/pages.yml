@@ -60,6 +60,7 @@ jobs:
              data/undershoot_legendre_families.svg \
              data/lyapunov_precursor_carry.svg \
              data/vr_markov_3nd.svg \
+             data/cylinder_martingale_phase.svg \
              _site/plots/
 
       - name: Setup Pages
