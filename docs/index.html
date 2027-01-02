@@ -358,6 +358,10 @@
           <figcaption><strong>Hamming-Weight Drift (10<sup>24</sup>), Mod-12 Joint Law &amp; 3n+d Cycle Trapping:</strong> <code>30.6M</code> bulk steps at <code>10<sup>24</sup></code> lose <code>0.207415</code> bits/step (exact <code>&minus;0.5 log<sub>2</sub>(4/3)=&minus;0.207519</code>) and obey exact <code>(1/6, 1/3, 1/6, 1/3)</code> on <code>{1,5,7,11} mod 12</code>; <code>3n+5, 3n+11, 3n+13</code> trap orbits in non-trivial cycles.</figcaption>
         </figure>
         <figure>
+          <img src="plots/variance_carry_3nm1.svg" alt="Step-drift variance 2(ln 2)^2, carry-bit fraction, and 3n-1 peak tail" loading="lazy" />
+          <figcaption><strong>Step-Drift Variance 2(ln 2)<sup>2</sup>, Carry-Bit Fraction &amp; 3n&minus;1 Peak Tail:</strong> Across <code>10<sup>12</sup>&rarr;10<sup>24</sup></code> (<code>30.6M</code> steps at <code>10<sup>24</sup></code>), <code>Var(X<sub>t</sub>)=0.961263</code> matches exact <code>2(ln 2)<sup>2</sup>=0.960906</code>; mean carry-bit fraction is <code>0.484004</code>; <code>3n&minus;1</code> obeys <code>P(M/n&gt;R)&sim;C/R<sup>&alpha;</sup></code> with <code>&alpha;=1.0302</code>.</figcaption>
+        </figure>
+        <figure>
           <img src="plots/drift_convergence.png" alt="Drift convergence across moduli" loading="lazy" />
           <figcaption><strong>Drift Convergence (Fixed N=50M):</strong> Stability across residue moduli k=10..15 at fixed N, contrasted with finite-size shift across N=1M..100B.</figcaption>
         </figure>
