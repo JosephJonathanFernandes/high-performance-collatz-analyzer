@@ -68,6 +68,7 @@ jobs:
              data/benford_runs_glide.svg \
              data/extremes_3nd_benford_acf.svg \
              data/hamming_clt_mod12.svg \
+             data/variance_carry_3nm1.svg \
              _site/plots/
 
       - name: Setup Pages
