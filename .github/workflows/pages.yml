@@ -62,6 +62,7 @@ jobs:
              data/vr_markov_3nd.svg \
              data/cylinder_martingale_phase.svg \
              data/clt_entropy_basin.svg \
+             data/entropy_3adic_3nd_tail.svg \
              _site/plots/
 
       - name: Setup Pages
