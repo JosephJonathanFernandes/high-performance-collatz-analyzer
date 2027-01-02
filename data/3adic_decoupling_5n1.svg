@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" style="background:#0d1117;font-family:system-ui,-apple-system,sans-serif">
+<text x="600" y="28" fill="#e6edf3" font-size="16" font-weight="bold" text-anchor="middle">Topic 41: 3-Adic Valuations (10^24), Mod-3 / 2-Adic Decoupling &amp; 5n+1 Growth</text>
+<rect x="60" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="220.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 1: v3(n-1) vs v3(n+1) at 10^24</text>
+<rect x="85" y="127.3" width="22" height="212.7" fill="#58a6ff" opacity="0.88"/>
+<rect x="109" y="176.8" width="22" height="163.2" fill="#f0883e" opacity="0.88"/>
+<text x="107" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">k1</text>
+<rect x="157" y="247.5" width="22" height="92.5" fill="#58a6ff" opacity="0.88"/>
+<rect x="181" y="251.8" width="22" height="88.2" fill="#f0883e" opacity="0.88"/>
+<text x="179" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">k2</text>
+<rect x="229" y="314.1" width="22" height="25.9" fill="#58a6ff" opacity="0.88"/>
+<rect x="253" y="294.8" width="22" height="45.2" fill="#f0883e" opacity="0.88"/>
+<text x="251" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">k3</text>
+<rect x="301" y="328.3" width="22" height="11.7" fill="#58a6ff" opacity="0.88"/>
+<rect x="325" y="293.8" width="22" height="46.2" fill="#f0883e" opacity="0.88"/>
+<text x="323" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">k4</text>
+<rect x="440" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="600.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 2: Mod-3 / 2-Adic Decoupling (10^24)</text>
+<text x="460" y="145" fill="#3fb950" font-size="13" font-weight="bold">30.50M bulk steps (200k odds)</text>
+<text x="460" y="175" fill="#e6edf3" font-size="12">P(v2=1 | n&#8801;1 mod 3) = 0.499711</text>
+<text x="460" y="200" fill="#e6edf3" font-size="12">P(v2=1 | n&#8801;2 mod 3) = 0.500047</text>
+<text x="460" y="225" fill="#8b949e" font-size="12">Exact i.i.d. = 0.500000</text>
+<rect x="820" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="980.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 3: 5n+1 Growth Rate (10^12, K=100)</text>
+<text x="840" y="145" fill="#f0883e" font-size="13" font-weight="bold">99,999 orbits (K=100 steps)</text>
+<text x="840" y="175" fill="#e6edf3" font-size="12">Empirical mu5 = +0.222901 (theo +0.223144)</text>
+<text x="840" y="200" fill="#e6edf3" font-size="12">Empirical sd5 = 0.098256 (theo 0.098026)</text>
+</svg>
