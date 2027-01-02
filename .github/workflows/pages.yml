@@ -71,6 +71,7 @@ jobs:
              data/variance_carry_3nm1.svg \
              data/3adic_decoupling_5n1.svg \
              data/tree_v2_5nd.svg \
+             data/parity_quantiles_7n1.svg \
              _site/plots/
 
       - name: Setup Pages
