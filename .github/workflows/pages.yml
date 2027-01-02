@@ -78,6 +78,7 @@ jobs:
              data/spectrum_joint_carry.svg \
              data/ig_ratio_geom.svg \
              data/binary_mod3_cv.svg \
+             data/mgf_skew_benford.svg \
              _site/plots/
 
       - name: Setup Pages

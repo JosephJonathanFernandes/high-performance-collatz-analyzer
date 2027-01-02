@@ -398,6 +398,10 @@
           <figcaption><strong>Binary Parity Entropy (10<sup>24</sup>), (3n+1, 5n+1, 7n+1) Mod-3 Law &amp; Stopping-Time CV:</strong> <code>30.0M</code> 4-blocks at <code>10<sup>24</sup></code> have <code>H<sub>L</sub>/L=0.99995</code> bits/step; <code>5n+1, 7n+1</code> equidistribute <code>(1/3,1/3,1/3) mod 3</code>; <code>CV(K)</code> drops <code>0.442&rarr;0.238</code>.</figcaption>
         </figure>
         <figure>
+          <img src="plots/mgf_skew_benford.svg" alt="2-adic MGF at 10^24, skewness scaling, and (3n+1,5n+1,7n+1) Benford's law" loading="lazy" />
+          <figcaption><strong>2-Adic MGF (10<sup>24</sup>), Skewness Scaling &amp; (3n+1, 5n+1, 7n+1) Benford:</strong> <code>30.6M</code> bulk steps at <code>10<sup>24</sup></code> match <code>e<sup>t</sup>/(2&minus;e<sup>t</sup>)</code> for <code>t&isin;[0.1,0.5]</code>; <code>&gamma;<sub>1</sub>&radic;(ln N)</code> scales <code>2.48&rarr;3.93</code>; <code>3n+1, 5n+1, 7n+1</code> all obey Benford&#39;s law (<code>TV&le;0.0045</code>).</figcaption>
+        </figure>
+        <figure>
           <img src="plots/drift_convergence.png" alt="Drift convergence across moduli" loading="lazy" />
           <figcaption><strong>Drift Convergence (Fixed N=50M):</strong> Stability across residue moduli k=10..15 at fixed N, contrasted with finite-size shift across N=1M..100B.</figcaption>
         </figure>
