@@ -76,6 +76,7 @@ jobs:
              data/moments_fano_3nmd.svg \
              data/kl_drift_gap_3nm1.svg \
              data/spectrum_joint_carry.svg \
+             data/ig_ratio_geom.svg \
              _site/plots/
 
       - name: Setup Pages
