@@ -61,6 +61,7 @@ jobs:
              data/lyapunov_precursor_carry.svg \
              data/vr_markov_3nd.svg \
              data/cylinder_martingale_phase.svg \
+             data/clt_entropy_basin.svg \
              _site/plots/
 
       - name: Setup Pages
