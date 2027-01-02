@@ -63,6 +63,7 @@ jobs:
              data/cylinder_martingale_phase.svg \
              data/clt_entropy_basin.svg \
              data/entropy_3adic_3nd_tail.svg \
+             data/modp_coalescence_3nd.svg \
              _site/plots/
 
       - name: Setup Pages
