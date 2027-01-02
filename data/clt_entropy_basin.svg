@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" style="background:#0d1117;font-family:system-ui,-apple-system,sans-serif">
+<text x="600" y="28" fill="#e6edf3" font-size="16" font-weight="bold" text-anchor="middle">Topic 33: Stopping-Time CLT, 2-Adic Mutual Information &amp; 3n-1 Cycle Basins</text>
+<rect x="60" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="220.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 1: Stopping-Time Skewness &amp; Kurtosis</text>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="60.0,114.2 166.7,112.8 273.3,140.8 380.0,159.1"/>
+<polyline fill="none" stroke="#f0883e" stroke-width="2.5" points="60.0,194.2 166.7,91.0 273.3,153.9 380.0,184.3"/>
+<text x="72" y="80" fill="#58a6ff" font-size="11">Skewness (0.645 -&gt; 0.517)</text>
+<text x="72" y="96" fill="#f0883e" font-size="11">Excess Kurtosis (0.417 -&gt; 0.445)</text>
+<text x="220.0" y="362" fill="#8b949e" font-size="11" text-anchor="middle">Scale (10^6 to 10^24, 200k odds/scale)</text>
+<rect x="440" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="600.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 2: 2-Adic Bulk Entropy &amp; Mutual Info</text>
+<text x="460" y="130" fill="#58a6ff" font-size="13" font-weight="bold">1e16 (17,568,612 pairs)</text>
+<text x="460" y="152" fill="#e6edf3" font-size="12">H(v) = 1.984624 bits (8-bin max ~1.984)</text>
+<text x="460" y="172" fill="#3fb950" font-size="12">I(v_t; v_{t+1}) = 0.000003 bits</text>
+<text x="460" y="220" fill="#58a6ff" font-size="13" font-weight="bold">1e24 (30,362,702 pairs)</text>
+<text x="460" y="242" fill="#e6edf3" font-size="12">H(v) = 1.984638 bits (8-bin max ~1.984)</text>
+<text x="460" y="262" fill="#3fb950" font-size="12">I(v_t; v_{t+1}) = 0.000001 bits</text>
+<text x="600.0" y="362" fill="#8b949e" font-size="11" text-anchor="middle">Exact i.i.d. Geom(1/2) in bulk (I &lt; 3e-6 bits)</text>
+<rect x="820" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="980.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 3: 3n-1 Cycle Basins (100k odds at 10^6)</text>
+<rect x="855" y="167.1" width="55" height="172.9" fill="#58a6ff" opacity="0.88"/>
+<text x="882.5" y="161.1" fill="#e6edf3" font-size="11" text-anchor="middle">32.41%</text>
+<text x="882.5" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">Cycle {1}</text>
+<rect x="950" y="164.4" width="55" height="175.6" fill="#f0883e" opacity="0.88"/>
+<text x="977.5" y="158.4" fill="#e6edf3" font-size="11" text-anchor="middle">32.92%</text>
+<text x="977.5" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">Cycle {5,7}</text>
+<rect x="1045" y="155.1" width="55" height="184.9" fill="#3fb950" opacity="0.88"/>
+<text x="1072.5" y="149.1" fill="#e6edf3" font-size="11" text-anchor="middle">34.67%</text>
+<text x="1072.5" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">Cycle {17}</text>
+</svg>
