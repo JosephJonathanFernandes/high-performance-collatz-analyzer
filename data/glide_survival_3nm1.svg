@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" style="background:#0d1117;font-family:system-ui,-apple-system,sans-serif">
+<text x="600" y="28" fill="#e6edf3" font-size="16" font-weight="bold" text-anchor="middle">Topic 36: Glide-Time Scale Invariance, 10^24 Survival Tail &amp; 3n-1 Bulk Geom(1/2)</text>
+<rect x="60" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="220.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 1: Glide-Time G(n) Scale Invariance</text>
+<text x="80" y="125" fill="#58a6ff" font-size="13" font-weight="bold">1e16 (200k odds)</text>
+<text x="80" y="147" fill="#e6edf3" font-size="12">E[G(n)] = 3.50622 | P(G=1) = 0.50203</text>
+<text x="80" y="167" fill="#3fb950" font-size="12">P99 = 27 | Max = 133</text>
+<text x="80" y="230" fill="#58a6ff" font-size="13" font-weight="bold">1e24 (200k odds)</text>
+<text x="80" y="252" fill="#e6edf3" font-size="12">E[G(n)] = 3.48918 | P(G=1) = 0.50128</text>
+<text x="80" y="272" fill="#3fb950" font-size="12">P99 = 27 | Max = 133</text>
+<text x="220.0" y="362" fill="#8b949e" font-size="11" text-anchor="middle">Scale-invariant glide distribution (10^16 vs 10^24)</text>
+<rect x="440" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="600.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 2: 10^24 Stopping-Time Survival P(K &gt; T)</text>
+<polyline fill="none" stroke="#f0883e" stroke-width="2.5" points="440.0,67.6 520.0,97.1 600.0,151.7 680.0,228.6 760.0,321.4"/>
+<text x="600.0" y="362" fill="#8b949e" font-size="11" text-anchor="middle">Threshold T (150 to 350, log10 P(K &gt; T))</text>
+<rect x="820" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="980.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 3: 3n-1 Bulk Valuations (8.89M steps)</text>
+<rect x="842" y="121.8" width="32" height="218.2" fill="#58a6ff" opacity="0.88"/>
+<text x="858.0" y="115.8" fill="#e6edf3" font-size="9" text-anchor="middle">0.500</text>
+<text x="858.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">v=1</text>
+<rect x="890" y="231.0" width="32" height="109.0" fill="#58a6ff" opacity="0.88"/>
+<text x="906.0" y="225.0" fill="#e6edf3" font-size="9" text-anchor="middle">0.250</text>
+<text x="906.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">v=2</text>
+<rect x="938" y="285.4" width="32" height="54.6" fill="#58a6ff" opacity="0.88"/>
+<text x="954.0" y="279.4" fill="#e6edf3" font-size="9" text-anchor="middle">0.125</text>
+<text x="954.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">v=3</text>
+<rect x="986" y="312.7" width="32" height="27.3" fill="#58a6ff" opacity="0.88"/>
+<text x="1002.0" y="306.7" fill="#e6edf3" font-size="9" text-anchor="middle">0.063</text>
+<text x="1002.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">v=4</text>
+<rect x="1034" y="326.4" width="32" height="13.6" fill="#58a6ff" opacity="0.88"/>
+<text x="1050.0" y="320.4" fill="#e6edf3" font-size="9" text-anchor="middle">0.031</text>
+<text x="1050.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">v=5</text>
+<rect x="1082" y="333.2" width="32" height="6.8" fill="#58a6ff" opacity="0.88"/>
+<text x="1098.0" y="327.2" fill="#e6edf3" font-size="9" text-anchor="middle">0.016</text>
+<text x="1098.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">v=6</text>
+</svg>

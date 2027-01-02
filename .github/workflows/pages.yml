@@ -64,6 +64,7 @@ jobs:
              data/clt_entropy_basin.svg \
              data/entropy_3adic_3nd_tail.svg \
              data/modp_coalescence_3nd.svg \
+             data/glide_survival_3nm1.svg \
              _site/plots/
 
       - name: Setup Pages
