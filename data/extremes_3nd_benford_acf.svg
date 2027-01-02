@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" style="background:#0d1117;font-family:system-ui,-apple-system,sans-serif">
+<text x="600" y="28" fill="#e6edf3" font-size="16" font-weight="bold" text-anchor="middle">Topic 38: Stopping-Time Extremes (10^6-&gt;10^24), 3n+d Benford Universality &amp; Valuation ACF</text>
+<rect x="60" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="220.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 1: Extremal Envelope K / ln(N)</text>
+<polyline fill="none" stroke="#f0883e" stroke-width="2.5" points="60.0,80.3 166.7,140.7 273.3,131.2 380.0,183.3"/>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="60.0,337.7 166.7,328.8 273.3,325.7 380.0,321.7"/>
+<text x="72" y="80" fill="#f0883e" font-size="11">K_max/ln(N) (15.30 -&gt; 9.24)</text>
+<text x="72" y="96" fill="#58a6ff" font-size="11">K_min/ln(N) (0.13 -&gt; 1.08)</text>
+<text x="220.0" y="362" fill="#8b949e" font-size="11" text-anchor="middle">Scale (10^6 to 10^24, 200k odds/scale)</text>
+<rect x="440" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="600.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 2: 3n+d Benford TV Distance (10^16)</text>
+<rect x="462" y="184.4" width="38" height="155.6" fill="#3fb950" opacity="0.88"/>
+<text x="481.0" y="178.4" fill="#e6edf3" font-size="9" text-anchor="middle">0.00039</text>
+<text x="481.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">3n+1</text>
+<rect x="520" y="150.8" width="38" height="189.2" fill="#3fb950" opacity="0.88"/>
+<text x="539.0" y="144.8" fill="#e6edf3" font-size="9" text-anchor="middle">0.00047</text>
+<text x="539.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">3n+5</text>
+<rect x="578" y="276.8" width="38" height="63.2" fill="#3fb950" opacity="0.88"/>
+<text x="597.0" y="270.8" fill="#e6edf3" font-size="9" text-anchor="middle">0.00016</text>
+<text x="597.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">3n+7</text>
+<rect x="636" y="146.8" width="38" height="193.2" fill="#3fb950" opacity="0.88"/>
+<text x="655.0" y="140.8" fill="#e6edf3" font-size="9" text-anchor="middle">0.00048</text>
+<text x="655.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">3n+11</text>
+<rect x="694" y="253.2" width="38" height="86.8" fill="#3fb950" opacity="0.88"/>
+<text x="713.0" y="247.2" fill="#e6edf3" font-size="9" text-anchor="middle">0.00022</text>
+<text x="713.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">3n+13</text>
+<rect x="820" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="980.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 3: Valuation ACF rho(tau) at 10^24</text>
+<rect x="842" y="80.0" width="38" height="132.1" fill="#58a6ff" opacity="0.88"/>
+<text x="861.0" y="226.1" fill="#e6edf3" font-size="9" text-anchor="middle">-0.0193</text>
+<text x="861.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">tau1</text>
+<rect x="900" y="80.0" width="38" height="154.8" fill="#58a6ff" opacity="0.88"/>
+<text x="919.0" y="248.8" fill="#e6edf3" font-size="9" text-anchor="middle">-0.0226</text>
+<text x="919.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">tau2</text>
+<rect x="958" y="80.0" width="38" height="166.8" fill="#58a6ff" opacity="0.88"/>
+<text x="977.0" y="260.8" fill="#e6edf3" font-size="9" text-anchor="middle">-0.0243</text>
+<text x="977.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">tau3</text>
+<rect x="1016" y="80.0" width="38" height="176.9" fill="#58a6ff" opacity="0.88"/>
+<text x="1035.0" y="270.9" fill="#e6edf3" font-size="9" text-anchor="middle">-0.0258</text>
+<text x="1035.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">tau4</text>
+<rect x="1074" y="80.0" width="38" height="186.2" fill="#58a6ff" opacity="0.88"/>
+<text x="1093.0" y="280.2" fill="#e6edf3" font-size="9" text-anchor="middle">-0.0272</text>
+<text x="1093.0" y="362" fill="#c9d1d9" font-size="10" text-anchor="middle">tau5</text>
+</svg>
