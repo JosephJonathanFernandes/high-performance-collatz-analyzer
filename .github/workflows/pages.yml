@@ -67,6 +67,7 @@ jobs:
              data/glide_survival_3nm1.svg \
              data/benford_runs_glide.svg \
              data/extremes_3nd_benford_acf.svg \
+             data/hamming_clt_mod12.svg \
              _site/plots/
 
       - name: Setup Pages
