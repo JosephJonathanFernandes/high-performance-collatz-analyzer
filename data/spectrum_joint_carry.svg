@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" style="background:#0d1117;font-family:system-ui,-apple-system,sans-serif">
+<text x="600" y="28" fill="#e6edf3" font-size="16" font-weight="bold" text-anchor="middle">Topic 47: Valuation Spectrum S(omega) (10^24), Joint (n mod 3, v2) &amp; (3n+1, 5n+1, 7n+1) Carry</text>
+<rect x="60" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="220.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 1: Flat White-Noise Spectrum S(omega)</text>
+<rect x="85" y="138.2" width="46" height="201.8" fill="#58a6ff" opacity="0.88"/>
+<text x="108.0" y="132.2" fill="#e6edf3" font-size="10" text-anchor="middle">2.102</text>
+<text x="108.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">pi/4</text>
+<rect x="157" y="138.0" width="46" height="202.0" fill="#58a6ff" opacity="0.88"/>
+<text x="180.0" y="132.0" fill="#e6edf3" font-size="10" text-anchor="middle">2.105</text>
+<text x="180.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">pi/2</text>
+<rect x="229" y="138.5" width="46" height="201.5" fill="#58a6ff" opacity="0.88"/>
+<text x="252.0" y="132.5" fill="#e6edf3" font-size="10" text-anchor="middle">2.099</text>
+<text x="252.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">3pi/4</text>
+<rect x="301" y="138.8" width="46" height="201.2" fill="#58a6ff" opacity="0.88"/>
+<text x="324.0" y="132.8" fill="#e6edf3" font-size="10" text-anchor="middle">2.096</text>
+<text x="324.0" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">pi</text>
+<rect x="440" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="600.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 2: Joint (n mod 3, v2) Independence</text>
+<text x="460" y="145" fill="#3fb950" font-size="13" font-weight="bold">30,536,295 bulk steps at 10^24</text>
+<text x="460" y="175" fill="#e6edf3" font-size="12">chi2 = 2.4360 (df = 3)</text>
+<text x="460" y="200" fill="#e6edf3" font-size="12">z-score = -0.2303 (PASS)</text>
+<rect x="820" y="60" width="320" height="280" fill="#161b22" stroke="#30363d"/>
+<text x="980.0" y="50" fill="#c9d1d9" font-size="12" font-weight="bold" text-anchor="middle">Pillar 3: Carry-Bit Fraction (10^12)</text>
+<rect x="855" y="139.1" width="55" height="200.9" fill="#f0883e" opacity="0.88"/>
+<text x="882.5" y="133.1" fill="#e6edf3" font-size="10" text-anchor="middle">0.5441</text>
+<text x="882.5" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">3n+1</text>
+<rect x="950" y="151.9" width="55" height="188.1" fill="#f0883e" opacity="0.88"/>
+<text x="977.5" y="145.9" fill="#e6edf3" font-size="10" text-anchor="middle">0.5093</text>
+<text x="977.5" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">5n+1</text>
+<rect x="1045" y="150.8" width="55" height="189.2" fill="#f0883e" opacity="0.88"/>
+<text x="1072.5" y="144.8" fill="#e6edf3" font-size="10" text-anchor="middle">0.5123</text>
+<text x="1072.5" y="362" fill="#c9d1d9" font-size="11" text-anchor="middle">7n+1</text>
+</svg>
