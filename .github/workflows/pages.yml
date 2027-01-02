@@ -73,6 +73,7 @@ jobs:
              data/tree_v2_5nd.svg \
              data/parity_quantiles_7n1.svg \
              data/tv_k_ratio_3nm1.svg \
+             data/moments_fano_3nmd.svg \
              _site/plots/
 
       - name: Setup Pages
